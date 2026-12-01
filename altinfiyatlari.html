@@ -638,6 +638,7 @@
     <nav> 
         <div style="width:100%; display:flex; justify-content:space-between; align-items:center;"> 
             <div class="logo-area"> 
+                <img src="elazig-altin-fiyatlari.png" id="headerLogoImg" class="logo-img" onclick="location.reload()" alt="Elazığ Altın Fiyatları Logo">
                 <div class="theme-bar"> 
                    <a href="/" class="live-btn" id="navLiveBtn" title="Canlı Piyasa Ekranına Dön">
                       <i class="bi bi-broadcast text-success" style="animation: blinker 1.5s linear infinite;"></i>
@@ -1366,6 +1367,16 @@
       }
       updateClock(); 
       setInterval(updateClock, 1000);
+
+      const headerLogoImg = document.getElementById('headerLogoImg');
+      if (headerLogoImg) {
+        headerLogoImg.src = `${currentCitySlug}-altin-fiyatlari.png`;
+        headerLogoImg.alt = `${currentCityDisplayName} Altın Fiyatları Logo`;
+        headerLogoImg.onerror = function() {
+          this.onerror = null;
+          this.src = 'elazig-altin-fiyatlari.png';
+        };
+      }
 
       const navLiveBtn = document.getElementById('navLiveBtn');
       if (navLiveBtn) navLiveBtn.title = `${currentCityDisplayName} Altın Fiyatları Canlı Piyasa Ekranına Dön`;
