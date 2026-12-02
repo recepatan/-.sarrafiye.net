@@ -621,14 +621,14 @@
       .mobile-footer-copy { font-size: 11px; font-weight: 600; opacity: 0.9; color: #e2e8f0; }
     }
 
-    /* --- SSS (FAQ) VE AÇILIR-KAPANIR SEO REHBERİ STİLLERİ --- */
+    /* --- SSS (FAQ) VE AI BAKIŞI UYUMLU REHBER STİLLERİ --- */
     .faq-container { width: 100%; border: 1px solid #ddd; border-radius: 8px; font-family: sans-serif; margin-top: 15px; background: #fff; transition: 0.3s; text-align: left; text-shadow: none; }
     .faq-item { border-bottom: 1px solid #eee; }
     .faq-item:last-child { border-bottom: none; }
     .faq-question { width: 100%; text-align: left; padding: 15px; background: #fff; border: none; cursor: pointer; font-weight: bold; display: flex; justify-content: space-between; align-items: center; color: #333; font-size: 15px; transition: 0.3s; }
     .faq-answer { max-height: 0; overflow: hidden; transition: 0.3s ease-out; background: #f9f9f9; }
     .faq-answer p { padding: 15px; margin: 0; color: #444; font-size: 14px; line-height: 1.5; border-left: 4px solid #f1c40f; }
-    .faq-item.active .faq-answer { max-height: 150px; }
+    .faq-item.active .faq-answer { max-height: 240px; }
     .faq-item.active span { transform: rotate(45deg); color: #f1c40f; }
 
     body.dark-mode .faq-container, .is-dark .faq-container, [class*="is-dark"] .faq-container { border-color: #333 !important; background: #1e1e1e !important; }
@@ -655,16 +655,32 @@
     }
 
     .elazig-seo-content h1 {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       color: inherit;
     }
 
     .elazig-seo-content .seo-intro {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       line-height: 1.6;
       font-size: 14px;
+    }
+
+    .live-price-notice {
+      background: rgba(245, 158, 11, 0.12);
+      border-left: 4px solid #f59e0b;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #333;
+    }
+
+    body.dark-mode .live-price-notice {
+      background: rgba(245, 158, 11, 0.15);
+      color: #f1f5f9;
     }
 
     .seo-accordion-list {
@@ -700,10 +716,11 @@
       align-items: center;
       gap: 10px;
       text-align: left;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       color: #202124;
       cursor: pointer;
+      line-height: 1.35;
     }
 
     body.dark-mode .seo-accordion-btn {
@@ -711,7 +728,7 @@
     }
 
     .seo-accordion-icon {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--border);
       transition: transform 0.25s ease;
@@ -804,7 +821,7 @@
 
     body.dark-mode #desktop-calc-content,
     body.dark-mode #desktop-news-content,
-    body:not(.dark-mode) #desktop-calc-body,
+    body.dark-mode #desktop-calc-body,
     body.dark-mode #desktop-news-body {
       background: #18181b !important;
       color: #f4f4e5 !important;
@@ -1543,42 +1560,44 @@
 
   <!-- Mobil SEO & Telif Alt Bilgi -->
   <footer class="mobile-footer">
-    <!-- Footer Üst Kısmı: SSS ve Açılır-Kapanır SEO Rehberi -->
+    <!-- Footer Üst Kısmı: SSS ve Google AI Bakışı Uyumlu Rehber -->
     <div class="faq-container">
       <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">Google arama sonuçlarındaki fiyatlar neden canlı ekranla farklı olabilir? <span>+</span></button>
+        <div class="faq-answer"><p>Altın ve döviz kurları serbest piyasada saniyeler içinde değişmektedir. Google arama sonuçları ve yapay zeka özetleri (AI Bakışı) verileri anlık olarak değil, önbellek (cache) üzerinden gecikmeli yansıtır. Güncel alış-satış rakamları için sayfamızdaki canlı tabloyu takip etmelisiniz.</p></div>
+      </div>
+      <div class="faq-item">
         <button class="faq-question" onclick="toggleFAQ(this)">Elazığ Altın Fiyatları anlık olarak nasıl takip edilir? <span>+</span></button>
-        <div class="faq-answer"><p>Elazığ Altın Fiyatları, Elazığ Kuyumcular Odası verileri, serbest piyasa akışı ve yerel kuyumcu esnafından derlenen bilgilerle sitemizde anlık olarak sunulmaktadır. Canlı tablo üzerinden tüm değişimleri takip edebilirsiniz.</p></div>
+        <div class="faq-answer"><p>Elazığ Altın Fiyatları; Elazığ Kuyumcular Odası verileri, serbest piyasa akışı ve yerel kuyumcu esnafından derlenen bilgilerle sitemizde saniye bazlı güncellenerek canlı sunulmaktadır.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-question" onclick="toggleFAQ(this)">Elazığ Kuyumcular Odası piyasası ile sitemizdeki fiyatlar uyumlu mu? <span>+</span></button>
-        <div class="faq-answer"><p>Evet, sitemizdeki tüm altın verileri Elazığ Kuyumcular Odası fiyat listesi ve Elazığ Altın Fiyatları piyasa akışı ile uyumlu ve saniyeler içinde güncellenen canlı verilerdir.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFAQ(this)">Elazığ'da bugün çeyrek ve gram altın ne kadar? <span>+</span></button>
-        <div class="faq-answer"><p>Elazığ Altın Fiyatları kapsamında gram altın ve çeyrek altın fiyatları Elazığ Kuyumcular Odası ve piyasa hareketliliğine göre anlık değişmektedir. En güncel rakamlar için canlı takip ekranımızı kullanabilirsiniz.</p></div>
+        <div class="faq-answer"><p>Evet, tablomuzdaki rakamlar Elazığ Kuyumcular Odası (EKEO) tavsiye edilen fiyat listesi ve İzzetpaşa Kuyumcular Çarşısı piyasa hareketleriyle uyumlu şekilde canlı olarak hesaplanır.</p></div>
       </div>
     </div>
 
     <div class="elazig-seo-content">
       <h1>Elazığ Altın Fiyatları ve Canlı Piyasa Rehberi</h1>
-      <p class="seo-intro"><strong>Elazığ altın fiyatları</strong>, serbest piyasa hareketleri, <strong>Elazığ Kuyumcular Odası</strong> bültenleri ve <strong>Elazığ Kuyumcular Derneği</strong> duyuruları ile anlık olarak takip edilmektedir. Bölgedeki yatırımcılar ve vatandaşlar güncel rakamlar için sırasıyla <strong>altın fiyatları elazığ</strong>, <strong>elazığ sarrafiye</strong> ve <strong>elazığ canlı altın fiyatları</strong> aramalarını yoğun şekilde yapmaktadır. Şehir genelinde <strong>elazığ altın</strong> yatırımları şekillenirken, <strong>sarrafiye elazığ</strong> ve <strong>elazığ canlı altın</strong> verileri de yakından izlenmektedir.</p>
+      <p class="seo-intro"><strong>Elazığ altın fiyatları</strong>; küresel ons altın hareketleri, döviz kurları ve <strong>Elazığ Kuyumcular Odası</strong> piyasa verileri doğrultusunda saniyeler içinde güncellenir. Sayfamız üzerinden 24 ayar gram altın, 22 ayar bilezik, çeyrek, yarım, tam ve ata altının canlı alış-satış rakamlarını doğrudan takip edebilirsiniz.</p>
+
+      <div class="live-price-notice">
+        <i class="bi bi-exclamation-triangle-fill me-1" style="color: #d97706;"></i>
+        <strong>Canlı Veri Uyarısı:</strong> Altın ve döviz fiyatları serbest piyasada anlık olarak değişmektedir. Google arama sonuçları ve yapay zeka özetleri (AI Bakışı) bu değişimleri anlık yansıtmaz ve geçmiş saatlere ait önbellek verilerini gösterebilir. İşlem yapmadan önce yukarıdaki canlı tabloda yer alan saat bilgisini ve anlık rakamları kontrol ediniz.
+      </div>
 
       <div class="seo-accordion-list">
         <div class="seo-accordion-item">
           <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
-            <span>Piyasa Takibi ve Bölgesel Aramalar</span>
+            <span>Elazığ'da canlı altın fiyatları nasıl ve ne sıklıkla güncellenir?</span>
             <span class="seo-accordion-icon">+</span>
           </button>
           <div class="seo-accordion-panel">
             <div class="seo-accordion-body">
-              <p style="margin-bottom: 10px;">Piyasada en çok merak edilen başlıklar arasında <strong>elazığ kuyumcular</strong>, <strong>elazığ kuyumcular odası altın fiyatları</strong> ve <strong>elazığ altın fiyatlar</strong> yer alıyor. Yatırımcılar doğru analiz için sıklıkla şu terimleri kullanıyor:</p>
+              <p style="margin-bottom: 8px;">Elazığ'daki canlı altın fiyatları, serbest piyasa veri akışı ve yerel kuyumcu ekranlarındaki kur değişimlerine bağlı olarak <strong>saniye bazlı</strong> otomatik güncellenir.</p>
               <ul style="list-style-type: disc; padding-left: 20px; margin-bottom: 0;">
-                <li style="margin-bottom: 6px;"><strong>Elazığ altın fiyatı</strong> ve <strong>elazığ altın fiyatları canlı</strong> takipleri</li>
-                <li style="margin-bottom: 6px;"><strong>Elazığ izzetpaşa canlı altın fiyatları</strong> ve <strong>elazığ kuyumcular odası fiyat listesi</strong></li>
-                <li style="margin-bottom: 6px;">Genel bir kategori olan <strong>sarrafiye</strong> ürünleri ve <strong>elazığ kapalı çarşı altın fiyatları</strong></li>
-                <li style="margin-bottom: 6px;"><strong>Elazığ döviz canlı</strong> kur akışları ile <strong>elazığ kuyumcular odası canlı altın fiyatları</strong></li>
-                <li style="margin-bottom: 6px;"><strong>Elazığ kuyumcu altın fiyatları</strong>, <strong>elazığ altın piyasası</strong> ve <strong>elazığ'da altın fiyatları</strong></li>
-                <li style="margin-bottom: 0;"><strong>Elazığ altın borsası</strong>, <strong>elazığ gram altın fiyatları</strong> ve <strong>elazığ izzetpaşa altın fiyatları</strong></li>
+                <li style="margin-bottom: 5px;"><strong>Anlık Akış:</strong> Tablonun sağ üst köşesindeki saat göstergesi, verinin en son ne zaman güncellendiğini gösterir.</li>
+                <li style="margin-bottom: 5px;"><strong>Google Gecikme Farkı:</strong> Google arama motoru sonuçlarında görünen rakamlar statik indeksleme nedeniyle anlık piyasa hareketlerinin gerisinde kalabilir.</li>
+                <li style="margin-bottom: 0;"><strong>Arşiv Takibi:</strong> Geçmiş günlere ait kapanış ve gün içi verilerine üst menüdeki arşiv bağlantısından ulaşabilirsiniz.</li>
               </ul>
             </div>
           </div>
@@ -1586,51 +1605,50 @@
 
         <div class="seo-accordion-item">
           <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
-            <span>Çarşı ve Esnaf Odası Detayları</span>
+            <span>Elazığ Kuyumcular Odası (EKEO) ile İzzetpaşa Kuyumcular Çarşısı fiyatları arasındaki fark nedir?</span>
             <span class="seo-accordion-icon">+</span>
           </button>
           <div class="seo-accordion-panel">
             <div class="seo-accordion-body">
-              <p style="margin-bottom: 10px;">Fiziki alım satımlarda <strong>elazığ kuyumcular çarşısı altın fiyatları</strong>, <strong>canlı altın elazığ</strong> ekranları üzerinden <strong>elazığ kuyumcu altın fiyatları canlı</strong> verileriyle eşzamanlı incelenir. <strong>Elazığ kuyumcular odasi</strong> bünyesindeki <strong>elazığ sarrafiye altın fiyatları</strong>, <strong>kovancılar altın fiyatları</strong> ve <strong>altın elazığ</strong> genelinde dikkat çeken diğer başlıklardır. Kullanıcılar ayrıca:</p>
-              <ul style="list-style-type: disc; padding-left: 20px; margin-bottom: 10px;">
-                <li style="margin-bottom: 6px;"><strong>Elazığ altın fiyatları bugün canlı</strong> esintileriyle <strong>elazığ sarraf</strong> hareketliliğini,</li>
-                <li style="margin-bottom: 6px;"><strong>Elazığ altın alış satış fiyatları</strong> marjlarını,</li>
-                <li style="margin-bottom: 6px;"><strong>Ekeo</strong>, <strong>elazig altin</strong> ve <strong>elazığ anlık altın fiyatları</strong> sorgularını,</li>
-                <li style="margin-bottom: 0;"><strong>Elaziğ altin fiyatlari</strong>, <strong>elazig sarrafiye</strong> ve <strong>elazığ kuyumcu odası</strong> verilerini</li>
+              <p style="margin-bottom: 8px;"><strong>Elazığ Kuyumcular Odası</strong> tavsiye niteliğinde taban ve tavan fiyat aralıklarını belirlerken, <strong>İzzetpaşa Kuyumcular Çarşısı</strong> ve ilçe esnafları bu referans üzerinden anlık arz-talebe göre işlem yapar.</p>
+              <ul style="list-style-type: disc; padding-left: 20px; margin-bottom: 0;">
+                <li style="margin-bottom: 5px;"><strong>Alış-Satış Makası:</strong> Piyasanın çok hızlı hareket ettiği saatlerde veya hafta sonu kapalı piyasa dönemlerinde kuyumcu esnafı kur riskine karşı makas aralığını genişletebilir.</li>
+                <li style="margin-bottom: 0;"><strong>İlçe Piyasaları:</strong> Kovancılar ve Karakoçan gibi ilçelerde de merkez çarşı fiyatlarıyla paralel ancak nakliye ve yerel talep kaynaklı küçük farklar görülebilir.</li>
               </ul>
-              <p style="margin-bottom: 0;">platformumuz üzerinden anbean takip edebilir.</p>
             </div>
           </div>
         </div>
 
         <div class="seo-accordion-item">
           <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
-            <span>Güncel Altın ve Sarrafiye Çeşitleri</span>
+            <span>Elazığ piyasasında gram altın, çeyrek altın ve 22 ayar bilezik nasıl hesaplanır?</span>
             <span class="seo-accordion-icon">+</span>
           </button>
           <div class="seo-accordion-panel">
             <div class="seo-accordion-body">
-              <p style="margin-bottom: 10px;">Yatırım portföylerinde <strong>gram altın elazığ</strong>, <strong>elazığ kuyumcular odası canlı</strong> modülleri ve <strong>elazığ kapalı çarşı altın</strong> kategorileri belirleyicidir. <strong>Elazığ güncel altın fiyatları</strong>, <strong>elazığ altın fiyat</strong> değişimleri, <strong>altın canlı elazığ</strong> ve <strong>canlı altın fiyatları elazığ</strong> aramalarıyla hız kazanır. Süreç içerisinde:</p>
-              <ul style="list-style-type: disc; padding-left: 20px; margin-bottom: 10px;">
-                <li style="margin-bottom: 6px;"><strong>Elazığ kuyumcular derneği altın fiyatları</strong> ve <strong>elazığ borsası altın fiyatları</strong></li>
-                <li style="margin-bottom: 6px;"><strong>Kuyumcular odası elazığ</strong> çizgisinde <strong>elazığ tam altın fiyatı</strong></li>
-                <li style="margin-bottom: 6px;"><strong>Elazığ altın fiyatları 24 saat canlı</strong> yayınları ile <strong>elazığ altın fiyatları güncel</strong> raporları</li>
-                <li style="margin-bottom: 6px;"><strong>Elazığ kuyumcular od</strong> yönlendirmeleri ve <strong>altın fiyatları kuyumcular odası</strong> kıyaslamaları</li>
-                <li style="margin-bottom: 0;"><strong>Elazığ altın fiyatları bugün</strong> esnekliğiyle <strong>elazığ kuyumcular altın fiyatları</strong></li>
+              <p style="margin-bottom: 8px;">Elazığ kuyumculuk piyasasında tüm sarrafiye ve bilezik fiyatları, güncel <strong>has altın (KUR)</strong> satış fiyatı baz alınarak belirli milyem ve işçilik katsayılarıyla hesaplanır.</p>
+              <ul style="list-style-type: disc; padding-left: 20px; margin-bottom: 0;">
+                <li style="margin-bottom: 5px;"><strong>Gram ve Külçe Altın:</strong> 24 ayar (0,995) ve 22 ayar gram altın fiyatları doğrudan has altın kuru üzerinden belirlenir.</li>
+                <li style="margin-bottom: 5px;"><strong>Sarrafiye Grubu:</strong> Yeni ve eski tarihli çeyrek, yarım, tam (ziynet) ve ata cumhuriyet altını Darphane standart ağırlıklarına göre fiyatlanır.</li>
+                <li style="margin-bottom: 0;"><strong>22 Ayar Bilezik:</strong> 10 gramdan 40 grama kadar standart bilezik seçenekleri, işçilik oranlarına göre alış ve satış tablolarında ayrı ayrı listelenir.</li>
               </ul>
-              <p style="margin-bottom: 0;">ekranlarımızda yer bulmaktadır. Bölge halkı ayrıca <strong>elazığ'da altın fiyatları ne kadar</strong>, <strong>elazığ kuyumcular çarşısı</strong> ve <strong>izzetpaşa altın fiyatları</strong> gibi detayları merak etmektedir. Alternatif kaynak arayanlar için <strong>eko altın fiyatları</strong>, <strong>sarrafiye altın</strong>, <strong>izzetpaşa kuyumcular çarşısı altın fiyatları</strong>, <strong>elazıg kuyumcular odası</strong>, <strong>elazığ gram altın</strong> ve <strong>elazığ'da altın fiyatı</strong> terimleri de sıkça taranmaktadır.</p>
             </div>
           </div>
         </div>
 
         <div class="seo-accordion-item">
           <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
-            <span>Kapsamlı Piyasa Verileri ve Sarrafiye Ağı</span>
+            <span>Elazığ altın hesaplama, zekat ve fiyat alarmı araçları nasıl kullanılır?</span>
             <span class="seo-accordion-icon">+</span>
           </button>
           <div class="seo-accordion-panel">
             <div class="seo-accordion-body">
-              <p style="margin-bottom: 0;">Sistem genelinde <strong>elazığ kuyumcu</strong>, <strong>elazığ döviz fiyatları</strong>, <strong>elazığ serbest piyasa altın</strong> ve <strong>elazığ izzetpaşa kuyumcular altın fiyatları</strong> entegre çalışır. Ziyaretçilerin yöneldiği <strong>elazığ kuyumcu fiyatları</strong>, <strong>çeyrek altın ne kadar elazığ</strong>, <strong>gram altın elazığ kuyumcular odası</strong>, <strong>elazığ ata altın fiyatları</strong>, <strong>elazığ altın fiyatları karakoçan döviz</strong>, <strong>elazıg kuyumcular</strong>, <strong>elazığ kapalıçarşı altın fiyatları</strong>, <strong>elazığ son dakika altın fiyatları</strong>, <strong>elazığ altın fiyatları canlı güncel elazığ altın piyasası</strong>, <strong>altın elazığ fiyatı</strong>, <strong>elazığ'da altın fiyatları canlı</strong>, <strong>altın elazığ kuyumcular</strong>, <strong>elazığ kuyumcular odasi altın fiyatları</strong>, <strong>elazığ güncel altın fiyatları bugün</strong>, <strong>kuyumcular</strong>, <strong>altın fiyatları kuyumcu</strong>, <strong>ekeo fiyat</strong>, <strong>fiyat ekeo</strong>, <strong>fiyat eko org tr</strong>, <strong>elazığ kuyumcular carsisi altın fiyatları</strong>, <strong>kuyumcular odası</strong>, <strong>elazığ kapalı çarşı altın fiyatı</strong>, <strong>altın fiyatları elazığ kuyumcular odası</strong>, <strong>eko elazığ</strong>, <strong>elazig kuyumcular odasi</strong>, <strong>tam altın fiyatı elazığ</strong>, <strong>ekeo altın</strong>, <strong>fiyat eko</strong>, <strong>kuyumcu elazığ</strong>, <strong>elazığ kuyumcu ekranı</strong>, <strong>elazığ da altın fiyatları</strong>, <strong>güncel altın fiyatları elazığ</strong>, <strong>elazığ kuyumcular altın fiyatı</strong>, <strong>elazığ canlı altın fiyatları bugün</strong>, <strong>sarrafiye altın fiyatları</strong>, <strong>elazığ gram altın fiyatı</strong>, <strong>altın fiyatları elazig</strong>, <strong>elaziğ altin</strong>, <strong>elazığ çeyrek altın fiyatı</strong>, <strong>elazığ kuyumcuları</strong>, <strong>çeyrek altın elazığ</strong>, <strong>elazığ anlık altın</strong>, <strong>eko altın</strong>, <strong>yarım altın fiyatı elazığ</strong>, <strong>eko kuyumculuk</strong>, <strong>elazığ'da altın piyasası</strong>, <strong>izzet paşa elazığ altın piyasası</strong>, <strong>kuyumcu altın fiyatları canlı elazığ</strong>, <strong>elazığ serbest piyasa altın fiyatları</strong>, <strong>elazığ kuyumculuk</strong>, <strong>elazığ kuyumcular çarşısı canlı altın fiyatları</strong>, <strong>elazığ'da canlı altın fiyatları</strong>, <strong>kuyumcular elazığ</strong>, <strong>çeyrek altın fiyatı elazığ</strong>, <strong>elazığ da altın fiyatları bugün</strong>, <strong>elazığda altın fiyatları</strong>, <strong>elazığ döviz altın fiyatları</strong>, <strong>altın fiyatları elazığ canlı</strong>, <strong>fiyat.ekeo</strong>, <strong>elazığ altı</strong>, <strong>eko elazığ altın</strong>, <strong>elazıg altın</strong>, <strong>elazığ kuyumcular ekranı</strong>, <strong>elazig altin fiyati</strong>, <strong>elazığ canlı döviz</strong>, <strong>tam altın fiyatı elazığ canlı</strong>, <strong>elazig guncel altin fiyatlari</strong>, <strong>izzet paşa altın fiyatları</strong>, <strong>altın ekeo</strong>, <strong>elazığ kuyumcular odasi fiyat listesi</strong>, <strong>elazığ kuyumcular çarşısı altın fiyatı</strong>, <strong>elazıg altın fiyatı</strong>, <strong>elazığ cumhuriyet altın fiyatı</strong>, <strong>eko fiyat</strong>, <strong>altın fiyatı elazığ</strong>, <strong>elazığ çeyrek altın fiyatları</strong>, <strong>fiyat ekeo org tr</strong>, <strong>elazığ eko</strong>, <strong>elazığ tam altın fiyatları</strong>, <strong>sarrafiye fiyatları</strong>, <strong>sarraf altın fiyatı</strong>, <strong>elazığ döviz kuru</strong>, <strong>altın sarrafiye</strong>, <strong>aziz altın fiyatı</strong>, <strong>site:sarrafiye.net</strong>, <strong>elazig kapali carsi altin fiyatlari</strong>, <strong>elazığ altın fiyatı canlı</strong>, <strong>elazığ harem altın</strong>, <strong>elazığ izzet paşa altın fiyatları</strong>, <strong>elazığ izzetpaşa altın fiyatları canlı</strong>, <strong>elazığ izzetpaşa kuyumcuları altın fiyatları</strong>, <strong>elazığ kuyumcu esnafları odası</strong>, <strong>gram altın fiyatı elazığ</strong>, <strong>altin elazig</strong>, <strong>altın eko elazığ</strong>, <strong>altın elazığ canlı</strong>, <strong>altın fiyatları elazıg</strong>, <strong>elazig kuyumcular odası</strong>, <strong>elaziğ altin fiyatları kuyumcu ekrani</strong>, <strong>elazıp kuyumcular odası</strong>, <strong>elazığ altın canlı</strong>, <strong>elazığ kuyumcular odası altın fiyatı</strong>, <strong>elazığ kuyumculuk altın fiyatları</strong>, <strong>kuyumcu odası</strong>, <strong>altın gram elazığ</strong>, <strong>elazığ altın borsası canlı</strong>, <strong>elazığ altın fiyatları 24-saat canlı</strong>, <strong>elazığ doviz ve altın fiyatları</strong>, <strong>güncel elazığ altın fiyatları</strong>, <strong>kapalı çarşı altın elazığ</strong>, <strong>kapalı çarşı altın fiyatları elazığ</strong>, <strong>kuyumcular çarşısı</strong>, <strong>altın fiyatları elazığ gram</strong>, <strong>elazığ altın kuru</strong>, <strong>elazığ cumhuriyet altını ne kadar</strong>, <strong>elazığ da altın fiyatları canlı</strong>, <strong>elazığ da gram altın fiyatı</strong>, <strong>elazığ yarım altın fiyatı</strong>, <strong>elazığ'da altın fiyatı ne kadar</strong>, <strong>gram altın elazığ fiyatı</strong>, <strong>karakoçan altın fiyatları</strong>, <strong>altın fiyatı sarrafiye</strong>, <strong>elazig kuyumcular</strong>, <strong>elazığ borsa</strong>, <strong>sarrafiye net</strong>, <strong>tam altın fiyatları elazığ</strong>, <strong>fiat ekeo</strong>, <strong>elazığ kuyum</strong>, <strong>kuyumcu</strong>, <strong>gaziantep nizip altın fiyatları</strong> ve <strong>elazığ gazeteleri</strong> aramalarının tamamını kapsayan bu platform, en güncel ve güvenilir verileri sunmaya devam etmektedir.</p>
+              <p style="margin-bottom: 8px;">Sayfamızda yer alan finans araçları, o anki canlı alış ve satış kurlarını doğrudan kullanarak hatasız hesaplama yapmanızı sağlar:</p>
+              <ul style="list-style-type: disc; padding-left: 20px; margin-bottom: 0;">
+                <li style="margin-bottom: 5px;"><strong>Hesaplama Aracı:</strong> Elinizdeki altın veya döviz miktarının bozdurma (alış) ya da satın alma (satış) karşılığını TL cinsinden anında toplar.</li>
+                <li style="margin-bottom: 5px;"><strong>Zekat ve Arbitraj:</strong> Varlık tutarınızın 1/40 (%2,5) zekat karşılığını veya farklı altın/döviz birimleri arasındaki çapraz pariteyi hesaplar.</li>
+                <li style="margin-bottom: 0;"><strong>Canlı Fiyat Alarmı:</strong> Belirlediğiniz bir ürün hedef fiyata ulaştığında tarayıcınız üzerinden sesli ve görsel bildirim almanızı sağlar.</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -1773,14 +1791,22 @@
       var faqSchema = {
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          "name": "Elazığ Altın Fiyatları ve Elazığ Kuyumcular Odası SSS",
+          "name": "Elazığ Altın Fiyatları ve Canlı Piyasa Rehberi SSS",
           "mainEntity": [
+              {
+                  "@type": "Question",
+                  "name": "Google arama sonuçlarındaki fiyatlar neden canlı ekranla farklı olabilir?",
+                  "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Altın ve döviz kurları serbest piyasada saniyeler içinde değişmektedir. Google arama sonuçları ve yapay zeka özetleri (AI Bakışı) verileri anlık olarak değil, önbellek (cache) üzerinden gecikmeli yansıtır. Güncel alış-satış rakamları için sayfamızdaki canlı tabloyu takip etmelisiniz."
+                  }
+              },
               {
                   "@type": "Question",
                   "name": "Elazığ Altın Fiyatları anlık olarak nasıl takip edilir?",
                   "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Elazığ Altın Fiyatları; Elazığ Kuyumcular Odası verileri, serbest piyasa akışı ve yerel kuyumcu esnafından derlenen bilgiler analiz edilerek sitemizde anlık olarak sunulmaktadır."
+                      "text": "Elazığ Altın Fiyatları; Elazığ Kuyumcular Odası verileri, serbest piyasa akışı ve yerel kuyumcu esnafından derlenen bilgilerle sitemizde saniye bazlı güncellenerek canlı sunulmaktadır."
                   }
               },
               {
@@ -1788,15 +1814,15 @@
                   "name": "Elazığ Kuyumcular Odası piyasası ile sitemizdeki fiyatlar uyumlu mu?",
                   "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Evet, sitemizdeki tüm veriler Elazığ Kuyumcular Odası fiyat listesi, yerel kuyumcu ekranları ve Elazığ Altın Fiyatları piyasa akışı ile tam uyumlu ve saniyeler içinde güncellenen canlı verilerdir."
+                      "text": "Evet, tablomuzdaki rakamlar Elazığ Kuyumcular Odası (EKEO) tavsiye edilen fiyat listesi ve İzzetpaşa Kuyumcular Çarşısı piyasa hareketleriyle uyumlu şekilde canlı olarak hesaplanır."
                   }
               },
               {
                   "@type": "Question",
-                  "name": "Elazığ'da bugün çeyrek ve gram altın fiyatı ne kadar?",
+                  "name": "Elazığ piyasasında gram altın, çeyrek altın ve 22 ayar bilezik nasıl hesaplanır?",
                   "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Elazığ Altın Fiyatları kapsamında gram ve çeyrek altın fiyatları Elazığ Kuyumcular Odası ve piyasa hareketliliğine göre anlık değişmektedir. En güncel canlı rakamlar için anlık takip tablomuzu kullanabilirsiniz."
+                      "text": "Elazığ kuyumculuk piyasasında tüm sarrafiye ve bilezik fiyatları, güncel has altın (KUR) satış fiyatı baz alınarak belirli milyem ve işçilik katsayılarıyla hesaplanır."
                   }
               }
           ]
