@@ -751,7 +751,7 @@
     }
 
     .seo-accordion-item.active .seo-accordion-panel {
-      max-height: 4000px;
+      max-height: 16000px;
     }
 
     .seo-accordion-body {
@@ -823,78 +823,44 @@
       color: #94a3b8;
     }
 
-    /* --- ELAZIĞ'DAKİ KUYUMCULAR AKORDEONU STİLLERİ --- */
-    .elazig-kuyumcular-bilesen {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      border: 1px solid #e0e0e0;
-      border-radius: 8px;
-      overflow: hidden;
-      max-width: 100%;
-      background-color: #ffffff;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-      margin: 10px 0;
-      text-shadow: none;
-      text-align: left;
-    }
-    body.dark-mode .elazig-kuyumcular-bilesen {
-      border-color: #333;
-      background-color: #1e1e1e;
-    }
-    .elazig-kuyumcular-btn {
-      width: 100%;
-      padding: 14px 16px;
-      background-color: #f8f9fa;
-      color: #333333;
-      font-size: 15px;
-      font-weight: 600;
-      border: none;
-      outline: none;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: background-color 0.2s ease;
-    }
-    body.dark-mode .elazig-kuyumcular-btn {
-      background-color: #252525;
-      color: #f1f5f9;
-    }
-    .elazig-kuyumcular-btn:hover { background-color: #f1f3f5; }
-    body.dark-mode .elazig-kuyumcular-btn:hover { background-color: #2d2d2d; }
-    .elazig-kuyumcular-icon { font-size: 12px; transition: transform 0.3s ease; color: var(--border); }
-    .elazig-kuyumcular-btn.active .elazig-kuyumcular-icon { transform: rotate(180deg); }
-    .elazig-kuyumcular-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s ease;
-      background-color: #ffffff;
-    }
-    body.dark-mode .elazig-kuyumcular-content {
-      background-color: #1b1b1b;
-    }
-    .elazig-kuyumcular-list {
+    /* --- REHBER İÇİ ELAZIĞ'DAKİ KUYUMCULAR LİSTESİ --- */
+    .elazig-kuyumcular-rehber-list {
       list-style: none;
-      padding: 14px 16px;
-      margin: 0;
+      padding: 0;
+      margin: 8px 0 0 0;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 8px 14px;
-      border-top: 1px solid #eeeeee;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
     }
-    body.dark-mode .elazig-kuyumcular-list {
-      border-top-color: #333;
+
+    .kuyumcu-kart {
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(245, 158, 11, 0.06);
+      font-size: 12.5px;
+      line-height: 1.45;
     }
-    .elazig-kuyumcular-list li {
-      color: #334155;
-      font-size: 13.5px;
-      font-weight: 500;
-      padding: 4px 0;
-      border-bottom: 1px dashed rgba(0, 0, 0, 0.06);
+
+    body.dark-mode .kuyumcu-kart {
+      border-color: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
     }
-    body.dark-mode .elazig-kuyumcular-list li {
-      color: #e2e8f0;
-      border-bottom-color: rgba(255, 255, 255, 0.06);
+
+    .kuyumcu-ad {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .kuyumcu-iletisim {
+      display: block;
+      color: #475569;
+      font-size: 12px;
+    }
+
+    body.dark-mode .kuyumcu-iletisim {
+      color: #cbd5e1;
     }
 
     #jethaber-container { max-width: 820px; margin: 0 auto; position: relative; background: #000; overflow: hidden; border-radius: 4px; font-family: 'Oswald', sans-serif; min-height: 250px; line-height: 0; }
@@ -1801,6 +1767,130 @@
             </div>
           </div>
         </div>
+
+        <!-- Son Hane: Elazığ'daki Kuyumcular Akordeonu -->
+        <div class="seo-accordion-item">
+          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
+            <span>Elazığ'daki Kuyumcular</span>
+            <span class="seo-accordion-icon">+</span>
+          </button>
+          <div class="seo-accordion-panel">
+            <div class="seo-accordion-body">
+              <p style="margin-bottom: 8px;">Alfabetik sıralı <strong>109 kuyumcu</strong> ve kayıtlı telefon/adres bilgileri aşağıda yer alır:</p>
+              <ul class="elazig-kuyumcular-rehber-list">
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">1. Acar 2 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0534 221 09 24 · Adres: İzzetpaşa Mah., Kuyumcular Çarşısı No:37 B/Blok, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">2. Adaklı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 716 09 23 · Adres: Çarşı Mah., Menderes Cad. No:5, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">3. Ados Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0506 792 80 99 / 0424 238 77 38 · Adres: İzzetpaşa Camii Pasajı A Blok No:5, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">4. Akbulut Kardeşler Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 302 81 34 · Adres: Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">5. Akbulut Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 566 20 33 / 0424 237 86 81 · Adres: Çarşı Mah., Bankalar Cad. No:31, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">6. Ali Haydar Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 313 81 94 · Adres: İzzetpaşa Camii Pasajı No:82/A, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">7. Ali Şerifoğlu Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 395 40 25 · Adres: İzzetpaşa Camii Pasajı No:32, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">8. Altınel Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 977 79 76 · Adres: İzzetpaşa Camii Pasajı No:90, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">9. Altungök Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 026 72 60 · Adres: İzzetpaşa Camii Pasajı No:15, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">10. AsiLLGOLD Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0544 293 26 24 / 0424 236 46 56 · Adres: İzzetpaşa Camii Pasajı No:102 (C Kapısı Soldan 5. Dükkan), Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">11. Aslan Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 97 37 / 0552 336 28 98 · Adres: Çarşı Mah., Celal Öztekin Cad. No:13/A, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">12. Asmir Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0538 052 66 98 · Adres: Çarşı Mah., Ardıçoğlu Cad., Yumakgil İşhanı No:12/B, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">13. Aydın Çakmakçı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 620 02 61 / 0424 212 87 84 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı No:65, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">14. Aydoğdu Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 793 53 02 · Adres: Çarşı Mah., Celal Öztekin Cad. No:10B, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">15. Ayrenk Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 274 34 22 · Adres: Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">16. Aysar Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 682 91 09 / 0424 237 40 94 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı No:40, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">17. Ayyıldız Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 233 55 67 / 0531 830 50 00 · Adres: İzzetpaşa Mah., Hürriyet Cad. No:86, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">18. Bayram Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0538 488 07 50 / 0424 236 26 06 · Adres: İzzetpaşa Mah., Kazım Bayar Cad. No:117, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">19. Bedir Gold</span><span class="kuyumcu-iletisim">Tel: 0532 572 19 28 · Adres: İzzetpaşa Mah., Şehit Hasan Sabri Sok. No:5 / Balakgazi Cad. No:3ABCD, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">20. Blue Diamond</span><span class="kuyumcu-iletisim">Tel: 0532 131 48 23 · Adres: İzzetpaşa Mah., Hürriyet Cad., İzzetpaşa Camii Pasajı No:103, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">21. Çağla Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 340 01 75 / 0424 237 03 59 · Adres: İzzet Paşa Cad. No:1 / Şehit Teğmen Nadir Ozan Sok., Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">22. Damla 3 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0534 658 26 25 · Adres: İzzetpaşa Pasajı No:63-64, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">23. Duru Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 238 01 23 / 0533 462 93 50 · Adres: İzzet Paşa Mah., Şehit Hasan Sabri Sok. No:72, İzzet Paşa Pasajı, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">24. Elazığ Döviz</span><span class="kuyumcu-iletisim">Tel: 0424 212 11 26 / 0424 238 80 24 · Adres: İzzet Paşa Mah., Kazım Bayer Cad. No:2, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">25. Emirler Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 478 01 69 · Adres: Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">26. Ercan 2 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 13 12 / 0424 233 52 98 · Adres: İzzet Paşa Mah., Gazi Cad. No:91, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">27. Ercan1 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 13 12 / 0424 233 52 98 · Adres: İzzet Paşa Mah., Gazi Cad. No:91, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">28. Erdem Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0542 488 04 36 · Adres: Çarşı Mah., Celal Öztekin Cad. No:12B / No:16, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">29. Ersin Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 437 83 94 · Adres: İzzetpaşa Pasajı C Blok No:104, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">30. Eymen Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0530 798 82 23 · Adres: Merkez Mah., 15 Temmuz Cad. No:3 İç Kapı:A, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">31. Eymen Kuyumculuk &amp; Atölye</span><span class="kuyumcu-iletisim">Tel: 0530 864 79 23 · Adres: Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">32. Feyzi Erol Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 436 71 62 · Adres: Eski Kuyumcular Çarşısı, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">33. Furkan Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 640 87 53 · Adres: Çaydaçıra Mah., Prof. Dr. Necmettin Erbakan Blv. No:12/A, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">34. Gelgör Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 238 54 99 · Adres: İzzet Paşa Mah., İzzet Paşa Pasajı, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">35. Gökdere Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0531 391 97 00 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı No:28, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">36. Göktürk Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 436 52 65 · Adres: İzzet Paşa Mah., Kazım Bayer Cad., Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">37. Gözde Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 296 66 46 · Adres: İzzetpaşa Camii Pasajı No:94, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">38. Guleman Üzel Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0505 854 03 01 · Adres: Çarşı Mah., Celal Öztekin Sok. No:5/A, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">39. Gül-ü Rana Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 795 86 28 / 0424 218 47 79 · Adres: Çarşı Mah., Menderes Cad., Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">40. Gülaçtı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 237 19 19 · Adres: İzzet Paşa Mah., Hürriyet Cad. No:35, İzzet Paşa Camii Pasajı, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">41. Güngören Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">42. Hanedan Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 922 58 53 · Adres: Çarşı Mah., İşçiler Sok. No:10/14/B, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">43. Hasan Gülaçtı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0542 423 27 23 · Adres: İzzetpaşa Camii Pasajı No:31 A Blok Soldan 4. İş Yeri, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">44. Işıl Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">45. İbişoğulları Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 561 82 13 / 0424 212 26 15 · Adres: İzzetpaşa Pasajı No:68 / D:63, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">46. İkbal Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 950 10 23 · Adres: İzzet Paşa Camii Pasajı No:18, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">47. İrfan Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 012 18 23 · Adres: İzzetpaşa Camii Pasajı No:118, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">48. İz Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 236 66 66 · Adres: İzzet Paşa Mah., Gazi Cad. No:26 / Cumhuriyet Mah., Elysium Park AVM, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">49. Kamaç Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 238 97 97 · Adres: İzzet Paşa Mah., Hürriyet Cad., İzzet Paşa Pasajı Bey Kapısı, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">50. Kapar Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 212 22 22 · Adres: İzzetpaşa Mah., Yunus Emre Blv. (İzzetpaşa Camii Pasajı), Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">51. Karakaya 2 Kuyumcusu</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">52. Karakaya Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0537 405 00 99 / 0424 218 33 06 · Adres: Şehit Teğmen Nadir Ozan Sok. No:35, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">53. Karakoçan Döviz</span><span class="kuyumcu-iletisim">Tel: 0424 212 33 66 · Adres: İzzetpaşa Mah., Hürriyet Cad., İzzetpaşa Camii Pasajı, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">54. Karakoçan Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 561 30 47 / 0552 324 02 23 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı B Kapısı No:66, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">55. Karbey Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 541 14 14 · Adres: Yeni Mah., Gazi Cad., Doktor Tevfik Sakallıoğlu Sok. No:2/A, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">56. Kardeşler 2 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0538 586 92 65 · Adres: İcadiye Mah., Yakup Şevki Cad., Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">57. Kardeşler Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">58. Kaya Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 341 20 25 / 0424 212 15 27 · Adres: İzzet Paşa Cad. No:91, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">59. Kilis Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 785 70 80 / 0424 233 86 33 · Adres: İzzetpaşa Mah., Gazi Cad. No:2A / No:4, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">60. Köylüm Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 212 69 44 / 0424 237 59 54 · Adres: İzzet Paşa Mah., İzzet Paşa Camii Pasajı Dk:96, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">61. Kuyumcu Mahmut Çobanoğlu</span><span class="kuyumcu-iletisim">Tel: 0532 200 72 59 · Adres: Muammer Çorbacıoğlu Cad., Sarıdağ Plaza No:61, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">62. Kuyumcu Orhan</span><span class="kuyumcu-iletisim">Tel: 0534 766 57 39 / 0424 238 07 86 · Adres: Çarşı Mah., Celal Öztekin Sok. No:6, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">63. Kuyumcu Şefik</span><span class="kuyumcu-iletisim">Tel: 0424 238 75 22 · Adres: Nail Bey Mah., Gen. Hakkı Talay Sok. No:85, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">64. Kuyumcum</span><span class="kuyumcu-iletisim">Tel: 0533 557 23 24 · Adres: İzzetpaşa Pasajı No:89, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">65. Mega Şerifoğlu</span><span class="kuyumcu-iletisim">Tel: 0535 725 94 60 · Adres: İzzetpaşa Pasajı B Blok No:39, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">66. Mehmet Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 292 17 30 / 0501 009 17 30 · Adres: Çarşı Mah., Celal Öztekin Cad. No:7/B, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">67. Mehtap Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 849 73 59 · Adres: Çarşı Mah., Celal Öztekin Cad. No:16, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">68. Melih Gold</span><span class="kuyumcu-iletisim">Tel: 0541 631 03 21 · Adres: İzzetpaşa Mah., Gazi Cad. No:4C (Ziraat Bankası Karşısı), Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">69. Mert Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0530 717 21 23 / 0424 502 23 32 · Adres: Çaydaçıra Mah., Adnan Kahveci Blv. No:7B, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">70. Mesa Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 570 80 80 · Adres: İzzetpaşa Camii Pasajı No:80, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">71. Mevlana Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 237 59 79 · Adres: Çarşı Mah., Hürriyet Cad. No:28 / No:28D, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">72. Miraç Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 637 95 00 / 0424 233 88 87 · Adres: İzzetpaşa Camii Pasajı No:109/110, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">73. Müezzinoğlu Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 236 16 60 · Adres: İzzet Paşa Mah., Gazi Cad. No:12 / No:12/B, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">74. Nesim Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 46 98 / 0532 252 65 94 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı No:100, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">75. Nursay Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 789 67 77 / 0424 237 72 98 · Adres: İzzetpaşa Camii Pasajı A Kapısı İlk Dükkan, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">76. Osmanlı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 584 33 23 · Adres: Hürriyet Cad. No:5, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">77. Öner Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 359 11 72 · Adres: Çarşı Mah., Celal Öztekin Cad. No:19A / No:19B, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">78. Öz Aydın Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0507 566 07 64 · Adres: Eski Kuyumcular Çarşısı, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">79. Öz Mevlana Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 238 83 43 / 0535 726 52 18 · Adres: Çarşı Mah., Hürriyet Cad. No:24/D, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">80. Özdemir Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0545 607 92 33 · Adres: İzzetpaşa Camii Pasajı No:57, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">81. Özler Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 302 77 30 · Adres: İzzetpaşa Camii Pasajı No:114, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">82. Özmen Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0538 469 83 23 · Adres: Çarşı Mah., Celal Öztekin Cad. No:17/23A, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">83. Polat Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0507 491 48 49 / 0424 224 32 31 · Adres: Çarşı Mah., Celal Öztekin Sok. No:4/B, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">84. Sabahattin Acar Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 42 10 / 0539 502 05 05 · Adres: İzzet Paşa Mah., İzzet Paşa Pasajı B Blok, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">85. Safir Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0534 912 38 87 / 0424 236 06 02 · Adres: İzzetpaşa Camii Pasajı No:84, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">86. Sarıkaya 1 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0545 605 00 23 · Adres: Altınçanak Mah., Yeni Cami Cad. No:11, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">87. Saydam Kuyumculuk</span><span class="kuyumcu-iletisim">Adres: İzzetpaşa Camii Pasajı No:77, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">88. Sedat Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 24 09 · Adres: Hürriyet Cad. No:77, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">89. Sedef Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0530 696 98 67 / 0424 237 63 49 · Adres: İzzetpaşa Camii Pasajı No:76, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">90. Sefam Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 734 12 86 · Adres: Çarşı Mah., Celal Öztekin Cad. No:8, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">91. Sezgin Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 432 56 78 · Adres: İzzet Paşa Mah., Hürriyet Cad. No:11-98, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">92. Sönmez Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 50 70 · Adres: İzzetpaşa Camii Pasajı No:61, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">93. Şefik Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0542 512 50 23 / 0424 233 61 41 · Adres: İzzetpaşa Camii Pasajı No:45, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">94. Şeker Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 390 02 23 / 0424 233 33 58 · Adres: İzzet Paşa Camii Pasajı B Blok No:67, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">95. Şerifoğlu Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 780 03 73 / 0535 241 38 75 · Adres: İzzet Paşa Mah., Kazım Bayar Cad. No:5, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">96. Tanyıldızı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0543 253 15 23 · Adres: İzzetpaşa Camii Pasajı No:51, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">97. Tarık Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 463 14 24 · Adres: İzzetpaşa Camii Pasajı No:97, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">98. Tekinler Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 481 68 57 / 0424 238 50 90 · Adres: İzzetpaşa Camii Pasajı No:85, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">99. Tuğra Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 322 23 00 · Adres: İzzet Paşa Mah., Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">100. Turgay Ay Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 705 45 55 · Adres: İzzetpaşa Pasajı No:2/B, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">101. Uğur Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 70 28 · Adres: Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">102. Varan Zer Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0534 077 18 98 · Adres: İzzetpaşa Camii Pasajı No:2/B Otopark Girişi Yanı, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">103. Yağmur Kuyumculuk</span><span class="kuyumcu-iletisim">Adr: İzzet Paşa Mah., İzzetpaşa Camii Pasajı No:79, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">104. Yakut Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 690 51 73 / 0533 557 09 88 · Adres: Elazığ</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">105. Yamanlar Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">106. Yaşar Karakaya Kuyumcusu</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">107. Yıldırım Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">108. Yumakgil Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
+                <li class="kuyumcu-kart"><span class="kuyumcu-ad">109. Yumakgiller Kuyumculuk</span><span class="kuyumcu-iletisim">Adres: İzzetpaşa Mah., Hürriyet Cad., İzzetpaşa Camii Pasajı No:3, Merkez, Elazığ</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1809,127 +1899,6 @@
     </p>
     <div class="mobile-footer-copy">
       © 2026 Elazığ Altın Fiyatları (elazig.sarrafiye.net) - Tüm Hakları Saklıdır.
-    </div>
-
-    <!-- Elazığ'daki Kuyumcular Akordeonu -->
-    <div class="elazig-kuyumcular-bilesen">
-      <button type="button" class="elazig-kuyumcular-btn" id="elazigKuyumcularBtn" onclick="toggleElazigKuyumcular()">
-        <span>Elazığ'daki Kuyumcular</span>
-        <span class="elazig-kuyumcular-icon">▼</span>
-      </button>
-      <div class="elazig-kuyumcular-content" id="elazigKuyumcularContent">
-        <ul class="elazig-kuyumcular-list">
-          <li>Acar 2 Kuyumculuk</li>
-          <li>Adaklı Kuyumculuk</li>
-          <li>Ados Kuyumculuk</li>
-          <li>Akbulut Kardeşler Kuyumculuk</li>
-          <li>Akbulut Kuyumculuk</li>
-          <li>Ali Haydar Kuyumculuk</li>
-          <li>Ali Şerifoğlu Kuyumculuk</li>
-          <li>Altınel Kuyumculuk</li>
-          <li>Altungök Kuyumculuk</li>
-          <li>AsiLLGOLD Kuyumculuk</li>
-          <li>Aslan Kuyumculuk</li>
-          <li>Asmir Kuyumculuk</li>
-          <li>Aydın Çakmakçı Kuyumculuk</li>
-          <li>Aydoğdu Kuyumculuk</li>
-          <li>Ayrenk Kuyumculuk</li>
-          <li>Aysar Kuyumculuk</li>
-          <li>Ayyıldız Kuyumculuk</li>
-          <li>Bayram Kuyumculuk</li>
-          <li>Bedir Gold</li>
-          <li>Blue Diamond</li>
-          <li>Çağla Kuyumculuk</li>
-          <li>Damla 3 Kuyumculuk</li>
-          <li>Duru Kuyumculuk</li>
-          <li>Elazığ Döviz</li>
-          <li>Emirler Kuyumculuk</li>
-          <li>Ercan 2 Kuyumculuk</li>
-          <li>Ercan1 Kuyumculuk</li>
-          <li>Erdem Kuyumculuk</li>
-          <li>Ersin Kuyumculuk</li>
-          <li>Eymen Kuyumculuk</li>
-          <li>Eymen Kuyumculuk &amp; Atölye</li>
-          <li>Feyzi Erol Kuyumculuk</li>
-          <li>Furkan Kuyumculuk</li>
-          <li>Gelgör Kuyumculuk</li>
-          <li>Gökdere Kuyumculuk</li>
-          <li>Göktürk Kuyumculuk</li>
-          <li>Gözde Kuyumculuk</li>
-          <li>Guleman Üzel Kuyumculuk</li>
-          <li>Gül-ü Rana Kuyumculuk</li>
-          <li>Gülaçtı Kuyumculuk</li>
-          <li>Güngören Kuyumculuk</li>
-          <li>Hanedan Kuyumculuk</li>
-          <li>Hasan Gülaçtı Kuyumculuk</li>
-          <li>Işıl Kuyumculuk</li>
-          <li>İbişoğulları Kuyumculuk</li>
-          <li>İkbal Kuyumculuk</li>
-          <li>İrfan Kuyumculuk</li>
-          <li>İz Kuyumculuk</li>
-          <li>Kamaç Kuyumculuk</li>
-          <li>Kapar Kuyumculuk</li>
-          <li>Karakaya 2 Kuyumcusu</li>
-          <li>Karakaya Kuyumculuk</li>
-          <li>Karakoçan Döviz</li>
-          <li>Karakoçan Kuyumculuk</li>
-          <li>Karbey Kuyumculuk</li>
-          <li>Kardeşler 2 Kuyumculuk</li>
-          <li>Kardeşler Kuyumculuk</li>
-          <li>Kaya Kuyumculuk</li>
-          <li>Kilis Kuyumculuk</li>
-          <li>Köylüm Kuyumculuk</li>
-          <li>Kuyumcu Mahmut Çobanoğlu</li>
-          <li>Kuyumcu Orhan</li>
-          <li>Kuyumcu Şefik</li>
-          <li>Kuyumcum</li>
-          <li>Mega Şerifoğlu</li>
-          <li>Mehmet Kuyumculuk</li>
-          <li>Mehtap Kuyumculuk</li>
-          <li>Melih Gold</li>
-          <li>Mert Kuyumculuk</li>
-          <li>Mesa Kuyumculuk</li>
-          <li>Mevlana Kuyumculuk</li>
-          <li>Miraç Kuyumculuk</li>
-          <li>Müezzinoğlu Kuyumculuk</li>
-          <li>Nesim Kuyumculuk</li>
-          <li>Nursay Kuyumculuk</li>
-          <li>Osmanlı Kuyumculuk</li>
-          <li>Öner Kuyumculuk</li>
-          <li>Öz Aydın Kuyumculuk</li>
-          <li>Öz Mevlana Kuyumculuk</li>
-          <li>Özdemir Kuyumculuk</li>
-          <li>Özler Kuyumculuk</li>
-          <li>Özmen Kuyumculuk</li>
-          <li>Polat Kuyumculuk</li>
-          <li>Sabahattin Acar Kuyumculuk</li>
-          <li>Safir Kuyumculuk</li>
-          <li>Sarıkaya 1 Kuyumculuk</li>
-          <li>Saydam Kuyumculuk</li>
-          <li>Sedat Kuyumculuk</li>
-          <li>Sedef Kuyumculuk</li>
-          <li>Sefam Kuyumculuk</li>
-          <li>Sezgin Kuyumculuk</li>
-          <li>Sönmez Kuyumculuk</li>
-          <li>Şefik Kuyumculuk</li>
-          <li>Şeker Kuyumculuk</li>
-          <li>Şerifoğlu Kuyumculuk</li>
-          <li>Tanyıldızı Kuyumculuk</li>
-          <li>Tarık Kuyumculuk</li>
-          <li>Tekinler Kuyumculuk</li>
-          <li>Tuğra Kuyumculuk</li>
-          <li>Turgay Ay Kuyumculuk</li>
-          <li>Uğur Kuyumculuk</li>
-          <li>Varan Zer Kuyumculuk</li>
-          <li>Yağmur Kuyumculuk</li>
-          <li>Yakut Kuyumculuk</li>
-          <li>Yamanlar Kuyumculuk</li>
-          <li>Yaşar Karakaya Kuyumcusu</li>
-          <li>Yıldırım Kuyumculuk</li>
-          <li>Yumakgil Kuyumculuk</li>
-          <li>Yumakgiller Kuyumculuk</li>
-        </ul>
-      </div>
     </div>
     
     <div class="sarrafiye-bilesen">
@@ -2022,17 +1991,6 @@
     function toggleSeoSection(btn) {
       const item = btn.closest('.seo-accordion-item');
       if (item) item.classList.toggle('active');
-    }
-    function toggleElazigKuyumcular() {
-      const btn = document.getElementById('elazigKuyumcularBtn');
-      const content = document.getElementById('elazigKuyumcularContent');
-      if (!btn || !content) return;
-      btn.classList.toggle('active');
-      if (content.style.maxHeight && content.style.maxHeight !== '0px') {
-        content.style.maxHeight = '0px';
-      } else {
-        content.style.maxHeight = content.scrollHeight + 'px';
-      }
     }
   </script>
 
@@ -3330,7 +3288,7 @@
         if (triggered) {
           alarm.active = false;
           localStorage.setItem('elazig_alarms', JSON.stringify(priceAlarms));
-          const itemName = alarm.code === 'KUR' ? 'KUR' : (multipliers[alarm.code]?.name || a.code);
+          const itemName = a.code === 'KUR' ? 'KUR' : (multipliers[alarm.code]?.name || alarm.code);
           const typeLabel = isAlis ? 'alış' : 'satış';
           const condText = alarm.direction === 'above' ? 'üstüne çıktı' : 'altına indi';
           const msg = `${itemName} ${typeLabel} fiyatı ${fmt2(currentPrice)} TL ile hedef seviyenin ${condText}!`;
