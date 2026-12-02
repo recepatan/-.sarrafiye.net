@@ -796,6 +796,33 @@
       transform: translateY(-1px);
     }
 
+    .seo-product-passive {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(148, 163, 184, 0.16);
+      color: #475569;
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      cursor: default;
+    }
+
+    body.dark-mode .seo-product-passive {
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.12);
+    }
+
+    .seo-archive-note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    body.dark-mode .seo-archive-note {
+      color: #94a3b8;
+    }
+
     #jethaber-container { max-width: 820px; margin: 0 auto; position: relative; background: #000; overflow: hidden; border-radius: 4px; font-family: 'Oswald', sans-serif; min-height: 250px; line-height: 0; }
     #jethaber-container * { box-sizing: border-box; }
     #jethaber-container .flexslider { border: none; margin: 0; padding: 0; overflow: hidden; background: #000; }
@@ -1644,8 +1671,9 @@
           </button>
           <div class="seo-accordion-panel">
             <div class="seo-accordion-body" id="seo-products-accordion-body">
-              <p style="margin-bottom: 8px;">Canlı tabloda listelenen ürünlerin her birine tıklandığında o ürüne ait <strong>grafikli arşiv ekranına</strong> (<code>altinfiyatlari?urun=...</code>) gidilir ve geçmiş fiyat grafiği ile kayıtları görüntülenebilir. Sheets'ten yüklenen güncel ürün listesi aşağıda yer alır:</p>
+              <p style="margin-bottom: 8px;">Canlı tabloda yer alan ürünlerin adına tıklandığında ilgili ürünün <strong>grafikli arşiv ekranına</strong> (<code>altinfiyatlari?urun=...</code>) gidilir ve geçmiş fiyat grafiği ile kayıtları görüntülenebilir. Katsayı merkezinden yüklenen güncel ürün listesi aşağıda yer alır:</p>
               <div id="seoProductsListContainer">Mevcut ürünler yükleniyor...</div>
+              <p class="seo-archive-note"><strong>Arşiv Durumu Notu:</strong> Katsayı merkezinden gelen listenin son üç öğesi için arşiv yapısı henüz aktif değildir; bu kalemler bağlantısız olarak gösterilir.</p>
             </div>
           </div>
         </div>
@@ -1853,7 +1881,7 @@
                   "name": "Mevcut ürünler hangileridir ve ürün adına tıklayınca ne açılır?",
                   "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Canlı tabloda yer alan her ürün adına tıklandığında o ürünün grafikli arşiv ekranına gidilir ve geçmiş fiyat grafiği incelenebilir."
+                      "text": "Arşiv yapısı aktif olan ürünlerin adına tıklandığında o ürünün grafikli arşiv ekranına gidilir; katsayı merkezinden gelen son üç kalem için arşiv yapısı henüz aktif değildir."
                   }
               },
               {
@@ -2259,29 +2287,42 @@
     function renderSeoProductsList() {
       if (!DOM.seoProductsListContainer) return;
       const keys = Object.keys(multipliers);
-      const items = [{ label: 'KUR', slug: 'kur' }];
-      keys.forEach(k => {
-        const item = multipliers[k];
-        if (item && item.name) {
-          items.push({ label: item.name, slug: slugify(item.name) });
-        }
-      });
-
-      if (items.length <= 1 && keys.length === 0) {
-        DOM.seoProductsListContainer.textContent = 'Ürün listesi henüz yüklenmedi.';
-        return;
-      }
+      const validKeys = keys.filter(k => multipliers[k] && multipliers[k].name);
+      const archiveCutoffIndex = Math.max(0, validKeys.length - 3);
 
       const grid = document.createElement('div');
       grid.className = 'seo-product-grid';
-      items.forEach(entry => {
-        const a = document.createElement('a');
-        a.className = 'seo-product-link';
-        a.href = `altinfiyatlari?urun=${encodeURIComponent(entry.slug)}`;
-        a.textContent = entry.label;
-        a.title = `${entry.label} grafikli arşiv ekranına git`;
-        grid.appendChild(a);
+
+      const kurLink = document.createElement('a');
+      kurLink.className = 'seo-product-link';
+      kurLink.href = 'altinfiyatlari?urun=kur';
+      kurLink.textContent = 'KUR';
+      kurLink.title = 'KUR grafikli arşiv ekranına git';
+      grid.appendChild(kurLink);
+
+      validKeys.forEach((k, idx) => {
+        const item = multipliers[k];
+        if (idx >= archiveCutoffIndex) {
+          const span = document.createElement('span');
+          span.className = 'seo-product-passive';
+          span.textContent = item.name;
+          span.title = `${item.name} — Arşiv ekranı henüz aktif değil`;
+          grid.appendChild(span);
+        } else {
+          const slug = slugify(item.name);
+          const a = document.createElement('a');
+          a.className = 'seo-product-link';
+          a.href = `altinfiyatlari?urun=${encodeURIComponent(slug)}`;
+          a.textContent = item.name;
+          a.title = `${item.name} grafikli arşiv ekranına git`;
+          grid.appendChild(a);
+        }
       });
+
+      if (validKeys.length === 0) {
+        DOM.seoProductsListContainer.textContent = 'Ürün listesi henüz yüklenmedi.';
+        return;
+      }
 
       DOM.seoProductsListContainer.innerHTML = '';
       DOM.seoProductsListContainer.appendChild(grid);
@@ -2353,7 +2394,7 @@
       }
     }
 
-    function parseGoogleSheetsData(values) {
+    function parseCoefficientCenterData(values) {
       if (!Array.isArray(values)) return null;
       if (values[1]) {
         const sheetKurAlis = parseFloat(String(values[1][1] ?? '').replace(',', '.'));
@@ -2397,7 +2438,7 @@
       if (v[20]?.[1] && DOM.duyur) {
         DOM.duyur.innerHTML = v[20][1];
       }
-      return parseGoogleSheetsData(v);
+      return parseCoefficientCenterData(v);
     }
 
     async function initData() {
@@ -2409,7 +2450,7 @@
         
         multipliers = await loadSheetData();
         if (!multipliers || Object.keys(multipliers).length === 0) {
-          throw new Error('Google Sheets katsayı verisi okunamadı.');
+          throw new Error('Katsayı merkezi verisi okunamadı.');
         }
         
         initialWsUrl = socketSettings.wsUrl;
