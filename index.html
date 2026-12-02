@@ -166,6 +166,7 @@
       position: relative;
     }
 
+    /* --- TEMA DUYARLI SULUBOYA PALETİ STİLLERİ --- */
     .palette-wrapper {
       position: relative;
       display: inline-flex;
@@ -236,7 +237,7 @@
     }
 
     #tarih_alan {
-      font-size: clamp(12px, 1.25vw, 16px);
+      font-size: clamp(13px, 1.3vw, 17px);
       font-weight: 700;
       color: #fff;
     }
@@ -484,6 +485,7 @@
     body.dark-mode .price-up { animation: text-flash-green 0.6s step-end; }
     body.dark-mode .price-down { animation: text-flash-red 0.6s step-end; }
 
+    /* --- HABER SLİDER MOBİL STİLLERİ & ORİJİNAL MOBİL POPUP --- */
     #mobile-news-slider-wrapper {
       display: none;
       width: 100%;
@@ -619,7 +621,7 @@
       .mobile-footer-copy { font-size: 11px; font-weight: 600; opacity: 0.9; color: #e2e8f0; }
     }
 
-    /* --- SSS (FAQ) VE REHBER STİLLERİ --- */
+    /* --- SSS (FAQ) VE AI BAKIŞI UYUMLU REHBER STİLLERİ --- */
     .faq-container { width: 100%; border: 1px solid #ddd; border-radius: 8px; font-family: sans-serif; margin-top: 15px; background: #fff; transition: 0.3s; text-align: left; text-shadow: none; }
     .faq-item { border-bottom: 1px solid #eee; }
     .faq-item:last-child { border-bottom: none; }
@@ -821,6 +823,7 @@
       color: #94a3b8;
     }
 
+    /* --- REHBER İÇİ ELAZIĞ'DAKİ KUYUMCULAR LİSTESİ --- */
     .elazig-kuyumcular-rehber-list {
       list-style: none;
       padding: 0;
@@ -879,6 +882,7 @@
     #jethaber-container .flex-control-nav li a { width: 100% !important; height: 26px !important; line-height: 26px !important; display: flex !important; justify-content: center !important; align-items: center !important; background: #333 !important; color: #ffffff !important; font-size: 11px !important; font-weight: bold !important; border-radius: 3px !important; cursor: pointer !important; text-indent: 0 !important; overflow: visible !important; }
     #jethaber-container .flex-control-nav li a.flex-active { background: var(--main) !important; color: #fff !important; transition: background 0.3s ease; }
 
+    /* --- MASAÜSTÜ PENCERELERİ --- */
     #desktop-calc-overlay, #desktop-news-overlay {
       display: none;
       position: fixed;
@@ -1019,6 +1023,7 @@
 
     #jet-popup-ad-container { margin: 25px 0 15px 0; text-align: center; min-height: 60px; position: relative; width: 100%; }
 
+    /* Hesaplama & Araçlar Konteynırı */
     .asistan-konteynir {
       --bg-main: #ffffff;
       --bg-soft: #f1f3f4;
@@ -1348,7 +1353,7 @@
 
               const aylar = [
                 "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", 
-                "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+                "Temmuz", "Ağustos", "Eylul", "Ekim", "Kasım", "Aralık"
               ];
 
               const aySql = String(ay + 1).padStart(2, '0');
@@ -1366,6 +1371,7 @@
             })();
           </script>
           
+          <!-- Yeni Tema Duyarlı Suluboya Paleti Bölümü -->
           <div class="palette-wrapper">
             <button class="palette-toggle-btn" onclick="togglePaletteMenu(event)" title="Tema Renk Paleti">
               <i class="bi bi-palette"></i>
@@ -1383,17 +1389,19 @@
 
           <button id="dark_toggle_btn" onclick="toggleDarkMode()">☀️</button>
 
+          <!-- Masaüstüne Özel Hesaplama Araçları Butonu -->
           <a href="javascript:void(0);" class="desktop-header-btn calc-btn" onclick="openDesktopCalcModal()" title="Hesaplama ve Finans Araçları">
             <i class="bi bi-calculator"></i>
           </a>
 
+          <!-- Masaüstüne Özel Haberler Penceresi Butonu -->
           <a href="javascript:void(0);" class="desktop-header-btn news-btn" onclick="openDesktopNewsModal()" title="Haberler Penceresi">
             <i class="bi bi-newspaper"></i>
           </a>
         </div>
       </div>
       <div style="text-align:right">
-        <div id="tarih_alan">--.--.---- · --:--:--</div>
+        <div id="tarih_alan">--.--.----</div>
         <div style="display: flex; align-items: center; justify-content: flex-end; gap: 6px;">
           <span id="connection_status_icon" title="Canlı Bağlantı Aktif" style="display: inline-block; color: #16a34a; font-size: 15px;"><i class="bi bi-wifi"></i></span>
           <div id="fiyat_zaman_doviz">00:00:00</div>
@@ -1624,8 +1632,10 @@
                 <img id="jet-popup-img" src="" alt="Haber" />
                 <div id="jet-popup-title"></div>
                 <div id="jet-popup-ad-container">
+                    <!-- Admatic INPAGE ads START -->
                     <ins data-publisher="adm-pub-7998141991" data-ad-network="68fb6b17eda7398bcea85b3c" data-ad-type-id="995718032" class="adm-ads-area"></ins>
                     <script type="text/javascript" src="https://static.cdn.admatic.com.tr/showad/showad.min.js"></script>
+                    <!-- Admatic INPAGE ads END -->
                 </div>
                 <div id="jet-popup-desc"></div>
             </div>
@@ -1648,10 +1658,11 @@
 
   <!-- Mobil SEO & Telif Alt Bilgi -->
   <footer class="mobile-footer">
+    <!-- Footer Üst Kısmı: SSS ve Google AI Bakışı Uyumlu Rehber -->
     <div class="faq-container">
       <div class="faq-item">
         <button class="faq-question" onclick="toggleFAQ(this)">Google arama sonuçlarındaki fiyatlar neden canlı ekranla farklı olabilir? <span>+</span></button>
-        <div class="faq-answer"><p>Altın ve döviz kurları serbest piyasada saniyeler içinde değişmektedir. Google arama sonuçları ve yapay zeka özetleri verileri anlık olarak değil, önbellek üzerinden gecikmeli yansıtır. Güncel alış-satış rakamları için sayfamızdaki canlı tabloyu takip etmelisiniz.</p></div>
+        <div class="faq-answer"><p>Altın ve döviz kurları serbest piyasada saniyeler içinde değişmektedir. Google arama sonuçları ve yapay zeka özetleri (AI Bakışı) verileri anlık olarak değil, önbellek (cache) üzerinden gecikmeli yansıtır. Güncel alış-satış rakamları için sayfamızdaki canlı tabloyu takip etmelisiniz.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-question" onclick="toggleFAQ(this)">Elazığ Altın Fiyatları anlık olarak nasıl takip edilir? <span>+</span></button>
@@ -1669,7 +1680,7 @@
 
       <div class="live-price-notice">
         <i class="bi bi-exclamation-triangle-fill me-1" style="color: #d97706;"></i>
-        <strong>Canlı Veri Uyarısı:</strong> Altın ve döviz fiyatları serbest piyasada anlık olarak değişmektedir. Google arama sonuçları ve yapay zeka özetleri bu değişimleri anlık yansıtmaz ve geçmiş saatlere ait önbellek verilerini gösterebilir. İşlem yapmadan önce yukarıdaki canlı tabloda yer alan saat bilgisini ve anlık rakamları kontrol ediniz.
+        <strong>Canlı Veri Uyarısı:</strong> Altın ve döviz fiyatları serbest piyasada anlık olarak değişmektedir. Google arama sonuçları ve yapay zeka özetleri (AI Bakışı) bu değişimleri anlık yansıtmaz ve geçmiş saatlere ait önbellek verilerini gösterebilir. İşlem yapmadan önce yukarıdaki canlı tabloda yer alan saat bilgisini ve anlık rakamları kontrol ediniz.
       </div>
 
       <div class="seo-accordion-list">
@@ -1700,9 +1711,9 @@
           </button>
           <div class="seo-accordion-panel">
             <div class="seo-accordion-body" id="seo-products-accordion-body">
-              <p style="margin-bottom: 8px;">Tabloda yer alan ürünlerin adına tıklandığında ilgili ürünün <strong>grafikli arşiv ekranına</strong> (<code>altinfiyatlari?urun=...</code>) gidilir ve geçmiş fiyat grafiği ile kayıtları görüntülenebilir. Güncel ürün listesi aşağıda yer alır:</p>
+              <p style="margin-bottom: 8px;">Canlı tabloda yer alan ürünlerin adına tıklandığında ilgili ürünün <strong>grafikli arşiv ekranına</strong> (<code>altinfiyatlari?urun=...</code>) gidilir ve geçmiş fiyat grafiği ile kayıtları görüntülenebilir. Katsayı merkezinden yüklenen güncel ürün listesi aşağıda yer alır:</p>
               <div id="seoProductsListContainer">Mevcut ürünler yükleniyor...</div>
-              <p class="seo-archive-note"><strong>Arşiv Durumu Notu:</strong> Listenin son üç öğesi için arşiv yapısı henüz aktif değildir; bu kalemler bağlantısız olarak gösterilir.</p>
+              <p class="seo-archive-note"><strong>Arşiv Durumu Notu:</strong> Katsayı merkezinden gelen listenin son üç öğesi için arşiv yapısı henüz aktif değildir; bu kalemler bağlantısız olarak gösterilir.</p>
             </div>
           </div>
         </div>
@@ -1757,7 +1768,7 @@
           </div>
         </div>
 
-        <!-- Elazığ'daki Kuyumcular Akordeonu -->
+        <!-- Son Hane: Elazığ'daki Kuyumcular Akordeonu -->
         <div class="seo-accordion-item">
           <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
             <span>Elazığ'daki Kuyumcular</span>
@@ -1877,18 +1888,6 @@
                 <li class="kuyumcu-kart"><span class="kuyumcu-ad">108. Yumakgil Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
                 <li class="kuyumcu-kart"><span class="kuyumcu-ad">109. Yumakgiller Kuyumculuk</span><span class="kuyumcu-iletisim">Adres: İzzetpaşa Mah., Hürriyet Cad., İzzetpaşa Camii Pasajı No:3, Merkez, Elazığ</span></li>
               </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="seo-accordion-item">
-          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
-            <span>Google arama sonuçlarındaki fiyatlar neden canlı ekranla farklı olabilir?</span>
-            <span class="seo-accordion-icon">+</span>
-          </button>
-          <div class="seo-accordion-panel">
-            <div class="seo-accordion-body">
-              <p style="margin-bottom: 0;">Altın ve döviz kurları serbest piyasada saniyeler içinde değişmektedir. Arama motoru sonuçları ve özet kutuları verileri anlık olarak değil, önbellek üzerinden gecikmeli yansıtabilir. Güncel alış-satış rakamları için sayfadaki canlı tabloyu ve saat göstergesini esas almalısınız.</p>
             </div>
           </div>
         </div>
@@ -2038,7 +2037,7 @@
                   "name": "Site nasıl kullanılır? Butonlar, renk paleti, hesaplama ve haber kutusu ne işe yarar?",
                   "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Üst çubuktaki grafikli arşiv butonu geçmiş gün ve ürün grafiklerine götürür; renk paleti tema renklerini değiştirir; gece/gündüz butonu görünüm modunu çevirir; hesaplama araçları varlık-TL çevirisi, zekat, arbitraj ve fiyat alarmı sunar; haber kutusu ve penceresi güncel haberleri gösterir. Fiyatlar canlı değiştiği için arama özetleri anlık olmayabilir."
+                      "text": "Üst çubuktaki grafikli arşiv butonu geçmiş gün ve ürün grafiklerine götürür; renk paleti tema renklerini değiştirir; gece/gündüz butonu görünüm modunu çevirir; hesaplama araçları varlık-TL çevirisi, zekat, arbitraj ve fiyat alarmı sunar; haber kutusu ve penceresi güncel haberleri gösterir. Fiyatlar canlı değiştiği için Google özetleri anlık olmayabilir."
                   }
               },
               {
@@ -2046,7 +2045,7 @@
                   "name": "Mevcut ürünler hangileridir ve ürün adına tıklayınca ne açılır?",
                   "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Arşiv yapısı aktif olan ürünlerin adına tıklandığında o ürünün grafikli arşiv ekranına gidilir; son üç kalem için arşiv yapısı henüz aktif değildir."
+                      "text": "Arşiv yapısı aktif olan ürünlerin adına tıklandığında o ürünün grafikli arşiv ekranına gidilir; katsayı merkezinden gelen son üç kalem için arşiv yapısı henüz aktif değildir."
                   }
               },
               {
@@ -2054,7 +2053,7 @@
                   "name": "Google arama sonuçlarındaki fiyatlar neden canlı ekranla farklı olabilir?",
                   "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Altın ve döviz kurları serbest piyasada saniyeler içinde değişmektedir. Arama sonuçları ve özetleri verileri anlık olarak değil, önbellek üzerinden gecikmeli yansıtır. Güncel alış-satış rakamları için sayfadaki canlı tabloyu takip etmelisiniz."
+                      "text": "Altın ve döviz kurları serbest piyasada saniyeler içinde değişmektedir. Google arama sonuçları ve yapay zeka özetleri (AI Bakışı) verileri anlık olarak değil, önbellek (cache) üzerinden gecikmeli yansıtır. Güncel alış-satış rakamları için sayfamızdaki canlı tabloyu takip etmelisiniz."
                   }
               },
               {
@@ -2070,7 +2069,7 @@
                   "name": "Elazığ Kuyumcular Odası piyasası ile sitemizdeki fiyatlar uyumlu mu?",
                   "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Evet, tablomuzdaki rakamlar Elazığ Kuyumcular Odası (EKEO) tavsiye edilen fiyat listesi ve İzzetpaşa Kuyumcular Çarşısı piyasa hareketleriyle uyumlu şekilde canlı olarak sunulur."
+                      "text": "Evet, tablomuzdaki rakamlar Elazığ Kuyumcular Odası (EKEO) tavsiye edilen fiyat listesi ve İzzetpaşa Kuyumcular Çarşısı piyasa hareketleriyle uyumlu şekilde canlı olarak hesaplanır."
                   }
               }
           ]
@@ -2087,6 +2086,9 @@
 
   <!-- JavaScript Kod Alanı -->
   <script>
+    /* =============================================================
+       MASAÜSTÜ HESAPLAMA VE HABERLER MODAL YÖNETİMİ
+    ============================================================= */
     function openDesktopCalcModal() {
       const modalOverlay = document.getElementById('desktop-calc-overlay');
       const modalBody = document.getElementById('desktop-calc-body');
@@ -2206,6 +2208,9 @@
       }
     }
 
+    /* =============================================================
+       DİNAMİK REKLAM SERVİSİ
+    ============================================================= */
     async function loadAdsFromCentralServer() {
       try {
         const response = await fetch('https://api.sarrafiye.net/reklam.json', { cache: 'no-cache' });
@@ -2239,6 +2244,9 @@
       });
     }
 
+    /* =============================================================
+       HABER SLİDER JAVASCRIPT MOTORU
+    ============================================================= */
     (function($) {
         $(document).ready(function() {
             var trtRssUrl = "https://haber.sarrafiye.net/trthaber.json";
@@ -2386,6 +2394,9 @@
         });
     })(jQuery);
 
+    /* =============================================================
+       ANLIK ALTIN/DÖVİZ VE UYGULAMA MANTIĞI
+    ============================================================= */
     const nf0 = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
     const nf1 = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const nf2 = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -2517,15 +2528,15 @@
     }
 
     const DAYS = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
-    const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+    const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylul", "Ekim", "Kasım", "Aralık"];
 
     function updateClock() {
       const now = new Date();
-      const timeString = now.toTimeString().split(' ')[0];
       if (DOM.tarihAlan) {
-        DOM.tarihAlan.innerText = `${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()}, ${DAYS[now.getDay()]} · ${timeString}`;
+        DOM.tarihAlan.innerText = `${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()}, ${DAYS[now.getDay()]}`;
       }
       if (DOM.fiyatZamanDoviz && !window.isLiveSocketActive) {
+        const timeString = now.toTimeString().split(' ')[0];
         if (DOM.fiyatZamanDoviz.innerText !== timeString) {
           DOM.fiyatZamanDoviz.innerText = timeString;
           DOM.fiyatZamanDoviz.classList.remove('clock-update-red', 'clock-update-green');
@@ -3277,7 +3288,7 @@
         if (triggered) {
           alarm.active = false;
           localStorage.setItem('elazig_alarms', JSON.stringify(priceAlarms));
-          const itemName = a.code === 'KUR' ? 'KUR' : (multipliers[a.code]?.name || a.code);
+          const itemName = a.code === 'KUR' ? 'KUR' : (multipliers[alarm.code]?.name || alarm.code);
           const typeLabel = isAlis ? 'alış' : 'satış';
           const condText = alarm.direction === 'above' ? 'üstüne çıktı' : 'altına indi';
           const msg = `${itemName} ${typeLabel} fiyatı ${fmt2(currentPrice)} TL ile hedef seviyenin ${condText}!`;
@@ -3308,7 +3319,6 @@
       const borderColor = localStorage.getItem('secilen_kenar_renk_v2');
       if (mainColor && borderColor) setT(mainColor, borderColor);
 
-      updateClock();
       initData();
       loadAdsFromCentralServer();
       renderAlarmsList();
