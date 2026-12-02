@@ -765,6 +765,26 @@
       border-top-color: rgba(255, 255, 255, 0.08);
     }
 
+    .elazig-live-price-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 6px;
+    }
+
+    .elazig-live-price-item {
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.07);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: inherit;
+    }
+
     .seo-product-grid {
       display: flex;
       flex-wrap: wrap;
@@ -1684,6 +1704,22 @@
       </div>
 
       <div class="seo-accordion-list">
+        <!-- Akordion İlk Sıra: Dinamik Tarih, Saat ve Güncel Elazığ Altın Fiyatları Listesi -->
+        <div class="seo-accordion-item" id="live-prices-accordion-item">
+          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)" id="livePricesAccordionBtn" title="Bugün Güncel Elazığ Altın Fiyatları Listesi">
+            <span id="livePricesAccordionTitle">Bugün 03 Aralık 2026 Günü Saat : 00:00:00 Güncel Elazığ Altın Fiyatları</span>
+            <span class="seo-accordion-icon">+</span>
+          </button>
+          <div class="seo-accordion-panel">
+            <div class="seo-accordion-body" id="live-prices-accordion-body">
+              <p style="margin-bottom: 8px;" id="livePricesAccordionSummary">Katsayı merkezinden gelen güncel Elazığ alış ve satış fiyatları:</p>
+              <ul class="elazig-live-price-list" id="livePricesAccordionList">
+                <li class="elazig-live-price-item" title="Elazığ Altın Fiyatları yükleniyor...">Fiyat listesi yükleniyor...</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
         <div class="seo-accordion-item">
           <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
             <span>Site nasıl kullanılır? Butonlar, renk paleti, hesaplama ve haber kutusu ne işe yarar?</span>
@@ -2032,6 +2068,14 @@
           "@type": "FAQPage",
           "name": "Elazığ Altın Fiyatları ve Canlı Piyasa Rehberi SSS",
           "mainEntity": [
+              {
+                  "@type": "Question",
+                  "name": "Bugün Güncel Elazığ Altın Fiyatları",
+                  "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Katsayı merkezinden gelen verilere göre Elazığ güncel altın alış ve satış fiyatları sayfadaki canlı tabloda ve rehber listesinde gösterilmektedir."
+                  }
+              },
               {
                   "@type": "Question",
                   "name": "Site nasıl kullanılır? Butonlar, renk paleti, hesaplama ve haber kutusu ne işe yarar?",
@@ -2445,8 +2489,103 @@
       fiyatZamanDoviz: document.getElementById('fiyat_zaman_doviz'),
       tarihAlan: document.getElementById('tarih_alan'),
       duyur: document.getElementById('duyur'),
-      seoProductsListContainer: document.getElementById('seoProductsListContainer')
+      seoProductsListContainer: document.getElementById('seoProductsListContainer'),
+      livePricesAccordionBtn: document.getElementById('livePricesAccordionBtn'),
+      livePricesAccordionTitle: document.getElementById('livePricesAccordionTitle'),
+      livePricesAccordionSummary: document.getElementById('livePricesAccordionSummary'),
+      livePricesAccordionList: document.getElementById('livePricesAccordionList')
     };
+
+    const DAYS = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+    const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylul", "Ekim", "Kasım", "Aralık"];
+
+    function getFormattedDeviceDateTime() {
+      const now = new Date();
+      const gunPadded = String(now.getDate()).padStart(2, '0');
+      const ayAdi = MONTHS[now.getMonth()];
+      const yil = now.getFullYear();
+      const gunAdi = DAYS[now.getDay()];
+      const saatStr = now.toTimeString().split(' ')[0];
+      return {
+        now,
+        gunPadded,
+        ayAdi,
+        yil,
+        gunAdi,
+        saatStr,
+        tarihMetni: `${gunPadded} ${ayAdi} ${yil} ${gunAdi}`
+      };
+    }
+
+    function updateLivePricesAccordion() {
+      if (!DOM.livePricesAccordionTitle || !DOM.livePricesAccordionList) return;
+
+      const dt = getFormattedDeviceDateTime();
+      const headerText = `Bugün ${dt.gunPadded} ${dt.ayAdi} ${dt.yil} Günü Saat : ${dt.saatStr} Güncel Elazığ Altın Fiyatları`;
+      DOM.livePricesAccordionTitle.textContent = headerText;
+      if (DOM.livePricesAccordionBtn) {
+        DOM.livePricesAccordionBtn.setAttribute('title', `${headerText} (${dt.gunAdi})`);
+      }
+      if (DOM.livePricesAccordionSummary) {
+        DOM.livePricesAccordionSummary.textContent = `Katsayı merkezinden gelen güncel veriler (${dt.tarihMetni} · Saat ${dt.saatStr}):`;
+      }
+
+      const keys = Object.keys(multipliers);
+      const rows = [];
+
+      const kurAlisStr = fmt2(Number(currentAlis) || 0);
+      const kurSatisStr = fmt2(Number(currentSatis) || 0);
+      rows.push({
+        name: 'KUR',
+        alisText: `${kurAlisStr} TL`,
+        satisText: `${kurSatisStr} TL`
+      });
+
+      const filteredKeys = keys.slice(0, -3);
+      filteredKeys.forEach((key) => {
+        const item = multipliers[key];
+        if (!item || !item.name) return;
+        const alisVal = getUnitPrice(key, true);
+        const satisVal = getUnitPrice(key, false);
+        const isGroup1 = keys.slice(0, 5).includes(key);
+        rows.push({
+          name: item.name,
+          alisText: `${isGroup1 ? fmt(alisVal) : fmt(alisVal)} TL`,
+          satisText: `${isGroup1 ? fmt(satisVal) : fmt(satisVal)} TL`
+        });
+      });
+
+      const baseMultiplierItem = (keys.length >= 2) ? multipliers[keys[1]] : multipliers[keys[0]];
+      if (baseMultiplierItem) {
+        [40, 35, 30, 25, 20, 15, 10].forEach((m) => {
+          const calcBuy = roundToNearest5(kurRowSatis * baseMultiplierItem.mAl * m);
+          const calcSell = roundToNearest5(kurRowSatis * baseMultiplierItem.mSat * m);
+          rows.push({
+            name: `${m} gr Bilezik`,
+            alisText: `${fmt(calcBuy)} TL`,
+            satisText: `${fmt(calcSell)} TL`
+          });
+        });
+      }
+
+      if (keys.length === 0) {
+        DOM.livePricesAccordionList.innerHTML = `<li class="elazig-live-price-item" title="${headerText} — Katsayı verisi bekleniyor...">Katsayı merkezinden fiyat verisi yükleniyor...</li>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      rows.forEach((r) => {
+        const li = document.createElement('li');
+        li.className = 'elazig-live-price-item';
+        const lineText = `Elazığ ${r.name} ${r.alisText} - ${r.satisText}`;
+        li.textContent = lineText;
+        li.setAttribute('title', `${lineText} | ${dt.tarihMetni} Saat ${dt.saatStr}`);
+        frag.appendChild(li);
+      });
+
+      DOM.livePricesAccordionList.innerHTML = '';
+      DOM.livePricesAccordionList.appendChild(frag);
+    }
 
     function renderSeoProductsList() {
       if (!DOM.seoProductsListContainer) return;
@@ -2523,20 +2662,18 @@
       document.documentElement.style.setProperty('--main', mainColor);
       document.documentElement.style.setProperty('--border', borderColor);
       localStorage.setItem('secilen_ana_renk_v2', mainColor);
+      localStorage.setItem('secilen_kenar_renar_v2', borderColor);
       localStorage.setItem('secilen_kenar_renk_v2', borderColor);
       document.getElementById('paletteDropdown')?.classList.remove('show');
     }
 
-    const DAYS = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
-    const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylul", "Ekim", "Kasım", "Aralık"];
-
     function updateClock() {
-      const now = new Date();
+      const dt = getFormattedDeviceDateTime();
       if (DOM.tarihAlan) {
-        DOM.tarihAlan.innerText = `${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()}, ${DAYS[now.getDay()]}`;
+        DOM.tarihAlan.innerText = `${dt.now.getDate()} ${dt.ayAdi} ${dt.yil}, ${dt.gunAdi}`;
       }
       if (DOM.fiyatZamanDoviz && !window.isLiveSocketActive) {
-        const timeString = now.toTimeString().split(' ')[0];
+        const timeString = dt.saatStr;
         if (DOM.fiyatZamanDoviz.innerText !== timeString) {
           DOM.fiyatZamanDoviz.innerText = timeString;
           DOM.fiyatZamanDoviz.classList.remove('clock-update-red', 'clock-update-green');
@@ -2556,6 +2693,7 @@
           icon.innerHTML = '<i class="bi bi-wifi-off"></i>';
         }
       }
+      updateLivePricesAccordion();
     }
 
     function parseCoefficientCenterData(values) {
@@ -2623,6 +2761,7 @@
         updateSelectOptions();
         renderSeoProductsList();
         updateTableValues(currentAlis, currentSatis);
+        updateLivePricesAccordion();
         toplamHesapla();
         
         DOM.status.style.display = 'none';
@@ -2647,6 +2786,7 @@
               updateSelectOptions();
               renderSeoProductsList();
               updateTableValues(currentAlis, currentSatis);
+              updateLivePricesAccordion();
             }
           } catch (e) {
             console.error("Katsayı güncelleme hatası:", e);
@@ -2656,6 +2796,7 @@
       } catch (err) {
         DOM.status.className = 'status-msg error-msg';
         DOM.status.innerText = 'Hata: ' + err.message;
+        updateLivePricesAccordion();
       }
     }
 
@@ -2717,6 +2858,7 @@
       }
       
       updateTableValues(currentAlis, currentSatis);
+      updateLivePricesAccordion();
       toplamHesapla();
       calculateZekat();
       calculateArbitrage();
@@ -3288,7 +3430,7 @@
         if (triggered) {
           alarm.active = false;
           localStorage.setItem('elazig_alarms', JSON.stringify(priceAlarms));
-          const itemName = a.code === 'KUR' ? 'KUR' : (multipliers[alarm.code]?.name || alarm.code);
+          const itemName = alarm.code === 'KUR' ? 'KUR' : (multipliers[alarm.code]?.name || alarm.code);
           const typeLabel = isAlis ? 'alış' : 'satış';
           const condText = alarm.direction === 'above' ? 'üstüne çıktı' : 'altına indi';
           const msg = `${itemName} ${typeLabel} fiyatı ${fmt2(currentPrice)} TL ile hedef seviyenin ${condText}!`;
@@ -3319,6 +3461,7 @@
       const borderColor = localStorage.getItem('secilen_kenar_renk_v2');
       if (mainColor && borderColor) setT(mainColor, borderColor);
 
+      updateClock();
       initData();
       loadAdsFromCentralServer();
       renderAlarmsList();
