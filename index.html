@@ -751,7 +751,7 @@
     }
 
     .seo-accordion-item.active .seo-accordion-panel {
-      max-height: 2000px;
+      max-height: 3000px;
     }
 
     .seo-accordion-body {
@@ -763,6 +763,37 @@
 
     body.dark-mode .seo-accordion-body {
       border-top-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .seo-product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .seo-product-link {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      background: rgba(245, 158, 11, 0.14);
+      color: #202124;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    body.dark-mode .seo-product-link {
+      color: #f8fafc;
+      background: rgba(245, 158, 11, 0.18);
+    }
+
+    .seo-product-link:hover {
+      background: var(--border);
+      color: #000;
+      transform: translateY(-1px);
     }
 
     #jethaber-container { max-width: 820px; margin: 0 auto; position: relative; background: #000; overflow: hidden; border-radius: 4px; font-family: 'Oswald', sans-serif; min-height: 250px; line-height: 0; }
@@ -821,7 +852,7 @@
 
     body.dark-mode #desktop-calc-content,
     body.dark-mode #desktop-news-content,
-    body.dark-mode #desktop-calc-body,
+    body:not(.dark-mode) #desktop-calc-body,
     body.dark-mode #desktop-news-body {
       background: #18181b !important;
       color: #f4f4e5 !important;
@@ -1588,6 +1619,39 @@
       <div class="seo-accordion-list">
         <div class="seo-accordion-item">
           <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
+            <span>Site nasıl kullanılır? Butonlar, renk paleti, hesaplama ve haber kutusu ne işe yarar?</span>
+            <span class="seo-accordion-icon">+</span>
+          </button>
+          <div class="seo-accordion-panel">
+            <div class="seo-accordion-body">
+              <p style="margin-bottom: 8px;">Üst menüdeki simgeler ve sayfa bölümleri şu işlevlerle çalışır:</p>
+              <ul style="list-style-type: disc; padding-left: 20px; margin-bottom: 0;">
+                <li style="margin-bottom: 6px;"><strong>Grafikli Arşiv Butonu (Üst Bar Sol):</strong> İlgili günün veya seçtiğiniz ürünün <strong>grafikli arşiv ekranına</strong> geçiş sağlar; fiyatların zaman içindeki değişim grafiğini inceleyebilirsiniz.</li>
+                <li style="margin-bottom: 6px;"><strong>Renk Paleti (Palet Simgesi):</strong> Ana tema ve kenarlık renklerini (Koyu Bordo, Zümrüt Yeşili, Yakut Kırmızısı, Kraliyet Moru, Antrasit Gri, Gece Laciverti, Petrol Turkuazı) değiştirir ve tercihinizi tarayıcıda saklar.</li>
+                <li style="margin-bottom: 6px;"><strong>Gece / Gündüz Modu (Güneş / Ay Butonu):</strong> Tablo ve arka plan kontrastını karanlık ve aydınlık mod arasında değiştirir.</li>
+                <li style="margin-bottom: 6px;"><strong>Hesaplama ve Finans Araçları (Hesap Makinesi Butonu / Alt Panel):</strong> <em>Varlık → TL</em> ve <em>TL → Varlık</em> çevirisi, <em>Bozdurma (Alış) / Satın Alma (Satış)</em> seçimi, <em>Zekat (%2,5)</em> hesaplama, <em>Arbitraj</em> parite çevirici ve hedef fiyat <em>Alarmlar</em> kurma araçlarını sunar. Masaüstünde pencere olarak açılır, mobilde tabloların altında yer alır.</li>
+                <li style="margin-bottom: 6px;"><strong>Haber Kutusu ve Penceresi (Gazete Butonu / Alt Slider):</strong> Piyasa ve gündem haberlerini okumanızı sağlar. Masaüstünde önceki/sonraki oklarıyla pencere içinde açılır; mobilde alttaki haber kaydırıcısından (slider) dokunarak detay penceresinde okuyabilirsiniz.</li>
+                <li style="margin-bottom: 0;"><strong>Bağlantı ve Saat Göstergesi (Sağ Üst):</strong> Canlı veri bağlantısının aktiflik durumunu (yeşil/kırmızı Wi-Fi simgesi) ve fiyatların son güncellenme saatini gösterir. Fiyatlar canlı ve anlık değiştiği için Google arama sonuçları veya özetleri anlık yansımayabilir; her zaman canlı tablodaki saati ve rakamları esas alınız.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="seo-accordion-item">
+          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
+            <span>Mevcut ürünler hangileridir ve ürün adına tıklayınca ne açılır?</span>
+            <span class="seo-accordion-icon">+</span>
+          </button>
+          <div class="seo-accordion-panel">
+            <div class="seo-accordion-body" id="seo-products-accordion-body">
+              <p style="margin-bottom: 8px;">Canlı tabloda listelenen ürünlerin her birine tıklandığında o ürüne ait <strong>grafikli arşiv ekranına</strong> (<code>altinfiyatlari?urun=...</code>) gidilir ve geçmiş fiyat grafiği ile kayıtları görüntülenebilir. Sheets'ten yüklenen güncel ürün listesi aşağıda yer alır:</p>
+              <div id="seoProductsListContainer">Mevcut ürünler yükleniyor...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="seo-accordion-item">
+          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
             <span>Elazığ'da canlı altın fiyatları nasıl ve ne sıklıkla güncellenir?</span>
             <span class="seo-accordion-icon">+</span>
           </button>
@@ -1597,7 +1661,7 @@
               <ul style="list-style-type: disc; padding-left: 20px; margin-bottom: 0;">
                 <li style="margin-bottom: 5px;"><strong>Anlık Akış:</strong> Tablonun sağ üst köşesindeki saat göstergesi, verinin en son ne zaman güncellendiğini gösterir.</li>
                 <li style="margin-bottom: 5px;"><strong>Google Gecikme Farkı:</strong> Google arama motoru sonuçlarında görünen rakamlar statik indeksleme nedeniyle anlık piyasa hareketlerinin gerisinde kalabilir.</li>
-                <li style="margin-bottom: 0;"><strong>Arşiv Takibi:</strong> Geçmiş günlere ait kapanış ve gün içi verilerine üst menüdeki arşiv bağlantısından ulaşabilirsiniz.</li>
+                <li style="margin-bottom: 0;"><strong>Grafikli Arşiv Takibi:</strong> Geçmiş günlere ait kapanış ve gün içi verilerine üst menüdeki arşiv bağlantısından veya ürün adına tıklayarak ulaşabilirsiniz.</li>
               </ul>
             </div>
           </div>
@@ -1631,23 +1695,6 @@
                 <li style="margin-bottom: 5px;"><strong>Gram ve Külçe Altın:</strong> 24 ayar (0,995) ve 22 ayar gram altın fiyatları doğrudan has altın kuru üzerinden belirlenir.</li>
                 <li style="margin-bottom: 5px;"><strong>Sarrafiye Grubu:</strong> Yeni ve eski tarihli çeyrek, yarım, tam (ziynet) ve ata cumhuriyet altını Darphane standart ağırlıklarına göre fiyatlanır.</li>
                 <li style="margin-bottom: 0;"><strong>22 Ayar Bilezik:</strong> 10 gramdan 40 grama kadar standart bilezik seçenekleri, işçilik oranlarına göre alış ve satış tablolarında ayrı ayrı listelenir.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="seo-accordion-item">
-          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
-            <span>Elazığ altın hesaplama, zekat ve fiyat alarmı araçları nasıl kullanılır?</span>
-            <span class="seo-accordion-icon">+</span>
-          </button>
-          <div class="seo-accordion-panel">
-            <div class="seo-accordion-body">
-              <p style="margin-bottom: 8px;">Sayfamızda yer alan finans araçları, o anki canlı alış ve satış kurlarını doğrudan kullanarak hatasız hesaplama yapmanızı sağlar:</p>
-              <ul style="list-style-type: disc; padding-left: 20px; margin-bottom: 0;">
-                <li style="margin-bottom: 5px;"><strong>Hesaplama Aracı:</strong> Elinizdeki altın veya döviz miktarının bozdurma (alış) ya da satın alma (satış) karşılığını TL cinsinden anında toplar.</li>
-                <li style="margin-bottom: 5px;"><strong>Zekat ve Arbitraj:</strong> Varlık tutarınızın 1/40 (%2,5) zekat karşılığını veya farklı altın/döviz birimleri arasındaki çapraz pariteyi hesaplar.</li>
-                <li style="margin-bottom: 0;"><strong>Canlı Fiyat Alarmı:</strong> Belirlediğiniz bir ürün hedef fiyata ulaştığında tarayıcınız üzerinden sesli ve görsel bildirim almanızı sağlar.</li>
               </ul>
             </div>
           </div>
@@ -1795,6 +1842,22 @@
           "mainEntity": [
               {
                   "@type": "Question",
+                  "name": "Site nasıl kullanılır? Butonlar, renk paleti, hesaplama ve haber kutusu ne işe yarar?",
+                  "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Üst çubuktaki grafikli arşiv butonu geçmiş gün ve ürün grafiklerine götürür; renk paleti tema renklerini değiştirir; gece/gündüz butonu görünüm modunu çevirir; hesaplama araçları varlık-TL çevirisi, zekat, arbitraj ve fiyat alarmı sunar; haber kutusu ve penceresi güncel haberleri gösterir. Fiyatlar canlı değiştiği için Google özetleri anlık olmayabilir."
+                  }
+              },
+              {
+                  "@type": "Question",
+                  "name": "Mevcut ürünler hangileridir ve ürün adına tıklayınca ne açılır?",
+                  "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Canlı tabloda yer alan her ürün adına tıklandığında o ürünün grafikli arşiv ekranına gidilir ve geçmiş fiyat grafiği incelenebilir."
+                  }
+              },
+              {
+                  "@type": "Question",
                   "name": "Google arama sonuçlarındaki fiyatlar neden canlı ekranla farklı olabilir?",
                   "acceptedAnswer": {
                       "@type": "Answer",
@@ -1815,14 +1878,6 @@
                   "acceptedAnswer": {
                       "@type": "Answer",
                       "text": "Evet, tablomuzdaki rakamlar Elazığ Kuyumcular Odası (EKEO) tavsiye edilen fiyat listesi ve İzzetpaşa Kuyumcular Çarşısı piyasa hareketleriyle uyumlu şekilde canlı olarak hesaplanır."
-                  }
-              },
-              {
-                  "@type": "Question",
-                  "name": "Elazığ piyasasında gram altın, çeyrek altın ve 22 ayar bilezik nasıl hesaplanır?",
-                  "acceptedAnswer": {
-                      "@type": "Answer",
-                      "text": "Elazığ kuyumculuk piyasasında tüm sarrafiye ve bilezik fiyatları, güncel has altın (KUR) satış fiyatı baz alınarak belirli milyem ve işçilik katsayılarıyla hesaplanır."
                   }
               }
           ]
@@ -2197,8 +2252,40 @@
       specialProductsContainerBox: document.getElementById('specialProductsContainerBox'),
       fiyatZamanDoviz: document.getElementById('fiyat_zaman_doviz'),
       tarihAlan: document.getElementById('tarih_alan'),
-      duyur: document.getElementById('duyur')
+      duyur: document.getElementById('duyur'),
+      seoProductsListContainer: document.getElementById('seoProductsListContainer')
     };
+
+    function renderSeoProductsList() {
+      if (!DOM.seoProductsListContainer) return;
+      const keys = Object.keys(multipliers);
+      const items = [{ label: 'KUR', slug: 'kur' }];
+      keys.forEach(k => {
+        const item = multipliers[k];
+        if (item && item.name) {
+          items.push({ label: item.name, slug: slugify(item.name) });
+        }
+      });
+
+      if (items.length <= 1 && keys.length === 0) {
+        DOM.seoProductsListContainer.textContent = 'Ürün listesi henüz yüklenmedi.';
+        return;
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'seo-product-grid';
+      items.forEach(entry => {
+        const a = document.createElement('a');
+        a.className = 'seo-product-link';
+        a.href = `altinfiyatlari?urun=${encodeURIComponent(entry.slug)}`;
+        a.textContent = entry.label;
+        a.title = `${entry.label} grafikli arşiv ekranına git`;
+        grid.appendChild(a);
+      });
+
+      DOM.seoProductsListContainer.innerHTML = '';
+      DOM.seoProductsListContainer.appendChild(grid);
+    }
 
     let resizeAnimationFrame;
     function autoScaleFonts() {
@@ -2329,6 +2416,7 @@
         
         buildDOMStructure(true);
         updateSelectOptions();
+        renderSeoProductsList();
         updateTableValues(currentAlis, currentSatis);
         toplamHesapla();
         
@@ -2352,6 +2440,7 @@
               }
               buildDOMStructure(true);
               updateSelectOptions();
+              renderSeoProductsList();
               updateTableValues(currentAlis, currentSatis);
             }
           } catch (e) {
