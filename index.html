@@ -771,18 +771,29 @@
       margin: 8px 0 0 0;
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 6px;
+      gap: 8px;
     }
 
     .elazig-live-price-item {
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 6px;
       border: 1px solid rgba(245, 158, 11, 0.35);
       background: rgba(245, 158, 11, 0.07);
       font-size: 12.5px;
-      font-weight: 700;
-      line-height: 1.4;
+      line-height: 1.45;
       color: inherit;
+      cursor: help;
+    }
+
+    .elazig-live-price-title {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .elazig-live-price-values {
+      display: block;
+      font-weight: 700;
     }
 
     .seo-product-grid {
@@ -1707,14 +1718,17 @@
         <!-- Akordion İlk Sıra: Dinamik Tarih, Saat ve Güncel Elazığ Altın Fiyatları Listesi -->
         <div class="seo-accordion-item" id="live-prices-accordion-item">
           <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)" id="livePricesAccordionBtn" title="Bugün Güncel Elazığ Altın Fiyatları Listesi">
-            <span id="livePricesAccordionTitle">Bugün 03 Aralık 2026 Günü Saat : 00:00:00 Güncel Elazığ Altın Fiyatları</span>
+            <span id="livePricesAccordionTitle" title="Bugün Güncel Elazığ Altın Fiyatları">Bugün 03 Aralık 2026 Günü Saat : 00:00:00 Güncel Elazığ Altın Fiyatları</span>
             <span class="seo-accordion-icon">+</span>
           </button>
           <div class="seo-accordion-panel">
             <div class="seo-accordion-body" id="live-prices-accordion-body">
-              <p style="margin-bottom: 8px;" id="livePricesAccordionSummary">Katsayı merkezinden gelen güncel Elazığ alış ve satış fiyatları:</p>
+              <p style="margin-bottom: 8px;" id="livePricesAccordionSummary" title="Katsayı merkezinden gelen güncel Elazığ altın alış ve satış fiyatları">Katsayı merkezinden gelen güncel Elazığ alış ve satış fiyatları:</p>
               <ul class="elazig-live-price-list" id="livePricesAccordionList">
-                <li class="elazig-live-price-item" title="Elazığ Altın Fiyatları yükleniyor...">Fiyat listesi yükleniyor...</li>
+                <li class="elazig-live-price-item" title="Elazığ Altın Fiyatları — Katsayı merkezinden fiyat verisi yükleniyor...">
+                  <span class="elazig-live-price-title" title="Elazığ Altın Fiyatları">Elazığ Altın Fiyatları</span>
+                  <span class="elazig-live-price-values" title="Alış Fiyatı ve Satış Fiyatı yükleniyor...">Alış Fiyatı: ... Satış Fiyatı:...</span>
+                </li>
               </ul>
             </div>
           </div>
@@ -2523,11 +2537,14 @@
       const dt = getFormattedDeviceDateTime();
       const headerText = `Bugün ${dt.gunPadded} ${dt.ayAdi} ${dt.yil} Günü Saat : ${dt.saatStr} Güncel Elazığ Altın Fiyatları`;
       DOM.livePricesAccordionTitle.textContent = headerText;
+      DOM.livePricesAccordionTitle.setAttribute('title', `${headerText} — Açmak veya kapatmak için tıklayın`);
       if (DOM.livePricesAccordionBtn) {
         DOM.livePricesAccordionBtn.setAttribute('title', `${headerText} (${dt.gunAdi})`);
       }
       if (DOM.livePricesAccordionSummary) {
-        DOM.livePricesAccordionSummary.textContent = `Katsayı merkezinden gelen güncel veriler (${dt.tarihMetni} · Saat ${dt.saatStr}):`;
+        const summaryText = `Katsayı merkezinden gelen güncel veriler (${dt.tarihMetni} · Saat ${dt.saatStr}):`;
+        DOM.livePricesAccordionSummary.textContent = summaryText;
+        DOM.livePricesAccordionSummary.setAttribute('title', summaryText);
       }
 
       const keys = Object.keys(multipliers);
@@ -2547,11 +2564,10 @@
         if (!item || !item.name) return;
         const alisVal = getUnitPrice(key, true);
         const satisVal = getUnitPrice(key, false);
-        const isGroup1 = keys.slice(0, 5).includes(key);
         rows.push({
           name: item.name,
-          alisText: `${isGroup1 ? fmt(alisVal) : fmt(alisVal)} TL`,
-          satisText: `${isGroup1 ? fmt(satisVal) : fmt(satisVal)} TL`
+          alisText: `${fmt(alisVal)} TL`,
+          satisText: `${fmt(satisVal)} TL`
         });
       });
 
@@ -2569,7 +2585,13 @@
       }
 
       if (keys.length === 0) {
-        DOM.livePricesAccordionList.innerHTML = `<li class="elazig-live-price-item" title="${headerText} — Katsayı verisi bekleniyor...">Katsayı merkezinden fiyat verisi yükleniyor...</li>`;
+        const loadingTitle = `Elazığ Altın Fiyatları — Katsayı merkezinden fiyat verisi yükleniyor (${dt.tarihMetni} · Saat ${dt.saatStr})`;
+        DOM.livePricesAccordionList.innerHTML = `
+          <li class="elazig-live-price-item" title="${loadingTitle}">
+            <span class="elazig-live-price-title" title="Elazığ Altın Fiyatları">Elazığ Altın Fiyatları</span>
+            <span class="elazig-live-price-values" title="Alış Fiyatı: ... Satış Fiyatı: ...">Alış Fiyatı: ... Satış Fiyatı:...</span>
+          </li>
+        `;
         return;
       }
 
@@ -2577,9 +2599,25 @@
       rows.forEach((r) => {
         const li = document.createElement('li');
         li.className = 'elazig-live-price-item';
-        const lineText = `Elazığ ${r.name} ${r.alisText} - ${r.satisText}`;
-        li.textContent = lineText;
-        li.setAttribute('title', `${lineText} | ${dt.tarihMetni} Saat ${dt.saatStr}`);
+
+        const headingText = `Elazığ ${r.name}`;
+        const priceLineText = `Alış Fiyatı: ${r.alisText} Satış Fiyatı:${r.satisText}`;
+        const fullTitle = `${headingText} — ${priceLineText} (${dt.tarihMetni} · Saat ${dt.saatStr})`;
+
+        li.setAttribute('title', fullTitle);
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'elazig-live-price-title';
+        titleSpan.textContent = headingText;
+        titleSpan.setAttribute('title', `${headingText} Güncel Fiyatı`);
+
+        const valuesSpan = document.createElement('span');
+        valuesSpan.className = 'elazig-live-price-values';
+        valuesSpan.textContent = priceLineText;
+        valuesSpan.setAttribute('title', `${headingText} — Alış: ${r.alisText} / Satış: ${r.satisText}`);
+
+        li.appendChild(titleSpan);
+        li.appendChild(valuesSpan);
         frag.appendChild(li);
       });
 
