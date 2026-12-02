@@ -763,6 +763,28 @@
       border-top-color: rgba(255, 255, 255, 0.08);
     }
 
+    .today-gold-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .today-gold-card {
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.08);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .today-gold-title {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
     .seo-product-grid {
       display: flex;
       flex-wrap: wrap;
@@ -1881,6 +1903,41 @@
           </div>
         </div>
 
+        <!-- Bugün 03 Aralık 2026 Perşembe Güncel Elazığ Altın Fiyatları Akordeonu -->
+        <div class="seo-accordion-item" id="bugun-guncel-elazig-altin-fiyatlari">
+          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
+            <span>Bugün 03 Aralık 2026 Perşembe Güncel Elazığ Altın Fiyatları</span>
+            <span class="seo-accordion-icon">+</span>
+          </button>
+          <div class="seo-accordion-panel">
+            <div class="seo-accordion-body">
+              <p style="margin-bottom: 8px;">
+                <strong>Tarih:</strong> <span id="seo-today-gold-date">03 Aralık 2026, Perşembe</span> · <strong>Son Güncelleme:</strong> <span id="seo-today-gold-time">00:00:00</span>
+              </p>
+              <p style="margin-bottom: 8px;">
+                <strong>Bugün 03 Aralık 2026 Perşembe</strong> itibarıyla Elazığ piyasasında canlı akıştan derlenen güncel altın fiyatları aşağıda dinamik olarak güncellenir:
+              </p>
+              <div class="today-gold-grid">
+                <div class="today-gold-card">
+                  <span class="today-gold-title">Has Altın (KUR)</span>
+                  <span>Alış: <strong id="seo-today-kur-alis">0,00</strong> TL · Satış: <strong id="seo-today-kur-satis">0,00</strong> TL</span>
+                </div>
+                <div class="today-gold-card">
+                  <span class="today-gold-title">Çeyrek Altın</span>
+                  <span>Alış: <strong id="seo-today-ceyrek-alis">0</strong> TL · Satış: <strong id="seo-today-ceyrek-satis">0</strong> TL</span>
+                </div>
+                <div class="today-gold-card">
+                  <span class="today-gold-title">22 Ayar Bilezik (Gr)</span>
+                  <span>Alış: <strong id="seo-today-22ayar-alis">0</strong> TL · Satış: <strong id="seo-today-22ayar-satis">0</strong> TL</span>
+                </div>
+              </div>
+              <p class="seo-archive-note" style="margin-bottom: 0;">
+                Rakamlar canlı piyasa ve katsayı tablosuna göre anlık değişir; işlem öncesinde yukarıdaki canlı tabloyu kontrol ediniz.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <div class="seo-accordion-item">
           <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
             <span>Google arama sonuçlarındaki fiyatlar neden canlı ekranla farklı olabilir?</span>
@@ -2047,6 +2104,14 @@
                   "acceptedAnswer": {
                       "@type": "Answer",
                       "text": "Arşiv yapısı aktif olan ürünlerin adına tıklandığında o ürünün grafikli arşiv ekranına gidilir; son üç kalem için arşiv yapısı henüz aktif değildir."
+                  }
+              },
+              {
+                  "@type": "Question",
+                  "name": "Bugün 03 Aralık 2026 Perşembe Güncel Elazığ Altın Fiyatları nasıl takip edilir?",
+                  "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "03 Aralık 2026 Perşembe itibarıyla Elazığ piyasasındaki canlı has altın, çeyrek altın ve 22 ayar bilezik alış-satış rakamları canlı piyasa akışına göre güncellenir; işlem öncesi canlı tablodaki anlık veriler esas alınmalıdır."
                   }
               },
               {
@@ -2434,8 +2499,45 @@
       fiyatZamanDoviz: document.getElementById('fiyat_zaman_doviz'),
       tarihAlan: document.getElementById('tarih_alan'),
       duyur: document.getElementById('duyur'),
-      seoProductsListContainer: document.getElementById('seoProductsListContainer')
+      seoProductsListContainer: document.getElementById('seoProductsListContainer'),
+      seoTodayGoldDate: document.getElementById('seo-today-gold-date'),
+      seoTodayGoldTime: document.getElementById('seo-today-gold-time'),
+      seoTodayKurAlis: document.getElementById('seo-today-kur-alis'),
+      seoTodayKurSatis: document.getElementById('seo-today-kur-satis'),
+      seoTodayCeyrekAlis: document.getElementById('seo-today-ceyrek-alis'),
+      seoTodayCeyrekSatis: document.getElementById('seo-today-ceyrek-satis'),
+      seoToday22AyarAlis: document.getElementById('seo-today-22ayar-alis'),
+      seoToday22AyarSatis: document.getElementById('seo-today-22ayar-satis')
     };
+
+    function syncTodayGoldAccordion() {
+      if (DOM.seoTodayKurAlis) DOM.seoTodayKurAlis.textContent = fmt2(Number(currentAlis) || 0);
+      if (DOM.seoTodayKurSatis) DOM.seoTodayKurSatis.textContent = fmt2(Number(currentSatis) || 0);
+
+      const keys = Object.keys(multipliers);
+      const ceyrekKey = keys.find(k => k.includes('çeyrek'));
+      const bilezik22Key = keys.find(k => k.includes('22 ayar') || k.includes('bilezik'));
+
+      if (ceyrekKey && multipliers[ceyrekKey]) {
+        const cItem = multipliers[ceyrekKey];
+        const cAlis = roundToNearest5(kurRowSatis * cItem.mAl);
+        const cSatis = roundToNearest5(kurRowSatis * cItem.mSat);
+        if (DOM.seoTodayCeyrekAlis) DOM.seoTodayCeyrekAlis.textContent = fmt(cAlis);
+        if (DOM.seoTodayCeyrekSatis) DOM.seoTodayCeyrekSatis.textContent = fmt(cSatis);
+      }
+
+      if (bilezik22Key && multipliers[bilezik22Key]) {
+        const bItem = multipliers[bilezik22Key];
+        const bAlis = Math.round(kurRowSatis * bItem.mAl);
+        const bSatis = Math.round(kurRowSatis * bItem.mSat);
+        if (DOM.seoToday22AyarAlis) DOM.seoToday22AyarAlis.textContent = fmt(bAlis);
+        if (DOM.seoToday22AyarSatis) DOM.seoToday22AyarSatis.textContent = fmt(bSatis);
+      }
+
+      if (DOM.seoTodayGoldTime && DOM.fiyatZamanDoviz) {
+        DOM.seoTodayGoldTime.textContent = DOM.fiyatZamanDoviz.innerText || '00:00:00';
+      }
+    }
 
     function renderSeoProductsList() {
       if (!DOM.seoProductsListContainer) return;
@@ -2512,7 +2614,7 @@
       document.documentElement.style.setProperty('--main', mainColor);
       document.documentElement.style.setProperty('--border', borderColor);
       localStorage.setItem('secilen_ana_renk_v2', mainColor);
-      localStorage.setItem('secilen_kenar_renk_v2', borderColor);
+      localStorage.setItem('secilen_kenar_renar_v2', borderColor);
       document.getElementById('paletteDropdown')?.classList.remove('show');
     }
 
@@ -2525,6 +2627,9 @@
       if (DOM.tarihAlan) {
         DOM.tarihAlan.innerText = `${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()}, ${DAYS[now.getDay()]} · ${timeString}`;
       }
+      if (DOM.seoTodayGoldDate) {
+        DOM.seoTodayGoldDate.innerText = `${String(now.getDate()).padStart(2, '0')} ${MONTHS[now.getMonth()]} ${now.getFullYear()}, ${DAYS[now.getDay()]}`;
+      }
       if (DOM.fiyatZamanDoviz && !window.isLiveSocketActive) {
         if (DOM.fiyatZamanDoviz.innerText !== timeString) {
           DOM.fiyatZamanDoviz.innerText = timeString;
@@ -2532,6 +2637,9 @@
           void DOM.fiyatZamanDoviz.offsetWidth;
           DOM.fiyatZamanDoviz.classList.add('clock-update-red');
         }
+      }
+      if (DOM.seoTodayGoldTime && DOM.fiyatZamanDoviz) {
+        DOM.seoTodayGoldTime.innerText = DOM.fiyatZamanDoviz.innerText;
       }
       const icon = document.getElementById('connection_status_icon');
       if (icon) {
@@ -2938,6 +3046,8 @@
           applyValueAndFlash(`val_g4_${idx}_sell`, fmt(calcSell), calcSell);
         });
       }
+
+      syncTodayGoldAccordion();
     }
 
     function getSelectOptionsHTML() {
@@ -3305,7 +3415,7 @@
       }
 
       const mainColor = localStorage.getItem('secilen_ana_renk_v2');
-      const borderColor = localStorage.getItem('secilen_kenar_renk_v2');
+      const borderColor = localStorage.getItem('secilen_kenar_renar_v2');
       if (mainColor && borderColor) setT(mainColor, borderColor);
 
       updateClock();
