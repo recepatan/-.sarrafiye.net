@@ -823,6 +823,32 @@
       color: #94a3b8;
     }
 
+    /* --- KATSAYI ENDEKSLİ GÜNCEL FİYAT KONUŞMA LİSTESİ --- */
+    .gunluk-fiyat-konusma-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gunluk-fiyat-satir {
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.08);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    body.dark-mode .gunluk-fiyat-satir {
+      border-color: rgba(245, 158, 11, 0.3);
+      background: rgba(255, 255, 255, 0.04);
+      color: #f8fafc;
+    }
+
     /* --- REHBER İÇİ ELAZIĞ'DAKİ KUYUMCULAR LİSTESİ --- */
     .elazig-kuyumcular-rehber-list {
       list-style: none;
@@ -1338,9 +1364,9 @@
   <nav>
     <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
       <div class="logo-area">
-        <img src="elazig-altin-fiyatlari.png" class="logo-img" onclick="location.reload()" alt="Elazığ Altın Fiyatları Logo">
+        <img src="elazig-altin-fiyatlari.png" class="logo-img" onclick="location.reload()" alt="Elazığ Altın Fiyatları Logo" title="Elazığ Altın Fiyatları Sayfasını Yenile">
         <div class="theme-bar">
-          <a id="dinamik-arsiv-link" class="live-btn">
+          <a id="dinamik-arsiv-link" class="live-btn" title="Elazığ Altın Fiyatları Arşiv Ekranına Git">
             <i class="bi bi-graph-up-arrow me-1" style="color: var(--border);"></i>  
           </a>
 
@@ -1387,7 +1413,7 @@
             </div>
           </div>
 
-          <button id="dark_toggle_btn" onclick="toggleDarkMode()">☀️</button>
+          <button id="dark_toggle_btn" onclick="toggleDarkMode()" title="Gece ve Gündüz Modunu Değiştir">☀️</button>
 
           <!-- Masaüstüne Özel Hesaplama Araçları Butonu -->
           <a href="javascript:void(0);" class="desktop-header-btn calc-btn" onclick="openDesktopCalcModal()" title="Hesaplama ve Finans Araçları">
@@ -1401,10 +1427,10 @@
         </div>
       </div>
       <div style="text-align:right">
-        <div id="tarih_alan">--.--.----</div>
+        <div id="tarih_alan" title="Bugünün Tarih Bilgisi">--.--.----</div>
         <div style="display: flex; align-items: center; justify-content: flex-end; gap: 6px;">
           <span id="connection_status_icon" title="Canlı Bağlantı Aktif" style="display: inline-block; color: #16a34a; font-size: 15px;"><i class="bi bi-wifi"></i></span>
-          <div id="fiyat_zaman_doviz">00:00:00</div>
+          <div id="fiyat_zaman_doviz" title="Canlı Fiyat Güncelleme Saati">00:00:00</div>
         </div>
       </div>
     </div>
@@ -1412,21 +1438,21 @@
 
   <!-- Ana İçerik Konteynırı -->
   <div class="main-content">
-    <div id="status" class="status-msg">Canlı veriler yükleniyor...</div>
+    <div id="status" class="status-msg" title="Canlı Veri Durumu">Canlı veriler yükleniyor...</div>
     <div id="results" style="display: none; width: 100%; height: 100%; gap: 1px;">
    
       <!-- KUTU 1 -->
       <div class="column kutu1" id="kutu1_container">
         <div class="table-container-box" id="box_grup1">
-          <table class="ayar-table">
-            <thead><tr><th>ÜRÜNLER</th><th>ALIŞ</th><th>SATIŞ</th></tr></thead>
+          <table class="ayar-table" title="Elazığ Altın Ürünleri">
+            <thead><tr><th title="Ürün Adı">ÜRÜNLER</th><th title="Alış Fiyatı">ALIŞ</th><th title="Satış Fiyatı">SATIŞ</th></tr></thead>
             <tbody id="grup1TableBody"></tbody>
           </table>
         </div>
          
         <div class="table-container-box" id="box_grup2">
-          <table class="ayar-table">
-            <thead><tr><th>SARRAFİYE</th><th>ALIŞ</th><th>SATIŞ</th></tr></thead>
+          <table class="ayar-table" title="Elazığ Sarrafiye Grubu">
+            <thead><tr><th title="Sarrafiye Ürün Adı">SARRAFİYE</th><th title="Alış Fiyatı">ALIŞ</th><th title="Satış Fiyatı">SATIŞ</th></tr></thead>
             <tbody id="grup2TableBody"></tbody>
           </table>
         </div>
@@ -1435,26 +1461,26 @@
       <!-- KUTU 2 -->
       <div class="column kutu2" id="kutu2_container">
         <div class="table-container-box">
-          <table class="has-table">
-            <thead><tr><th>PİYASA</th><th>ALIŞ</th><th>SATIŞ</th></tr></thead>
+          <table class="has-table" title="Elazığ Canlı Piyasa">
+            <thead><tr><th title="Piyasa Göstergesi">PİYASA</th><th title="Alış Fiyatı">ALIŞ</th><th title="Satış Fiyatı">SATIŞ</th></tr></thead>
             <tbody id="marketTableBody"></tbody>
           </table>
         </div>
 
-        <div class="ad-container-shared sarrafiye-ad" data-ad-id="ad_kutu2" id="ad-slot-kutu2"></div>
+        <div class="ad-container-shared sarrafiye-ad" data-ad-id="ad_kutu2" id="ad-slot-kutu2" title="Sponsorlu Alan"></div>
       </div>
 
       <!-- KUTU 3 -->
       <div class="column kutu3" id="kutu3_container">
         <div class="table-container-box" id="specialProductsContainerBox">
-          <table class="has-table">
-            <thead><tr><th>PİYASA2</th><th>ALIŞ</th><th>SATIŞ</th></tr></thead>
+          <table class="has-table" title="Küresel Piyasa Göstergeleri">
+            <thead><tr><th title="Piyasa Enstrümanı">PİYASA2</th><th title="Alış Fiyatı">ALIŞ</th><th title="Satış Fiyatı">SATIŞ</th></tr></thead>
             <tbody id="specialProductsTableBody"></tbody>
           </table>
         </div>
         <div class="table-container-box" id="box_grup4">
-          <table class="ayar-table">
-            <thead><tr><th>BİLEZİK</th><th>ALIŞ</th><th>SATIŞ</th></tr></thead>
+          <table class="ayar-table" title="22 Ayar Bilezik Gram Fiyatları">
+            <thead><tr><th title="Bilezik Gramajı">BİLEZİK</th><th title="Alış Fiyatı">ALIŞ</th><th title="Satış Fiyatı">SATIŞ</th></tr></thead>
             <tbody id="grup4TableBody"></tbody>
           </table>
         </div>
@@ -1462,33 +1488,33 @@
 
       <!-- Ürünler 3. Grup -->
       <div class="table-container-box" id="box_grup3">
-        <table class="ayar-table">
-          <thead><tr><th>3.GRUP</th><th>ALIŞ</th><th>SATIŞ</th></tr></thead>
+        <table class="ayar-table" title="Ek Ürün Grubu">
+          <thead><tr><th title="Ürün Adı">3.GRUP</th><th title="Alış Fiyatı">ALIŞ</th><th title="Satış Fiyatı">SATIŞ</th></tr></thead>
           <tbody id="grup3TableBody"></tbody>
         </table>
       </div>
 
-      <div class="mobile-extra-ad" id="ad-slot-mobile-2-durdur"></div>
-      <div class="mobile-extra-ad" id="ad-slot-mobile-3"></div>
+      <div class="mobile-extra-ad" id="ad-slot-mobile-2-durdur" title="Sponsorlu Alan"></div>
+      <div class="mobile-extra-ad" id="ad-slot-mobile-3" title="Sponsorlu Alan"></div>
 
     </div>
   </div>
 
   <!-- Masaüstü Hesaplama Modalı -->
-  <div id="desktop-calc-overlay" style="display:none;">
+  <div id="desktop-calc-overlay" style="display:none;" title="Hesaplama ve Finans Araçları Penceresi">
     <div id="desktop-calc-content">
       <div style="padding: 18px 25px; border-bottom: 3px solid var(--main); display: flex; justify-content: space-between; align-items: center; background: inherit;">
-        <h5 style="margin: 0; font-weight: bold; font-family: sans-serif; font-size: 22px;">Hesaplama ve Finans Araçları</h5>
-        <button class="jet-popup-nav-close-btn" onclick="closeDesktopCalcModal()" title="Kapat">&times;</button>
+        <h5 style="margin: 0; font-weight: bold; font-family: sans-serif; font-size: 22px;" title="Hesaplama ve Finans Araçları">Hesaplama ve Finans Araçları</h5>
+        <button class="jet-popup-nav-close-btn" onclick="closeDesktopCalcModal()" title="Pencereyi Kapat">&times;</button>
       </div>
       <div id="desktop-calc-body"></div>
     </div>
   </div>
 
   <!-- Masaüstü Haberler Modalı -->
-  <div id="desktop-news-overlay" style="display:none;">
+  <div id="desktop-news-overlay" style="display:none;" title="Haberler Penceresi">
     <div id="desktop-news-content">
-      <button class="desktop-news-close-top" onclick="closeDesktopNewsModal()" title="Kapat">&times;</button>
+      <button class="desktop-news-close-top" onclick="closeDesktopNewsModal()" title="Haber Penceresini Kapat">&times;</button>
 
       <button id="desktop-news-prev" class="desktop-news-arrow" onclick="navigateDesktopNews(-1)" title="Önceki Haber">&lt;</button>
       <button id="desktop-news-next" class="desktop-news-arrow" onclick="navigateDesktopNews(1)" title="Sonraki Haber">&gt;</button>
@@ -1498,42 +1524,42 @@
   </div>
 
   <!-- Mobil Hesaplama & Finans Araçları Merkezi -->
-  <div class="asistan-konteynir" id="sharedAsistanContainer">
+  <div class="asistan-konteynir" id="sharedAsistanContainer" title="Altın, Döviz, Zekat, Arbitraj ve Alarm Araçları">
     <div class="tool-tabs">
-      <button onclick="switchMobileTool('hesap')" id="tabBtn-hesap" class="tool-tab-btn active">Hesaplama</button>
-      <button onclick="switchMobileTool('zekat')" id="tabBtn-zekat" class="tool-tab-btn">Zekat</button>
-      <button onclick="switchMobileTool('arbitraj')" id="tabBtn-arbitraj" class="tool-tab-btn">Arbitraj</button>
-      <button onclick="switchMobileTool('alarm')" id="tabBtn-alarm" class="tool-tab-btn">Alarmlar</button>
+      <button onclick="switchMobileTool('hesap')" id="tabBtn-hesap" class="tool-tab-btn active" title="Altın ve Döviz Hesaplama Aracı">Hesaplama</button>
+      <button onclick="switchMobileTool('zekat')" id="tabBtn-zekat" class="tool-tab-btn" title="Zekat Hesaplama Aracı">Zekat</button>
+      <button onclick="switchMobileTool('arbitraj')" id="tabBtn-arbitraj" class="tool-tab-btn" title="Arbitraj Parite Çevirici">Arbitraj</button>
+      <button onclick="switchMobileTool('alarm')" id="tabBtn-alarm" class="tool-tab-btn" title="Fiyat Alarmı Kurma Aracı">Alarmlar</button>
     </div>
 
     <!-- PANEL 1: HESAPLAMA -->
     <div id="panel-hesap">
       <div class="yon-secici">
         <input type="radio" name="yon" id="yon_tl_ye" value="tl_ye" checked onchange="yonDegisti()" />
-        <label for="yon_tl_ye">Varlık → TL</label>
+        <label for="yon_tl_ye" title="Varlık Miktarını TL Karşılığına Çevir">Varlık → TL</label>
         <input type="radio" name="yon" id="yon_varliga" value="varliga" onchange="yonDegisti()" />
-        <label for="yon_varliga">TL → Varlık</label>
+        <label for="yon_varliga" title="TL Tutarını Varlık Karşılığına Çevir">TL → Varlık</label>
       </div>
       <div id="satir_konteynir">
         <div class="hesap-satiri">
-          <input type="number" class="input-miktar" id="ana_input" placeholder="0" value="" oninput="toplamHesapla()" />
-          <select class="select-birim" onchange="toplamHesapla()"></select>
-          <button class="btn-sil" id="btn_sil_ilk" onclick="satirSil(this)">×</button>
+          <input type="number" class="input-miktar" id="ana_input" placeholder="0" value="" oninput="toplamHesapla()" title="Miktar Giriniz" />
+          <select class="select-birim" onchange="toplamHesapla()" title="Ürün veya Döviz Birimi Seçiniz"></select>
+          <button class="btn-sil" id="btn_sil_ilk" onclick="satirSil(this)" title="Satırı Sil">×</button>
         </div>
       </div>
       <div class="kontroller">
         <div id="btn_ekle_alan">
-          <button class="btn-ekle" onclick="satirEkle()">+ Yeni Satır Ekle</button>
+          <button class="btn-ekle" onclick="satirEkle()" title="Yeni Hesaplama Satırı Ekle">+ Yeni Satır Ekle</button>
         </div>
         <div class="islem-secici">
           <input type="radio" name="islem" id="alis" value="alis" checked onchange="toplamHesapla()" />
-          <label for="alis">Bozdurma</label>
+          <label for="alis" title="Alış Fiyatı Üzerinden Bozdurma Hesapla">Bozdurma</label>
           <input type="radio" name="islem" id="satis" value="satis" onchange="toplamHesapla()" />
-          <label for="satis">Satın Alma</label>
+          <label for="satis" title="Satış Fiyatı Üzerinden Satın Alma Hesapla">Satın Alma</label>
           <div class="tab-slider"></div>
         </div>
       </div>
-      <div class="toplam-alan" id="toplam_box">
+      <div class="toplam-alan" id="toplam_box" title="Hesaplama Sonuç Alanı">
         <span class="toplam-etiket" id="sonuc_etiket">Giriş Bekleniyor...</span>
         <div id="sonuc_icerik">
           <div class="toplam-deger" id="toplam_sonuc">0,00 TL</div>
@@ -1543,23 +1569,23 @@
 
     <!-- PANEL 2: ZEKAT -->
     <div id="panel-zekat" style="display:none;">
-      <div class="asistan-baslik" style="font-size:1.1rem;">Zekat Hesaplama (1/40 - %2.5)</div>
+      <div class="asistan-baslik" style="font-size:1.1rem;" title="Zekat Hesaplama (1/40 - %2.5)">Zekat Hesaplama (1/40 - %2.5)</div>
       <div class="yon-secici mb-2">
         <input type="radio" name="zekat_kaynak" id="zk_sepet" value="sepet" checked onchange="setZekatSource('sepet')" />
-        <label for="zk_sepet">Hesaplamadaki Tutara Göre</label>
+        <label for="zk_sepet" title="Hesaplama Sekmesindeki Toplam Tutara Göre Zekat Hesapla">Hesaplamadaki Tutara Göre</label>
         <input type="radio" name="zekat_kaynak" id="zk_gram" value="gram" onchange="setZekatSource('gram')" />
-        <label for="zk_gram">Manuel Gram Girişi</label>
+        <label for="zk_gram" title="Manuel Gram Girişine Göre Zekat Hesapla">Manuel Gram Girişi</label>
       </div>
       <div id="zekatGramArea" style="display:none;" class="mb-2">
-        <input type="number" id="zekatGramInput" oninput="calculateZekat()" placeholder="Toplam Gram Giriniz (Örn: 100)" class="input-miktar w-100 mb-2" style="text-align:left;" />
-        <select id="zekatGoldSelect" onchange="calculateZekat()" class="select-birim w-100"></select>
+        <input type="number" id="zekatGramInput" oninput="calculateZekat()" placeholder="Toplam Gram Giriniz (Örn: 100)" class="input-miktar w-100 mb-2" style="text-align:left;" title="Toplam Gramaj Değeri" />
+        <select id="zekatGoldSelect" onchange="calculateZekat()" class="select-birim w-100" title="Altın Türü Seçiniz"></select>
       </div>
-      <div class="toplam-alan mb-2">
+      <div class="toplam-alan mb-2" title="Zekat Sonuç Özeti">
         <span class="toplam-etiket">Esas Varlık Tutarı: <strong id="zekatBaseTL" style="color:#fff;">0,00 TL</strong></span>
         <div class="toplam-deger" style="color:#10b981;" id="zekatResultTL">0,00 TL</div>
         <small style="font-size:11px; opacity:0.8;">Ödenmesi Gereken Zekat Tutarı</small>
       </div>
-      <div style="background: rgba(234, 179, 8, 0.12); border: 1px dashed #eab308; border-radius: 6px; padding: 6px 8px; font-size: 11px; line-height: 1.35; color: var(--text-dark);">
+      <div style="background: rgba(234, 179, 8, 0.12); border: 1px dashed #eab308; border-radius: 6px; padding: 6px 8px; font-size: 11px; line-height: 1.35; color: var(--text-dark);" title="Zekat Bilgilendirme Notu">
         <i class="bi bi-info-circle-fill me-1" style="color: #eab308;"></i>
         <strong>Bilgilendirme Notu:</strong> Varlığınızın zekata tabi olup olmadığı, nisap miktarı ve borç düşümü gibi durumlara ilişkin net bilgi için Müftülüklere veya Diyanet Alo 190 Fetva Hattına danışmanız tavsiye edilir.
       </div>
@@ -1567,25 +1593,25 @@
 
     <!-- PANEL 3: ARBİTRAJ -->
     <div id="panel-arbitraj" style="display:none;">
-      <div class="asistan-baslik" style="font-size:1.1rem;">Arbitraj Çevirici</div>
+      <div class="asistan-baslik" style="font-size:1.1rem;" title="Arbitraj Çevirici">Arbitraj Çevirici</div>
       <div class="yon-secici mb-2">
         <input type="radio" name="arb_islem" id="arb_satis" value="satis" checked onchange="calculateArbitrage()" />
-        <label for="arb_satis">Satın Alma (Satış)</label>
+        <label for="arb_satis" title="Satış Fiyatları Üzerinden Arbitraj Hesapla">Satın Alma (Satış)</label>
         <input type="radio" name="arb_islem" id="arb_alis" value="alis" onchange="calculateArbitrage()" />
-        <label for="arb_alis">Bozdurma (Alış)</label>
+        <label for="arb_alis" title="Alış Fiyatları Üzerinden Arbitraj Hesapla">Bozdurma (Alış)</label>
       </div>
       <div class="mb-2">
-        <label style="font-size:12px; font-weight:700;">1. Kaynak Enstrüman</label>
+        <label style="font-size:12px; font-weight:700;" title="1. Kaynak Enstrüman">1. Kaynak Enstrüman</label>
         <div class="d-flex gap-2 mt-1">
-          <input type="number" id="arbAmount1" value="1" oninput="calculateArbitrage()" class="input-miktar" style="width:80px;" />
-          <select id="arbSelect1" onchange="calculateArbitrage()" class="select-birim"></select>
+          <input type="number" id="arbAmount1" value="1" oninput="calculateArbitrage()" class="input-miktar" style="width:80px;" title="Kaynak Miktar" />
+          <select id="arbSelect1" onchange="calculateArbitrage()" class="select-birim" title="Kaynak Ürün Seçiniz"></select>
         </div>
       </div>
       <div class="mb-2">
-        <label style="font-size:12px; font-weight:700;">2. Hedef Enstrüman</label>
-        <select id="arbSelect2" onchange="calculateArbitrage()" class="select-birim w-100 mt-1"></select>
+        <label style="font-size:12px; font-weight:700;" title="2. Hedef Enstrüman">2. Hedef Enstrüman</label>
+        <select id="arbSelect2" onchange="calculateArbitrage()" class="select-birim w-100 mt-1" title="Hedef Ürün Seçiniz"></select>
       </div>
-      <div class="toplam-alan">
+      <div class="toplam-alan" title="Arbitraj Parite Sonucu">
         <span class="toplam-etiket" id="arbParityText">1 Birim Karşılığı</span>
         <div class="toplam-deger" style="color:var(--border);" id="arbResultText">0,000</div>
       </div>
@@ -1593,99 +1619,99 @@
 
     <!-- PANEL 4: ALARMLAR -->
     <div id="panel-alarm" style="display:none;">
-      <div class="asistan-baslik" style="font-size:1.1rem; display:flex; justify-content:space-between; align-items:center;">
+      <div class="asistan-baslik" style="font-size:1.1rem; display:flex; justify-content:space-between; align-items:center;" title="Fiyat Alarmı Kur">
         <span>Fiyat Alarmı Kur</span>
-        <button onclick="requestNotificationPermission()" class="btn btn-sm btn-outline-warning" style="font-size:10px; padding:2px 6px;">🔔 İzin İsteyin</button>
+        <button onclick="requestNotificationPermission()" class="btn btn-sm btn-outline-warning" style="font-size:10px; padding:2px 6px;" title="Tarayıcı Bildirim İzni İste">🔔 İzin İsteyin</button>
       </div>
       <div class="mb-2">
-        <select id="alarmProductSelect" class="select-birim w-100 mb-2"></select>
+        <select id="alarmProductSelect" class="select-birim w-100 mb-2" title="Alarm Kurulacak Ürün"></select>
         <div class="d-flex gap-2 mb-2">
-          <select id="alarmTypeSelect" class="select-option-custom">
+          <select id="alarmTypeSelect" class="select-option-custom" title="Fiyat Türü">
             <option value="satis">Satış Fiyatı</option>
             <option value="alis">Alış Fiyatı</option>
           </select>
-          <select id="alarmDirectionSelect" class="select-option-custom">
+          <select id="alarmDirectionSelect" class="select-option-custom" title="Koşul Yönü">
             <option value="above">Üstüne Çıkarsa (≥)</option>
             <option value="below">Altına İnerse (≤)</option>
           </select>
         </div>
-        <input type="number" id="alarmPriceInput" placeholder="Hedef Fiyat (TL)" class="input-miktar w-100 mb-2" style="text-align:left;" />
-        <button onclick="addPriceAlarm()" class="btn-ekle" style="border-style:solid; background:var(--main); color:#fff;">+ Alarm Oluştur</button>
+        <input type="number" id="alarmPriceInput" placeholder="Hedef Fiyat (TL)" class="input-miktar w-100 mb-2" style="text-align:left;" title="Hedef Fiyat Değeri" />
+        <button onclick="addPriceAlarm()" class="btn-ekle" style="border-style:solid; background:var(--main); color:#fff;" title="Yeni Fiyat Alarmı Oluştur">+ Alarm Oluştur</button>
       </div>
       <div class="mt-3">
-        <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Aktif Alarmlarım</div>
-        <div id="alarmsListContainer" style="max-height:120px; overflow-y:auto;"></div>
+        <div style="font-size:12px; font-weight:700; margin-bottom:4px;" title="Aktif Fiyat Alarmlarım">Aktif Alarmlarım</div>
+        <div id="alarmsListContainer" style="max-height:120px; overflow-y:auto;" title="Aktif Alarm Listesi"></div>
       </div>
     </div>
   </div>
 
-  <div id="toastContainer"></div>
+  <div id="toastContainer" title="Bildirim Kutusu"></div>
 
-  <div class="kayanyazi"><marquee scrollamount="8" id="duyur">Yükleniyor...</marquee></div>
+  <div class="kayanyazi"><marquee scrollamount="8" id="duyur" title="Canlı Piyasa Duyuru Bandı">Yükleniyor...</marquee></div>
 
   <!-- MOBİL HABER SLİDER ALANI -->
-  <div id="mobile-news-slider-wrapper">
-    <div id="jet-popup-overlay">
+  <div id="mobile-news-slider-wrapper" title="Güncel Haberler">
+    <div id="jet-popup-overlay" title="Haber Detay Penceresi">
         <div id="jet-popup-content">
-            <button id="jet-popup-x-close">&times;</button>
+            <button id="jet-popup-x-close" title="Kapat">&times;</button>
             <div id="jet-popup-body">
-                <img id="jet-popup-img" src="" alt="Haber" />
-                <div id="jet-popup-title"></div>
-                <div id="jet-popup-ad-container">
+                <img id="jet-popup-img" src="" alt="Haber" title="Haber Görseli" />
+                <div id="jet-popup-title" title="Haber Başlığı"></div>
+                <div id="jet-popup-ad-container" title="Sponsorlu Alan">
                     <!-- Admatic INPAGE ads START -->
                     <ins data-publisher="adm-pub-7998141991" data-ad-network="68fb6b17eda7398bcea85b3c" data-ad-type-id="995718032" class="adm-ads-area"></ins>
                     <script type="text/javascript" src="https://static.cdn.admatic.com.tr/showad/showad.min.js"></script>
                     <!-- Admatic INPAGE ads END -->
                 </div>
-                <div id="jet-popup-desc"></div>
+                <div id="jet-popup-desc" title="Haber Detay Metni"></div>
             </div>
             
             <div class="jet-popup-footer">
-                <a id="jet-popup-link" class="jet-popup-devam-btn" href="#" target="_blank">HABERİN DEVAMI</a>
+                <a id="jet-popup-link" class="jet-popup-devam-btn" href="#" target="_blank" title="Haberin Devamını Oku">HABERİN DEVAMI</a>
                 <div class="jet-popup-nav-group">
                     <button id="jet-popup-prev-btn" class="jet-popup-nav-btn" title="Önceki Haber">&lt;</button>
                     <button id="jet-popup-next-btn" class="jet-popup-nav-btn" title="Sonraki Haber">&gt;</button>
-                    <button class="jet-popup-nav-close-btn jet-mobil-kapat" title="Kapat">&times;</button>
+                    <button class="jet-popup-nav-close-btn jet-mobil-kapat" title="Pencereyi Kapat">&times;</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="jethaber-container">
+    <div id="jethaber-container" title="Canlı Haber Kaydırıcı">
         <div style="padding:40px; text-align:center; color:#fff; font-size:14px;">Haberler yükleniyor...</div>
     </div>
   </div>
 
   <!-- Mobil SEO & Telif Alt Bilgi -->
-  <footer class="mobile-footer">
+  <footer class="mobile-footer" title="Elazığ Altın Fiyatları Alt Bilgi Alanı">
     <!-- Footer Üst Kısmı: SSS ve Google AI Bakışı Uyumlu Rehber -->
-    <div class="faq-container">
+    <div class="faq-container" title="Sıkça Sorulan Sorular">
       <div class="faq-item">
-        <button class="faq-question" onclick="toggleFAQ(this)">Google arama sonuçlarındaki fiyatlar neden canlı ekranla farklı olabilir? <span>+</span></button>
+        <button class="faq-question" onclick="toggleFAQ(this)" title="Google arama sonuçlarındaki fiyatlar neden canlı ekranla farklı olabilir?">Google arama sonuçlarındaki fiyatlar neden canlı ekranla farklı olabilir? <span>+</span></button>
         <div class="faq-answer"><p>Altın ve döviz kurları serbest piyasada saniyeler içinde değişmektedir. Google arama sonuçları ve yapay zeka özetleri (AI Bakışı) verileri anlık olarak değil, önbellek (cache) üzerinden gecikmeli yansıtır. Güncel alış-satış rakamları için sayfamızdaki canlı tabloyu takip etmelisiniz.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" onclick="toggleFAQ(this)">Elazığ Altın Fiyatları anlık olarak nasıl takip edilir? <span>+</span></button>
+        <button class="faq-question" onclick="toggleFAQ(this)" title="Elazığ Altın Fiyatları anlık olarak nasıl takip edilir?">Elazığ Altın Fiyatları anlık olarak nasıl takip edilir? <span>+</span></button>
         <div class="faq-answer"><p>Elazığ Altın Fiyatları; Elazığ Kuyumcular Odası verileri, serbest piyasa akışı ve yerel kuyumcu esnafından derlenen bilgilerle sitemizde saniye bazlı güncellenerek canlı sunulmaktadır.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" onclick="toggleFAQ(this)">Elazığ Kuyumcular Odası piyasası ile sitemizdeki fiyatlar uyumlu mu? <span>+</span></button>
+        <button class="faq-question" onclick="toggleFAQ(this)" title="Elazığ Kuyumcular Odası piyasası ile sitemizdeki fiyatlar uyumlu mu?">Elazığ Kuyumcular Odası piyasası ile sitemizdeki fiyatlar uyumlu mu? <span>+</span></button>
         <div class="faq-answer"><p>Evet, tablomuzdaki rakamlar Elazığ Kuyumcular Odası (EKEO) tavsiye edilen fiyat listesi ve İzzetpaşa Kuyumcular Çarşısı piyasa hareketleriyle uyumlu şekilde canlı olarak hesaplanır.</p></div>
       </div>
     </div>
 
-    <div class="elazig-seo-content">
-      <h1>Elazığ Altın Fiyatları ve Canlı Piyasa Rehberi</h1>
-      <p class="seo-intro"><strong>Elazığ altın fiyatları</strong>; küresel ons altın hareketleri, döviz kurları ve <strong>Elazığ Kuyumcular Odası</strong> piyasa verileri doğrultusunda saniyeler içinde güncellenir. Sayfamız üzerinden 24 ayar gram altın, 22 ayar bilezik, çeyrek, yarım, tam ve ata altının canlı alış-satış rakamlarını doğrudan takip edebilirsiniz.</p>
+    <div class="elazig-seo-content" title="Elazığ Altın Fiyatları ve Canlı Piyasa Rehberi">
+      <h1 title="Elazığ Altın Fiyatları ve Canlı Piyasa Rehberi">Elazığ Altın Fiyatları ve Canlı Piyasa Rehberi</h1>
+      <p class="seo-intro" title="Elazığ Altın Fiyatları Genel Açıklama"><strong>Elazığ altın fiyatları</strong>; küresel ons altın hareketleri, döviz kurları ve <strong>Elazığ Kuyumcular Odası</strong> piyasa verileri doğrultusunda saniyeler içinde güncellenir. Sayfamız üzerinden 24 ayar gram altın, 22 ayar bilezik, çeyrek, yarım, tam ve ata altının canlı alış-satış rakamlarını doğrudan takip edebilirsiniz.</p>
 
-      <div class="live-price-notice">
+      <div class="live-price-notice" title="Canlı Veri Uyarısı">
         <i class="bi bi-exclamation-triangle-fill me-1" style="color: #d97706;"></i>
         <strong>Canlı Veri Uyarısı:</strong> Altın ve döviz fiyatları serbest piyasada anlık olarak değişmektedir. Google arama sonuçları ve yapay zeka özetleri (AI Bakışı) bu değişimleri anlık yansıtmaz ve geçmiş saatlere ait önbellek verilerini gösterebilir. İşlem yapmadan önce yukarıdaki canlı tabloda yer alan saat bilgisini ve anlık rakamları kontrol ediniz.
       </div>
 
-      <div class="seo-accordion-list">
+      <div class="seo-accordion-list" title="Rehber Akordeon Menüsü">
         <div class="seo-accordion-item">
-          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
+          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)" title="Site nasıl kullanılır? Butonlar, renk paleti, hesaplama ve haber kutusu ne işe yarar?">
             <span>Site nasıl kullanılır? Butonlar, renk paleti, hesaplama ve haber kutusu ne işe yarar?</span>
             <span class="seo-accordion-icon">+</span>
           </button>
@@ -1705,21 +1731,21 @@
         </div>
 
         <div class="seo-accordion-item">
-          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
+          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)" title="Mevcut ürünler hangileridir ve ürün adına tıklayınca ne açılır?">
             <span>Mevcut ürünler hangileridir ve ürün adına tıklayınca ne açılır?</span>
             <span class="seo-accordion-icon">+</span>
           </button>
           <div class="seo-accordion-panel">
             <div class="seo-accordion-body" id="seo-products-accordion-body">
               <p style="margin-bottom: 8px;">Canlı tabloda yer alan ürünlerin adına tıklandığında ilgili ürünün <strong>grafikli arşiv ekranına</strong> (<code>altinfiyatlari?urun=...</code>) gidilir ve geçmiş fiyat grafiği ile kayıtları görüntülenebilir. Katsayı merkezinden yüklenen güncel ürün listesi aşağıda yer alır:</p>
-              <div id="seoProductsListContainer">Mevcut ürünler yükleniyor...</div>
+              <div id="seoProductsListContainer" title="Katsayı Merkezinden Gelen Ürün Listesi">Mevcut ürünler yükleniyor...</div>
               <p class="seo-archive-note"><strong>Arşiv Durumu Notu:</strong> Katsayı merkezinden gelen listenin son üç öğesi için arşiv yapısı henüz aktif değildir; bu kalemler bağlantısız olarak gösterilir.</p>
             </div>
           </div>
         </div>
 
         <div class="seo-accordion-item">
-          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
+          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)" title="Elazığ'da canlı altın fiyatları nasıl ve ne sıklıkla güncellenir?">
             <span>Elazığ'da canlı altın fiyatları nasıl ve ne sıklıkla güncellenir?</span>
             <span class="seo-accordion-icon">+</span>
           </button>
@@ -1736,7 +1762,7 @@
         </div>
 
         <div class="seo-accordion-item">
-          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
+          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)" title="Elazığ Kuyumcular Odası (EKEO) ile İzzetpaşa Kuyumcular Çarşısı fiyatları arasındaki fark nedir?">
             <span>Elazığ Kuyumcular Odası (EKEO) ile İzzetpaşa Kuyumcular Çarşısı fiyatları arasındaki fark nedir?</span>
             <span class="seo-accordion-icon">+</span>
           </button>
@@ -1752,7 +1778,7 @@
         </div>
 
         <div class="seo-accordion-item">
-          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
+          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)" title="Elazığ piyasasında gram altın, çeyrek altın ve 22 ayar bilezik nasıl hesaplanır?">
             <span>Elazığ piyasasında gram altın, çeyrek altın ve 22 ayar bilezik nasıl hesaplanır?</span>
             <span class="seo-accordion-icon">+</span>
           </button>
@@ -1768,125 +1794,141 @@
           </div>
         </div>
 
+        <!-- Yeni Alan: Bugün 03 Aralık 2026 Perşembe Güncel Altın Fiyatları -->
+        <div class="seo-accordion-item">
+          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)" title="Bugün 03 Aralık 2026 Perşembe Güncel Altın Fiyatları">
+            <span>Bugün 03 Aralık 2026 Perşembe Güncel Altın Fiyatları</span>
+            <span class="seo-accordion-icon">+</span>
+          </button>
+          <div class="seo-accordion-panel">
+            <div class="seo-accordion-body">
+              <p style="margin-bottom: 8px;" title="Bugün 03 Aralık 2026 Perşembe Güncel Altın Fiyatları Katsayı Merkezine Endeksli Liste">Katsayı merkezine endeksli olarak canlı hesaplanan <strong>03 Aralık 2026 Perşembe</strong> Elazığ altın alış ve satış fiyatları:</p>
+              <ul class="gunluk-fiyat-konusma-list" id="katsayiEndeksliFiyatListesi" title="Elazığ Ürün Adı Alış Fiyatı - Satış Fiyatı Listesi">
+                <li class="gunluk-fiyat-satir" title="Elazığ KUR Alış Fiyatı - Satış Fiyatı">Katsayı merkezinden güncel fiyatlar yükleniyor...</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
         <!-- Son Hane: Elazığ'daki Kuyumcular Akordeonu -->
         <div class="seo-accordion-item">
-          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)">
+          <button type="button" class="seo-accordion-btn" onclick="toggleSeoSection(this)" title="Elazığ'daki Kuyumcular">
             <span>Elazığ'daki Kuyumcular</span>
             <span class="seo-accordion-icon">+</span>
           </button>
           <div class="seo-accordion-panel">
             <div class="seo-accordion-body">
-              <p style="margin-bottom: 8px;">Alfabetik sıralı <strong>109 kuyumcu</strong> ve kayıtlı telefon/adres bilgileri aşağıda yer alır:</p>
-              <ul class="elazig-kuyumcular-rehber-list">
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">1. Acar 2 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0534 221 09 24 · Adres: İzzetpaşa Mah., Kuyumcular Çarşısı No:37 B/Blok, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">2. Adaklı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 716 09 23 · Adres: Çarşı Mah., Menderes Cad. No:5, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">3. Ados Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0506 792 80 99 / 0424 238 77 38 · Adres: İzzetpaşa Camii Pasajı A Blok No:5, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">4. Akbulut Kardeşler Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 302 81 34 · Adres: Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">5. Akbulut Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 566 20 33 / 0424 237 86 81 · Adres: Çarşı Mah., Bankalar Cad. No:31, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">6. Ali Haydar Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 313 81 94 · Adres: İzzetpaşa Camii Pasajı No:82/A, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">7. Ali Şerifoğlu Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 395 40 25 · Adres: İzzetpaşa Camii Pasajı No:32, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">8. Altınel Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 977 79 76 · Adres: İzzetpaşa Camii Pasajı No:90, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">9. Altungök Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 026 72 60 · Adres: İzzetpaşa Camii Pasajı No:15, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">10. AsiLLGOLD Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0544 293 26 24 / 0424 236 46 56 · Adres: İzzetpaşa Camii Pasajı No:102 (C Kapısı Soldan 5. Dükkan), Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">11. Aslan Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 97 37 / 0552 336 28 98 · Adres: Çarşı Mah., Celal Öztekin Cad. No:13/A, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">12. Asmir Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0538 052 66 98 · Adres: Çarşı Mah., Ardıçoğlu Cad., Yumakgil İşhanı No:12/B, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">13. Aydın Çakmakçı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 620 02 61 / 0424 212 87 84 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı No:65, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">14. Aydoğdu Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 793 53 02 · Adres: Çarşı Mah., Celal Öztekin Cad. No:10B, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">15. Ayrenk Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 274 34 22 · Adres: Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">16. Aysar Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 682 91 09 / 0424 237 40 94 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı No:40, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">17. Ayyıldız Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 233 55 67 / 0531 830 50 00 · Adres: İzzetpaşa Mah., Hürriyet Cad. No:86, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">18. Bayram Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0538 488 07 50 / 0424 236 26 06 · Adres: İzzetpaşa Mah., Kazım Bayar Cad. No:117, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">19. Bedir Gold</span><span class="kuyumcu-iletisim">Tel: 0532 572 19 28 · Adres: İzzetpaşa Mah., Şehit Hasan Sabri Sok. No:5 / Balakgazi Cad. No:3ABCD, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">20. Blue Diamond</span><span class="kuyumcu-iletisim">Tel: 0532 131 48 23 · Adres: İzzetpaşa Mah., Hürriyet Cad., İzzetpaşa Camii Pasajı No:103, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">21. Çağla Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 340 01 75 / 0424 237 03 59 · Adres: İzzet Paşa Cad. No:1 / Şehit Teğmen Nadir Ozan Sok., Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">22. Damla 3 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0534 658 26 25 · Adres: İzzetpaşa Pasajı No:63-64, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">23. Duru Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 238 01 23 / 0533 462 93 50 · Adres: İzzet Paşa Mah., Şehit Hasan Sabri Sok. No:72, İzzet Paşa Pasajı, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">24. Elazığ Döviz</span><span class="kuyumcu-iletisim">Tel: 0424 212 11 26 / 0424 238 80 24 · Adres: İzzet Paşa Mah., Kazım Bayer Cad. No:2, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">25. Emirler Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 478 01 69 · Adres: Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">26. Ercan 2 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 13 12 / 0424 233 52 98 · Adres: İzzet Paşa Mah., Gazi Cad. No:91, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">27. Ercan1 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 13 12 / 0424 233 52 98 · Adres: İzzet Paşa Mah., Gazi Cad. No:91, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">28. Erdem Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0542 488 04 36 · Adres: Çarşı Mah., Celal Öztekin Cad. No:12B / No:16, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">29. Ersin Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 437 83 94 · Adres: İzzetpaşa Pasajı C Blok No:104, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">30. Eymen Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0530 798 82 23 · Adres: Merkez Mah., 15 Temmuz Cad. No:3 İç Kapı:A, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">31. Eymen Kuyumculuk &amp; Atölye</span><span class="kuyumcu-iletisim">Tel: 0530 864 79 23 · Adres: Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">32. Feyzi Erol Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 436 71 62 · Adres: Eski Kuyumcular Çarşısı, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">33. Furkan Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 640 87 53 · Adres: Çaydaçıra Mah., Prof. Dr. Necmettin Erbakan Blv. No:12/A, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">34. Gelgör Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 238 54 99 · Adres: İzzet Paşa Mah., İzzet Paşa Pasajı, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">35. Gökdere Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0531 391 97 00 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı No:28, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">36. Göktürk Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 436 52 65 · Adres: İzzet Paşa Mah., Kazım Bayer Cad., Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">37. Gözde Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 296 66 46 · Adres: İzzetpaşa Camii Pasajı No:94, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">38. Guleman Üzel Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0505 854 03 01 · Adres: Çarşı Mah., Celal Öztekin Sok. No:5/A, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">39. Gül-ü Rana Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 795 86 28 / 0424 218 47 79 · Adres: Çarşı Mah., Menderes Cad., Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">40. Gülaçtı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 237 19 19 · Adres: İzzet Paşa Mah., Hürriyet Cad. No:35, İzzet Paşa Camii Pasajı, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">41. Güngören Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">42. Hanedan Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 922 58 53 · Adres: Çarşı Mah., İşçiler Sok. No:10/14/B, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">43. Hasan Gülaçtı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0542 423 27 23 · Adres: İzzetpaşa Camii Pasajı No:31 A Blok Soldan 4. İş Yeri, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">44. Işıl Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">45. İbişoğulları Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 561 82 13 / 0424 212 26 15 · Adres: İzzetpaşa Pasajı No:68 / D:63, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">46. İkbal Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 950 10 23 · Adres: İzzet Paşa Camii Pasajı No:18, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">47. İrfan Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 012 18 23 · Adres: İzzetpaşa Camii Pasajı No:118, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">48. İz Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 236 66 66 · Adres: İzzet Paşa Mah., Gazi Cad. No:26 / Cumhuriyet Mah., Elysium Park AVM, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">49. Kamaç Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 238 97 97 · Adres: İzzet Paşa Mah., Hürriyet Cad., İzzet Paşa Pasajı Bey Kapısı, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">50. Kapar Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 212 22 22 · Adres: İzzetpaşa Mah., Yunus Emre Blv. (İzzetpaşa Camii Pasajı), Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">51. Karakaya 2 Kuyumcusu</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">52. Karakaya Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0537 405 00 99 / 0424 218 33 06 · Adres: Şehit Teğmen Nadir Ozan Sok. No:35, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">53. Karakoçan Döviz</span><span class="kuyumcu-iletisim">Tel: 0424 212 33 66 · Adres: İzzetpaşa Mah., Hürriyet Cad., İzzetpaşa Camii Pasajı, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">54. Karakoçan Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 561 30 47 / 0552 324 02 23 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı B Kapısı No:66, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">55. Karbey Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 541 14 14 · Adres: Yeni Mah., Gazi Cad., Doktor Tevfik Sakallıoğlu Sok. No:2/A, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">56. Kardeşler 2 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0538 586 92 65 · Adres: İcadiye Mah., Yakup Şevki Cad., Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">57. Kardeşler Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">58. Kaya Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 341 20 25 / 0424 212 15 27 · Adres: İzzet Paşa Cad. No:91, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">59. Kilis Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 785 70 80 / 0424 233 86 33 · Adres: İzzetpaşa Mah., Gazi Cad. No:2A / No:4, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">60. Köylüm Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 212 69 44 / 0424 237 59 54 · Adres: İzzet Paşa Mah., İzzet Paşa Camii Pasajı Dk:96, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">61. Kuyumcu Mahmut Çobanoğlu</span><span class="kuyumcu-iletisim">Tel: 0532 200 72 59 · Adres: Muammer Çorbacıoğlu Cad., Sarıdağ Plaza No:61, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">62. Kuyumcu Orhan</span><span class="kuyumcu-iletisim">Tel: 0534 766 57 39 / 0424 238 07 86 · Adres: Çarşı Mah., Celal Öztekin Sok. No:6, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">63. Kuyumcu Şefik</span><span class="kuyumcu-iletisim">Tel: 0424 238 75 22 · Adres: Nail Bey Mah., Gen. Hakkı Talay Sok. No:85, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">64. Kuyumcum</span><span class="kuyumcu-iletisim">Tel: 0533 557 23 24 · Adres: İzzetpaşa Pasajı No:89, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">65. Mega Şerifoğlu</span><span class="kuyumcu-iletisim">Tel: 0535 725 94 60 · Adres: İzzetpaşa Pasajı B Blok No:39, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">66. Mehmet Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 292 17 30 / 0501 009 17 30 · Adres: Çarşı Mah., Celal Öztekin Cad. No:7/B, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">67. Mehtap Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 849 73 59 · Adres: Çarşı Mah., Celal Öztekin Cad. No:16, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">68. Melih Gold</span><span class="kuyumcu-iletisim">Tel: 0541 631 03 21 · Adres: İzzetpaşa Mah., Gazi Cad. No:4C (Ziraat Bankası Karşısı), Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">69. Mert Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0530 717 21 23 / 0424 502 23 32 · Adres: Çaydaçıra Mah., Adnan Kahveci Blv. No:7B, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">70. Mesa Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 570 80 80 · Adres: İzzetpaşa Camii Pasajı No:80, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">71. Mevlana Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 237 59 79 · Adres: Çarşı Mah., Hürriyet Cad. No:28 / No:28D, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">72. Miraç Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 637 95 00 / 0424 233 88 87 · Adres: İzzetpaşa Camii Pasajı No:109/110, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">73. Müezzinoğlu Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 236 16 60 · Adres: İzzet Paşa Mah., Gazi Cad. No:12 / No:12/B, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">74. Nesim Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 46 98 / 0532 252 65 94 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı No:100, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">75. Nursay Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 789 67 77 / 0424 237 72 98 · Adres: İzzetpaşa Camii Pasajı A Kapısı İlk Dükkan, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">76. Osmanlı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 584 33 23 · Adres: Hürriyet Cad. No:5, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">77. Öner Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 359 11 72 · Adres: Çarşı Mah., Celal Öztekin Cad. No:19A / No:19B, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">78. Öz Aydın Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0507 566 07 64 · Adres: Eski Kuyumcular Çarşısı, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">79. Öz Mevlana Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 238 83 43 / 0535 726 52 18 · Adres: Çarşı Mah., Hürriyet Cad. No:24/D, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">80. Özdemir Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0545 607 92 33 · Adres: İzzetpaşa Camii Pasajı No:57, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">81. Özler Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 302 77 30 · Adres: İzzetpaşa Camii Pasajı No:114, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">82. Özmen Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0538 469 83 23 · Adres: Çarşı Mah., Celal Öztekin Cad. No:17/23A, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">83. Polat Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0507 491 48 49 / 0424 224 32 31 · Adres: Çarşı Mah., Celal Öztekin Sok. No:4/B, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">84. Sabahattin Acar Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 42 10 / 0539 502 05 05 · Adres: İzzet Paşa Mah., İzzet Paşa Pasajı B Blok, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">85. Safir Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0534 912 38 87 / 0424 236 06 02 · Adres: İzzetpaşa Camii Pasajı No:84, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">86. Sarıkaya 1 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0545 605 00 23 · Adres: Altınçanak Mah., Yeni Cami Cad. No:11, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">87. Saydam Kuyumculuk</span><span class="kuyumcu-iletisim">Adres: İzzetpaşa Camii Pasajı No:77, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">88. Sedat Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 24 09 · Adres: Hürriyet Cad. No:77, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">89. Sedef Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0530 696 98 67 / 0424 237 63 49 · Adres: İzzetpaşa Camii Pasajı No:76, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">90. Sefam Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 734 12 86 · Adres: Çarşı Mah., Celal Öztekin Cad. No:8, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">91. Sezgin Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 432 56 78 · Adres: İzzet Paşa Mah., Hürriyet Cad. No:11-98, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">92. Sönmez Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 50 70 · Adres: İzzetpaşa Camii Pasajı No:61, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">93. Şefik Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0542 512 50 23 / 0424 233 61 41 · Adres: İzzetpaşa Camii Pasajı No:45, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">94. Şeker Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 390 02 23 / 0424 233 33 58 · Adres: İzzet Paşa Camii Pasajı B Blok No:67, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">95. Şerifoğlu Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 780 03 73 / 0535 241 38 75 · Adres: İzzet Paşa Mah., Kazım Bayar Cad. No:5, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">96. Tanyıldızı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0543 253 15 23 · Adres: İzzetpaşa Camii Pasajı No:51, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">97. Tarık Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 463 14 24 · Adres: İzzetpaşa Camii Pasajı No:97, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">98. Tekinler Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 481 68 57 / 0424 238 50 90 · Adres: İzzetpaşa Camii Pasajı No:85, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">99. Tuğra Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 322 23 00 · Adres: İzzet Paşa Mah., Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">100. Turgay Ay Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 705 45 55 · Adres: İzzetpaşa Pasajı No:2/B, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">101. Uğur Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 70 28 · Adres: Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">102. Varan Zer Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0534 077 18 98 · Adres: İzzetpaşa Camii Pasajı No:2/B Otopark Girişi Yanı, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">103. Yağmur Kuyumculuk</span><span class="kuyumcu-iletisim">Adr: İzzet Paşa Mah., İzzetpaşa Camii Pasajı No:79, Merkez, Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">104. Yakut Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 690 51 73 / 0533 557 09 88 · Adres: Elazığ</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">105. Yamanlar Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">106. Yaşar Karakaya Kuyumcusu</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">107. Yıldırım Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">108. Yumakgil Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
-                <li class="kuyumcu-kart"><span class="kuyumcu-ad">109. Yumakgiller Kuyumculuk</span><span class="kuyumcu-iletisim">Adres: İzzetpaşa Mah., Hürriyet Cad., İzzetpaşa Camii Pasajı No:3, Merkez, Elazığ</span></li>
+              <p style="margin-bottom: 8px;" title="Alfabetik sıralı 109 kuyumcu ve kayıtlı telefon/adres bilgileri">Alfabetik sıralı <strong>109 kuyumcu</strong> ve kayıtlı telefon/adres bilgileri aşağıda yer alır:</p>
+              <ul class="elazig-kuyumcular-rehber-list" title="Elazığ'daki 109 Kuyumcu Listesi">
+                <li class="kuyumcu-kart" title="1. Acar 2 Kuyumculuk — Tel: 0534 221 09 24 · Adres: İzzetpaşa Mah., Kuyumcular Çarşısı No:37 B/Blok, Elazığ"><span class="kuyumcu-ad">1. Acar 2 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0534 221 09 24 · Adres: İzzetpaşa Mah., Kuyumcular Çarşısı No:37 B/Blok, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="2. Adaklı Kuyumculuk — Tel: 0535 716 09 23 · Adres: Çarşı Mah., Menderes Cad. No:5, Merkez, Elazığ"><span class="kuyumcu-ad">2. Adaklı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 716 09 23 · Adres: Çarşı Mah., Menderes Cad. No:5, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="3. Ados Kuyumculuk — Tel: 0506 792 80 99 / 0424 238 77 38 · Adres: İzzetpaşa Camii Pasajı A Blok No:5, Elazığ"><span class="kuyumcu-ad">3. Ados Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0506 792 80 99 / 0424 238 77 38 · Adres: İzzetpaşa Camii Pasajı A Blok No:5, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="4. Akbulut Kardeşler Kuyumculuk — Tel: 0532 302 81 34 · Adres: Merkez, Elazığ"><span class="kuyumcu-ad">4. Akbulut Kardeşler Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 302 81 34 · Adres: Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="5. Akbulut Kuyumculuk — Tel: 0532 566 20 33 / 0424 237 86 81 · Adres: Çarşı Mah., Bankalar Cad. No:31, Elazığ"><span class="kuyumcu-ad">5. Akbulut Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 566 20 33 / 0424 237 86 81 · Adres: Çarşı Mah., Bankalar Cad. No:31, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="6. Ali Haydar Kuyumculuk — Tel: 0532 313 81 94 · Adres: İzzetpaşa Camii Pasajı No:82/A, Elazığ"><span class="kuyumcu-ad">6. Ali Haydar Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 313 81 94 · Adres: İzzetpaşa Camii Pasajı No:82/A, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="7. Ali Şerifoğlu Kuyumculuk — Tel: 0533 395 40 25 · Adres: İzzetpaşa Camii Pasajı No:32, Elazığ"><span class="kuyumcu-ad">7. Ali Şerifoğlu Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 395 40 25 · Adres: İzzetpaşa Camii Pasajı No:32, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="8. Altınel Kuyumculuk — Tel: 0535 977 79 76 · Adres: İzzetpaşa Camii Pasajı No:90, Elazığ"><span class="kuyumcu-ad">8. Altınel Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 977 79 76 · Adres: İzzetpaşa Camii Pasajı No:90, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="9. Altungök Kuyumculuk — Tel: 0535 026 72 60 · Adres: İzzetpaşa Camii Pasajı No:15, Elazığ"><span class="kuyumcu-ad">9. Altungök Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 026 72 60 · Adres: İzzetpaşa Camii Pasajı No:15, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="10. AsiLLGOLD Kuyumculuk — Tel: 0544 293 26 24 / 0424 236 46 56 · Adres: İzzetpaşa Camii Pasajı No:102 (C Kapısı Soldan 5. Dükkan), Elazığ"><span class="kuyumcu-ad">10. AsiLLGOLD Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0544 293 26 24 / 0424 236 46 56 · Adres: İzzetpaşa Camii Pasajı No:102 (C Kapısı Soldan 5. Dükkan), Elazığ</span></li>
+                <li class="kuyumcu-kart" title="11. Aslan Kuyumculuk — Tel: 0424 218 97 37 / 0552 336 28 98 · Adres: Çarşı Mah., Celal Öztekin Cad. No:13/A, Merkez, Elazığ"><span class="kuyumcu-ad">11. Aslan Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 97 37 / 0552 336 28 98 · Adres: Çarşı Mah., Celal Öztekin Cad. No:13/A, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="12. Asmir Kuyumculuk — Tel: 0538 052 66 98 · Adres: Çarşı Mah., Ardıçoğlu Cad., Yumakgil İşhanı No:12/B, Elazığ"><span class="kuyumcu-ad">12. Asmir Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0538 052 66 98 · Adres: Çarşı Mah., Ardıçoğlu Cad., Yumakgil İşhanı No:12/B, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="13. Aydın Çakmakçı Kuyumculuk — Tel: 0536 620 02 61 / 0424 212 87 84 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı No:65, Merkez, Elazığ"><span class="kuyumcu-ad">13. Aydın Çakmakçı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 620 02 61 / 0424 212 87 84 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı No:65, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="14. Aydoğdu Kuyumculuk — Tel: 0536 793 53 02 · Adres: Çarşı Mah., Celal Öztekin Cad. No:10B, Merkez, Elazığ"><span class="kuyumcu-ad">14. Aydoğdu Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 793 53 02 · Adres: Çarşı Mah., Celal Öztekin Cad. No:10B, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="15. Ayrenk Kuyumculuk — Tel: 0532 274 34 22 · Adres: Merkez, Elazığ"><span class="kuyumcu-ad">15. Ayrenk Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 274 34 22 · Adres: Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="16. Aysar Kuyumculuk — Tel: 0533 682 91 09 / 0424 237 40 94 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı No:40, Merkez, Elazığ"><span class="kuyumcu-ad">16. Aysar Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 682 91 09 / 0424 237 40 94 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı No:40, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="17. Ayyıldız Kuyumculuk — Tel: 0424 233 55 67 / 0531 830 50 00 · Adres: İzzetpaşa Mah., Hürriyet Cad. No:86, Merkez, Elazığ"><span class="kuyumcu-ad">17. Ayyıldız Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 233 55 67 / 0531 830 50 00 · Adres: İzzetpaşa Mah., Hürriyet Cad. No:86, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="18. Bayram Kuyumculuk — Tel: 0538 488 07 50 / 0424 236 26 06 · Adres: İzzetpaşa Mah., Kazım Bayar Cad. No:117, Merkez, Elazığ"><span class="kuyumcu-ad">18. Bayram Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0538 488 07 50 / 0424 236 26 06 · Adres: İzzetpaşa Mah., Kazım Bayar Cad. No:117, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="19. Bedir Gold — Tel: 0532 572 19 28 · Adres: İzzetpaşa Mah., Şehit Hasan Sabri Sok. No:5 / Balakgazi Cad. No:3ABCD, Elazığ"><span class="kuyumcu-ad">19. Bedir Gold</span><span class="kuyumcu-iletisim">Tel: 0532 572 19 28 · Adres: İzzetpaşa Mah., Şehit Hasan Sabri Sok. No:5 / Balakgazi Cad. No:3ABCD, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="20. Blue Diamond — Tel: 0532 131 48 23 · Adres: İzzetpaşa Mah., Hürriyet Cad., İzzetpaşa Camii Pasajı No:103, Merkez, Elazığ"><span class="kuyumcu-ad">20. Blue Diamond</span><span class="kuyumcu-iletisim">Tel: 0532 131 48 23 · Adres: İzzetpaşa Mah., Hürriyet Cad., İzzetpaşa Camii Pasajı No:103, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="21. Çağla Kuyumculuk — Tel: 0535 340 01 75 / 0424 237 03 59 · Adres: İzzet Paşa Cad. No:1 / Şehit Teğmen Nadir Ozan Sok., Merkez, Elazığ"><span class="kuyumcu-ad">21. Çağla Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 340 01 75 / 0424 237 03 59 · Adres: İzzet Paşa Cad. No:1 / Şehit Teğmen Nadir Ozan Sok., Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="22. Damla 3 Kuyumculuk — Tel: 0534 658 26 25 · Adres: İzzetpaşa Pasajı No:63-64, Elazığ"><span class="kuyumcu-ad">22. Damla 3 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0534 658 26 25 · Adres: İzzetpaşa Pasajı No:63-64, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="23. Duru Kuyumculuk — Tel: 0424 238 01 23 / 0533 462 93 50 · Adres: İzzet Paşa Mah., Şehit Hasan Sabri Sok. No:72, İzzet Paşa Pasajı, Merkez, Elazığ"><span class="kuyumcu-ad">23. Duru Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 238 01 23 / 0533 462 93 50 · Adres: İzzet Paşa Mah., Şehit Hasan Sabri Sok. No:72, İzzet Paşa Pasajı, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="24. Elazığ Döviz — Tel: 0424 212 11 26 / 0424 238 80 24 · Adres: İzzet Paşa Mah., Kazım Bayer Cad. No:2, Merkez, Elazığ"><span class="kuyumcu-ad">24. Elazığ Döviz</span><span class="kuyumcu-iletisim">Tel: 0424 212 11 26 / 0424 238 80 24 · Adres: İzzet Paşa Mah., Kazım Bayer Cad. No:2, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="25. Emirler Kuyumculuk — Tel: 0533 478 01 69 · Adres: Merkez, Elazığ"><span class="kuyumcu-ad">25. Emirler Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 478 01 69 · Adres: Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="26. Ercan 2 Kuyumculuk — Tel: 0424 218 13 12 / 0424 233 52 98 · Adres: İzzet Paşa Mah., Gazi Cad. No:91, Merkez, Elazığ"><span class="kuyumcu-ad">26. Ercan 2 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 13 12 / 0424 233 52 98 · Adres: İzzet Paşa Mah., Gazi Cad. No:91, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="27. Ercan1 Kuyumculuk — Tel: 0424 218 13 12 / 0424 233 52 98 · Adres: İzzet Paşa Mah., Gazi Cad. No:91, Merkez, Elazığ"><span class="kuyumcu-ad">27. Ercan1 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 13 12 / 0424 233 52 98 · Adres: İzzet Paşa Mah., Gazi Cad. No:91, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="28. Erdem Kuyumculuk — Tel: 0542 488 04 36 · Adres: Çarşı Mah., Celal Öztekin Cad. No:12B / No:16, Elazığ"><span class="kuyumcu-ad">28. Erdem Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0542 488 04 36 · Adres: Çarşı Mah., Celal Öztekin Cad. No:12B / No:16, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="29. Ersin Kuyumculuk — Tel: 0539 437 83 94 · Adres: İzzetpaşa Pasajı C Blok No:104, Elazığ"><span class="kuyumcu-ad">29. Ersin Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 437 83 94 · Adres: İzzetpaşa Pasajı C Blok No:104, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="30. Eymen Kuyumculuk — Tel: 0530 798 82 23 · Adres: Merkez Mah., 15 Temmuz Cad. No:3 İç Kapı:A, Elazığ"><span class="kuyumcu-ad">30. Eymen Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0530 798 82 23 · Adres: Merkez Mah., 15 Temmuz Cad. No:3 İç Kapı:A, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="31. Eymen Kuyumculuk & Atölye — Tel: 0530 864 79 23 · Adres: Elazığ"><span class="kuyumcu-ad">31. Eymen Kuyumculuk &amp; Atölye</span><span class="kuyumcu-iletisim">Tel: 0530 864 79 23 · Adres: Elazığ</span></li>
+                <li class="kuyumcu-kart" title="32. Feyzi Erol Kuyumculuk — Tel: 0532 436 71 62 · Adres: Eski Kuyumcular Çarşısı, Elazığ"><span class="kuyumcu-ad">32. Feyzi Erol Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 436 71 62 · Adres: Eski Kuyumcular Çarşısı, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="33. Furkan Kuyumculuk — Tel: 0533 640 87 53 · Adres: Çaydaçıra Mah., Prof. Dr. Necmettin Erbakan Blv. No:12/A, Elazığ"><span class="kuyumcu-ad">33. Furkan Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 640 87 53 · Adres: Çaydaçıra Mah., Prof. Dr. Necmettin Erbakan Blv. No:12/A, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="34. Gelgör Kuyumculuk — Tel: 0424 238 54 99 · Adres: İzzet Paşa Mah., İzzet Paşa Pasajı, Merkez, Elazığ"><span class="kuyumcu-ad">34. Gelgör Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 238 54 99 · Adres: İzzet Paşa Mah., İzzet Paşa Pasajı, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="35. Gökdere Kuyumculuk — Tel: 0531 391 97 00 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı No:28, Elazığ"><span class="kuyumcu-ad">35. Gökdere Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0531 391 97 00 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı No:28, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="36. Göktürk Kuyumculuk — Tel: 0532 436 52 65 · Adres: İzzet Paşa Mah., Kazım Bayer Cad., Merkez, Elazığ"><span class="kuyumcu-ad">36. Göktürk Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 436 52 65 · Adres: İzzet Paşa Mah., Kazım Bayer Cad., Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="37. Gözde Kuyumculuk — Tel: 0535 296 66 46 · Adres: İzzetpaşa Camii Pasajı No:94, Elazığ"><span class="kuyumcu-ad">37. Gözde Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 296 66 46 · Adres: İzzetpaşa Camii Pasajı No:94, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="38. Guleman Üzel Kuyumculuk — Tel: 0505 854 03 01 · Adres: Çarşı Mah., Celal Öztekin Sok. No:5/A, Elazığ"><span class="kuyumcu-ad">38. Guleman Üzel Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0505 854 03 01 · Adres: Çarşı Mah., Celal Öztekin Sok. No:5/A, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="39. Gül-ü Rana Kuyumculuk — Tel: 0539 795 86 28 / 0424 218 47 79 · Adres: Çarşı Mah., Menderes Cad., Merkez, Elazığ"><span class="kuyumcu-ad">39. Gül-ü Rana Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 795 86 28 / 0424 218 47 79 · Adres: Çarşı Mah., Menderes Cad., Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="40. Gülaçtı Kuyumculuk — Tel: 0424 237 19 19 · Adres: İzzet Paşa Mah., Hürriyet Cad. No:35, İzzet Paşa Camii Pasajı, Merkez, Elazığ"><span class="kuyumcu-ad">40. Gülaçtı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 237 19 19 · Adres: İzzet Paşa Mah., Hürriyet Cad. No:35, İzzet Paşa Camii Pasajı, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="41. Güngören Kuyumculuk — İletişim bilgisi kayıtlı değil"><span class="kuyumcu-ad">41. Güngören Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
+                <li class="kuyumcu-kart" title="42. Hanedan Kuyumculuk — Tel: 0536 922 58 53 · Adres: Çarşı Mah., İşçiler Sok. No:10/14/B, Elazığ"><span class="kuyumcu-ad">42. Hanedan Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 922 58 53 · Adres: Çarşı Mah., İşçiler Sok. No:10/14/B, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="43. Hasan Gülaçtı Kuyumculuk — Tel: 0542 423 27 23 · Adres: İzzetpaşa Camii Pasajı No:31 A Blok Soldan 4. İş Yeri, Elazığ"><span class="kuyumcu-ad">43. Hasan Gülaçtı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0542 423 27 23 · Adres: İzzetpaşa Camii Pasajı No:31 A Blok Soldan 4. İş Yeri, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="44. Işıl Kuyumculuk — İletişim bilgisi kayıtlı değil"><span class="kuyumcu-ad">44. Işıl Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
+                <li class="kuyumcu-kart" title="45. İbişoğulları Kuyumculuk — Tel: 0532 561 82 13 / 0424 212 26 15 · Adres: İzzetpaşa Pasajı No:68 / D:63, Elazığ"><span class="kuyumcu-ad">45. İbişoğulları Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 561 82 13 / 0424 212 26 15 · Adres: İzzetpaşa Pasajı No:68 / D:63, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="46. İkbal Kuyumculuk — Tel: 0536 950 10 23 · Adres: İzzet Paşa Camii Pasajı No:18, Elazığ"><span class="kuyumcu-ad">46. İkbal Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 950 10 23 · Adres: İzzet Paşa Camii Pasajı No:18, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="47. İrfan Kuyumculuk — Tel: 0532 012 18 23 · Adres: İzzetpaşa Camii Pasajı No:118, Elazığ"><span class="kuyumcu-ad">47. İrfan Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 012 18 23 · Adres: İzzetpaşa Camii Pasajı No:118, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="48. İz Kuyumculuk — Tel: 0424 236 66 66 · Adres: İzzet Paşa Mah., Gazi Cad. No:26 / Cumhuriyet Mah., Elysium Park AVM, Elazığ"><span class="kuyumcu-ad">48. İz Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 236 66 66 · Adres: İzzet Paşa Mah., Gazi Cad. No:26 / Cumhuriyet Mah., Elysium Park AVM, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="49. Kamaç Kuyumculuk — Tel: 0424 238 97 97 · Adres: İzzet Paşa Mah., Hürriyet Cad., İzzet Paşa Pasajı Bey Kapısı, Merkez, Elazığ"><span class="kuyumcu-ad">49. Kamaç Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 238 97 97 · Adres: İzzet Paşa Mah., Hürriyet Cad., İzzet Paşa Pasajı Bey Kapısı, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="50. Kapar Kuyumculuk — Tel: 0424 212 22 22 · Adres: İzzetpaşa Mah., Yunus Emre Blv. (İzzetpaşa Camii Pasajı), Merkez, Elazığ"><span class="kuyumcu-ad">50. Kapar Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 212 22 22 · Adres: İzzetpaşa Mah., Yunus Emre Blv. (İzzetpaşa Camii Pasajı), Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="51. Karakaya 2 Kuyumcusu — İletişim bilgisi kayıtlı değil"><span class="kuyumcu-ad">51. Karakaya 2 Kuyumcusu</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
+                <li class="kuyumcu-kart" title="52. Karakaya Kuyumculuk — Tel: 0537 405 00 99 / 0424 218 33 06 · Adres: Şehit Teğmen Nadir Ozan Sok. No:35, Merkez, Elazığ"><span class="kuyumcu-ad">52. Karakaya Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0537 405 00 99 / 0424 218 33 06 · Adres: Şehit Teğmen Nadir Ozan Sok. No:35, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="53. Karakoçan Döviz — Tel: 0424 212 33 66 · Adres: İzzetpaşa Mah., Hürriyet Cad., İzzetpaşa Camii Pasajı, Elazığ"><span class="kuyumcu-ad">53. Karakoçan Döviz</span><span class="kuyumcu-iletisim">Tel: 0424 212 33 66 · Adres: İzzetpaşa Mah., Hürriyet Cad., İzzetpaşa Camii Pasajı, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="54. Karakoçan Kuyumculuk — Tel: 0532 561 30 47 / 0552 324 02 23 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı B Kapısı No:66, Elazığ"><span class="kuyumcu-ad">54. Karakoçan Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 561 30 47 / 0552 324 02 23 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı B Kapısı No:66, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="55. Karbey Kuyumculuk — Tel: 0535 541 14 14 · Adres: Yeni Mah., Gazi Cad., Doktor Tevfik Sakallıoğlu Sok. No:2/A, Merkez, Elazığ"><span class="kuyumcu-ad">55. Karbey Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 541 14 14 · Adres: Yeni Mah., Gazi Cad., Doktor Tevfik Sakallıoğlu Sok. No:2/A, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="56. Kardeşler 2 Kuyumculuk — Tel: 0538 586 92 65 · Adres: İcadiye Mah., Yakup Şevki Cad., Elazığ"><span class="kuyumcu-ad">56. Kardeşler 2 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0538 586 92 65 · Adres: İcadiye Mah., Yakup Şevki Cad., Elazığ</span></li>
+                <li class="kuyumcu-kart" title="57. Kardeşler Kuyumculuk — İletişim bilgisi kayıtlı değil"><span class="kuyumcu-ad">57. Kardeşler Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
+                <li class="kuyumcu-kart" title="58. Kaya Kuyumculuk — Tel: 0532 341 20 25 / 0424 212 15 27 · Adres: İzzet Paşa Cad. No:91, Merkez, Elazığ"><span class="kuyumcu-ad">58. Kaya Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 341 20 25 / 0424 212 15 27 · Adres: İzzet Paşa Cad. No:91, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="59. Kilis Kuyumculuk — Tel: 0532 785 70 80 / 0424 233 86 33 · Adres: İzzetpaşa Mah., Gazi Cad. No:2A / No:4, Elazığ"><span class="kuyumcu-ad">59. Kilis Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 785 70 80 / 0424 233 86 33 · Adres: İzzetpaşa Mah., Gazi Cad. No:2A / No:4, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="60. Köylüm Kuyumculuk — Tel: 0424 212 69 44 / 0424 237 59 54 · Adres: İzzet Paşa Mah., İzzet Paşa Camii Pasajı Dk:96, Merkez, Elazığ"><span class="kuyumcu-ad">60. Köylüm Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 212 69 44 / 0424 237 59 54 · Adres: İzzet Paşa Mah., İzzet Paşa Camii Pasajı Dk:96, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="61. Kuyumcu Mahmut Çobanoğlu — Tel: 0532 200 72 59 · Adres: Muammer Çorbacıoğlu Cad., Sarıdağ Plaza No:61, Elazığ"><span class="kuyumcu-ad">61. Kuyumcu Mahmut Çobanoğlu</span><span class="kuyumcu-iletisim">Tel: 0532 200 72 59 · Adres: Muammer Çorbacıoğlu Cad., Sarıdağ Plaza No:61, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="62. Kuyumcu Orhan — Tel: 0534 766 57 39 / 0424 238 07 86 · Adres: Çarşı Mah., Celal Öztekin Sok. No:6, Elazığ"><span class="kuyumcu-ad">62. Kuyumcu Orhan</span><span class="kuyumcu-iletisim">Tel: 0534 766 57 39 / 0424 238 07 86 · Adres: Çarşı Mah., Celal Öztekin Sok. No:6, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="63. Kuyumcu Şefik — Tel: 0424 238 75 22 · Adres: Nail Bey Mah., Gen. Hakkı Talay Sok. No:85, Merkez, Elazığ"><span class="kuyumcu-ad">63. Kuyumcu Şefik</span><span class="kuyumcu-iletisim">Tel: 0424 238 75 22 · Adres: Nail Bey Mah., Gen. Hakkı Talay Sok. No:85, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="64. Kuyumcum — Tel: 0533 557 23 24 · Adres: İzzetpaşa Pasajı No:89, Elazığ"><span class="kuyumcu-ad">64. Kuyumcum</span><span class="kuyumcu-iletisim">Tel: 0533 557 23 24 · Adres: İzzetpaşa Pasajı No:89, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="65. Mega Şerifoğlu — Tel: 0535 725 94 60 · Adres: İzzetpaşa Pasajı B Blok No:39, Elazığ"><span class="kuyumcu-ad">65. Mega Şerifoğlu</span><span class="kuyumcu-iletisim">Tel: 0535 725 94 60 · Adres: İzzetpaşa Pasajı B Blok No:39, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="66. Mehmet Kuyumculuk — Tel: 0535 292 17 30 / 0501 009 17 30 · Adres: Çarşı Mah., Celal Öztekin Cad. No:7/B, Merkez, Elazığ"><span class="kuyumcu-ad">66. Mehmet Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 292 17 30 / 0501 009 17 30 · Adres: Çarşı Mah., Celal Öztekin Cad. No:7/B, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="67. Mehtap Kuyumculuk — Tel: 0535 849 73 59 · Adres: Çarşı Mah., Celal Öztekin Cad. No:16, Merkez, Elazığ"><span class="kuyumcu-ad">67. Mehtap Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0535 849 73 59 · Adres: Çarşı Mah., Celal Öztekin Cad. No:16, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="68. Melih Gold — Tel: 0541 631 03 21 · Adres: İzzetpaşa Mah., Gazi Cad. No:4C (Ziraat Bankası Karşısı), Elazığ"><span class="kuyumcu-ad">68. Melih Gold</span><span class="kuyumcu-iletisim">Tel: 0541 631 03 21 · Adres: İzzetpaşa Mah., Gazi Cad. No:4C (Ziraat Bankası Karşısı), Elazığ</span></li>
+                <li class="kuyumcu-kart" title="69. Mert Kuyumculuk — Tel: 0530 717 21 23 / 0424 502 23 32 · Adres: Çaydaçıra Mah., Adnan Kahveci Blv. No:7B, Merkez, Elazığ"><span class="kuyumcu-ad">69. Mert Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0530 717 21 23 / 0424 502 23 32 · Adres: Çaydaçıra Mah., Adnan Kahveci Blv. No:7B, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="70. Mesa Kuyumculuk — Tel: 0539 570 80 80 · Adres: İzzetpaşa Camii Pasajı No:80, Merkez, Elazığ"><span class="kuyumcu-ad">70. Mesa Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 570 80 80 · Adres: İzzetpaşa Camii Pasajı No:80, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="71. Mevlana Kuyumculuk — Tel: 0424 237 59 79 · Adres: Çarşı Mah., Hürriyet Cad. No:28 / No:28D, Merkez, Elazığ"><span class="kuyumcu-ad">71. Mevlana Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 237 59 79 · Adres: Çarşı Mah., Hürriyet Cad. No:28 / No:28D, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="72. Miraç Kuyumculuk — Tel: 0533 637 95 00 / 0424 233 88 87 · Adres: İzzetpaşa Camii Pasajı No:109/110, Elazığ"><span class="kuyumcu-ad">72. Miraç Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 637 95 00 / 0424 233 88 87 · Adres: İzzetpaşa Camii Pasajı No:109/110, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="73. Müezzinoğlu Kuyumculuk — Tel: 0424 236 16 60 · Adres: İzzet Paşa Mah., Gazi Cad. No:12 / No:12/B, Merkez, Elazığ"><span class="kuyumcu-ad">73. Müezzinoğlu Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 236 16 60 · Adres: İzzet Paşa Mah., Gazi Cad. No:12 / No:12/B, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="74. Nesim Kuyumculuk — Tel: 0424 218 46 98 / 0532 252 65 94 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı No:100, Elazığ"><span class="kuyumcu-ad">74. Nesim Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 46 98 / 0532 252 65 94 · Adres: İzzetpaşa Mah., İzzetpaşa Camii Pasajı No:100, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="75. Nursay Kuyumculuk — Tel: 0532 789 67 77 / 0424 237 72 98 · Adres: İzzetpaşa Camii Pasajı A Kapısı İlk Dükkan, Elazığ"><span class="kuyumcu-ad">75. Nursay Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 789 67 77 / 0424 237 72 98 · Adres: İzzetpaşa Camii Pasajı A Kapısı İlk Dükkan, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="76. Osmanlı Kuyumculuk — Tel: 0532 584 33 23 · Adres: Hürriyet Cad. No:5, Merkez, Elazığ"><span class="kuyumcu-ad">76. Osmanlı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 584 33 23 · Adres: Hürriyet Cad. No:5, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="77. Öner Kuyumculuk — Tel: 0536 359 11 72 · Adres: Çarşı Mah., Celal Öztekin Cad. No:19A / No:19B, Elazığ"><span class="kuyumcu-ad">77. Öner Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 359 11 72 · Adres: Çarşı Mah., Celal Öztekin Cad. No:19A / No:19B, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="78. Öz Aydın Kuyumculuk — Tel: 0507 566 07 64 · Adres: Eski Kuyumcular Çarşısı, Elazığ"><span class="kuyumcu-ad">78. Öz Aydın Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0507 566 07 64 · Adres: Eski Kuyumcular Çarşısı, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="79. Öz Mevlana Kuyumculuk — Tel: 0424 238 83 43 / 0535 726 52 18 · Adres: Çarşı Mah., Hürriyet Cad. No:24/D, Merkez, Elazığ"><span class="kuyumcu-ad">79. Öz Mevlana Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 238 83 43 / 0535 726 52 18 · Adres: Çarşı Mah., Hürriyet Cad. No:24/D, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="80. Özdemir Kuyumculuk — Tel: 0545 607 92 33 · Adres: İzzetpaşa Camii Pasajı No:57, Elazığ"><span class="kuyumcu-ad">80. Özdemir Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0545 607 92 33 · Adres: İzzetpaşa Camii Pasajı No:57, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="81. Özler Kuyumculuk — Tel: 0532 302 77 30 · Adres: İzzetpaşa Camii Pasajı No:114, Merkez, Elazığ"><span class="kuyumcu-ad">81. Özler Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 302 77 30 · Adres: İzzetpaşa Camii Pasajı No:114, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="82. Özmen Kuyumculuk — Tel: 0538 469 83 23 · Adres: Çarşı Mah., Celal Öztekin Cad. No:17/23A, Elazığ"><span class="kuyumcu-ad">82. Özmen Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0538 469 83 23 · Adres: Çarşı Mah., Celal Öztekin Cad. No:17/23A, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="83. Polat Kuyumculuk — Tel: 0507 491 48 49 / 0424 224 32 31 · Adres: Çarşı Mah., Celal Öztekin Sok. No:4/B, Merkez, Elazığ"><span class="kuyumcu-ad">83. Polat Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0507 491 48 49 / 0424 224 32 31 · Adres: Çarşı Mah., Celal Öztekin Sok. No:4/B, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="84. Sabahattin Acar Kuyumculuk — Tel: 0424 218 42 10 / 0539 502 05 05 · Adres: İzzet Paşa Mah., İzzet Paşa Pasajı B Blok, Merkez, Elazığ"><span class="kuyumcu-ad">84. Sabahattin Acar Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 42 10 / 0539 502 05 05 · Adres: İzzet Paşa Mah., İzzet Paşa Pasajı B Blok, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="85. Safir Kuyumculuk — Tel: 0534 912 38 87 / 0424 236 06 02 · Adres: İzzetpaşa Camii Pasajı No:84, Elazığ"><span class="kuyumcu-ad">85. Safir Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0534 912 38 87 / 0424 236 06 02 · Adres: İzzetpaşa Camii Pasajı No:84, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="86. Sarıkaya 1 Kuyumculuk — Tel: 0545 605 00 23 · Adres: Altınçanak Mah., Yeni Cami Cad. No:11, Elazığ"><span class="kuyumcu-ad">86. Sarıkaya 1 Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0545 605 00 23 · Adres: Altınçanak Mah., Yeni Cami Cad. No:11, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="87. Saydam Kuyumculuk — Adres: İzzetpaşa Camii Pasajı No:77, Merkez, Elazığ"><span class="kuyumcu-ad">87. Saydam Kuyumculuk</span><span class="kuyumcu-iletisim">Adres: İzzetpaşa Camii Pasajı No:77, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="88. Sedat Kuyumculuk — Tel: 0424 218 24 09 · Adres: Hürriyet Cad. No:77, Merkez, Elazığ"><span class="kuyumcu-ad">88. Sedat Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 24 09 · Adres: Hürriyet Cad. No:77, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="89. Sedef Kuyumculuk — Tel: 0530 696 98 67 / 0424 237 63 49 · Adres: İzzetpaşa Camii Pasajı No:76, Elazığ"><span class="kuyumcu-ad">89. Sedef Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0530 696 98 67 / 0424 237 63 49 · Adres: İzzetpaşa Camii Pasajı No:76, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="90. Sefam Kuyumculuk — Tel: 0532 734 12 86 · Adres: Çarşı Mah., Celal Öztekin Cad. No:8, Elazığ"><span class="kuyumcu-ad">90. Sefam Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 734 12 86 · Adres: Çarşı Mah., Celal Öztekin Cad. No:8, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="91. Sezgin Kuyumculuk — Tel: 0539 432 56 78 · Adres: İzzet Paşa Mah., Hürriyet Cad. No:11-98, Merkez, Elazığ"><span class="kuyumcu-ad">91. Sezgin Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 432 56 78 · Adres: İzzet Paşa Mah., Hürriyet Cad. No:11-98, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="92. Sönmez Kuyumculuk — Tel: 0424 218 50 70 · Adres: İzzetpaşa Camii Pasajı No:61, Elazığ"><span class="kuyumcu-ad">92. Sönmez Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 50 70 · Adres: İzzetpaşa Camii Pasajı No:61, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="93. Şefik Kuyumculuk — Tel: 0542 512 50 23 / 0424 233 61 41 · Adres: İzzetpaşa Camii Pasajı No:45, Elazığ"><span class="kuyumcu-ad">93. Şefik Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0542 512 50 23 / 0424 233 61 41 · Adres: İzzetpaşa Camii Pasajı No:45, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="94. Şeker Kuyumculuk — Tel: 0532 390 02 23 / 0424 233 33 58 · Adres: İzzet Paşa Camii Pasajı B Blok No:67, Elazığ"><span class="kuyumcu-ad">94. Şeker Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 390 02 23 / 0424 233 33 58 · Adres: İzzet Paşa Camii Pasajı B Blok No:67, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="95. Şerifoğlu Kuyumculuk — Tel: 0539 780 03 73 / 0535 241 38 75 · Adres: İzzet Paşa Mah., Kazım Bayar Cad. No:5, Merkez, Elazığ"><span class="kuyumcu-ad">95. Şerifoğlu Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 780 03 73 / 0535 241 38 75 · Adres: İzzet Paşa Mah., Kazım Bayar Cad. No:5, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="96. Tanyıldızı Kuyumculuk — Tel: 0543 253 15 23 · Adres: İzzetpaşa Camii Pasajı No:51, Elazığ"><span class="kuyumcu-ad">96. Tanyıldızı Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0543 253 15 23 · Adres: İzzetpaşa Camii Pasajı No:51, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="97. Tarık Kuyumculuk — Tel: 0533 463 14 24 · Adres: İzzetpaşa Camii Pasajı No:97, Elazığ"><span class="kuyumcu-ad">97. Tarık Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0533 463 14 24 · Adres: İzzetpaşa Camii Pasajı No:97, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="98. Tekinler Kuyumculuk — Tel: 0532 481 68 57 / 0424 238 50 90 · Adres: İzzetpaşa Camii Pasajı No:85, Elazığ"><span class="kuyumcu-ad">98. Tekinler Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 481 68 57 / 0424 238 50 90 · Adres: İzzetpaşa Camii Pasajı No:85, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="99. Tuğra Kuyumculuk — Tel: 0539 322 23 00 · Adres: İzzet Paşa Mah., Merkez, Elazığ"><span class="kuyumcu-ad">99. Tuğra Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0539 322 23 00 · Adres: İzzet Paşa Mah., Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="100. Turgay Ay Kuyumculuk — Tel: 0532 705 45 55 · Adres: İzzetpaşa Pasajı No:2/B, Elazığ"><span class="kuyumcu-ad">100. Turgay Ay Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0532 705 45 55 · Adres: İzzetpaşa Pasajı No:2/B, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="101. Uğur Kuyumculuk — Tel: 0424 218 70 28 · Adres: Merkez, Elazığ"><span class="kuyumcu-ad">101. Uğur Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0424 218 70 28 · Adres: Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="102. Varan Zer Kuyumculuk — Tel: 0534 077 18 98 · Adres: İzzetpaşa Camii Pasajı No:2/B Otopark Girişi Yanı, Elazığ"><span class="kuyumcu-ad">102. Varan Zer Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0534 077 18 98 · Adres: İzzetpaşa Camii Pasajı No:2/B Otopark Girişi Yanı, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="103. Yağmur Kuyumculuk — Adr: İzzet Paşa Mah., İzzetpaşa Camii Pasajı No:79, Merkez, Elazığ"><span class="kuyumcu-ad">103. Yağmur Kuyumculuk</span><span class="kuyumcu-iletisim">Adr: İzzet Paşa Mah., İzzetpaşa Camii Pasajı No:79, Merkez, Elazığ</span></li>
+                <li class="kuyumcu-kart" title="104. Yakut Kuyumculuk — Tel: 0536 690 51 73 / 0533 557 09 88 · Adres: Elazığ"><span class="kuyumcu-ad">104. Yakut Kuyumculuk</span><span class="kuyumcu-iletisim">Tel: 0536 690 51 73 / 0533 557 09 88 · Adres: Elazığ</span></li>
+                <li class="kuyumcu-kart" title="105. Yamanlar Kuyumculuk — İletişim bilgisi kayıtlı değil"><span class="kuyumcu-ad">105. Yamanlar Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
+                <li class="kuyumcu-kart" title="106. Yaşar Karakaya Kuyumcusu — İletişim bilgisi kayıtlı değil"><span class="kuyumcu-ad">106. Yaşar Karakaya Kuyumcusu</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
+                <li class="kuyumcu-kart" title="107. Yıldırım Kuyumculuk — İletişim bilgisi kayıtlı değil"><span class="kuyumcu-ad">107. Yıldırım Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
+                <li class="kuyumcu-kart" title="108. Yumakgil Kuyumculuk — İletişim bilgisi kayıtlı değil"><span class="kuyumcu-ad">108. Yumakgil Kuyumculuk</span><span class="kuyumcu-iletisim">İletişim bilgisi kayıtlı değil</span></li>
+                <li class="kuyumcu-kart" title="109. Yumakgiller Kuyumculuk — Adres: İzzetpaşa Mah., Hürriyet Cad., İzzetpaşa Camii Pasajı No:3, Merkez, Elazığ"><span class="kuyumcu-ad">109. Yumakgiller Kuyumculuk</span><span class="kuyumcu-iletisim">Adres: İzzetpaşa Mah., Hürriyet Cad., İzzetpaşa Camii Pasajı No:3, Merkez, Elazığ</span></li>
               </ul>
             </div>
           </div>
@@ -1894,14 +1936,14 @@
       </div>
     </div>
 
-    <p class="mobile-footer-seo">
+    <p class="mobile-footer-seo" title="Elazığ Canlı Altın Fiyatları Açıklaması">
       <strong>Elazığ Canlı Altın Fiyatları:</strong> Elazığ Kuyumcular Odası ve lokal kuyumcu esnafından anlık derlenen gram altın, çeyrek, ziynet, ata altın ile 14 ve 22 ayar bilezik fiyatlarını canlı olarak takip edebilirsiniz.
     </p>
-    <div class="mobile-footer-copy">
+    <div class="mobile-footer-copy" title="© 2026 Elazığ Altın Fiyatları (elazig.sarrafiye.net) - Tüm Hakları Saklıdır.">
       © 2026 Elazığ Altın Fiyatları (elazig.sarrafiye.net) - Tüm Hakları Saklıdır.
     </div>
     
-    <div class="sarrafiye-bilesen">
+    <div class="sarrafiye-bilesen" title="İllere Göre Altın Fiyatları Menüsü">
       <style>
         .sarrafiye-bilesen {
           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -1947,13 +1989,13 @@
         .sarrafiye-bilesen-links a:hover { color: #d4af37; text-decoration: underline; }
       </style>
 
-      <button class="sarrafiye-bilesen-btn" id="sarrafiyeToggleBtn" onclick="toggleSarrafiyeBilesen()">
+      <button class="sarrafiye-bilesen-btn" id="sarrafiyeToggleBtn" onclick="toggleSarrafiyeBilesen()" title="İllere Göre Altın Fiyatları Listesini Aç/Kapat">
         <span>İllere Göre Altın Fiyatları</span>
         <span class="sarrafiye-bilesen-icon">▼</span>
       </button>
 
-      <div class="sarrafiye-bilesen-content" id="sarrafiyeContent">
-        <ul class="sarrafiye-bilesen-links">
+      <div class="sarrafiye-bilesen-content" id="sarrafiyeContent" title="Türkiye İlleri Altın Fiyatları Bağlantıları">
+        <ul class="sarrafiye-bilesen-links" title="Diğer İllerin Altın Fiyatları">
           <li><a href="https://adana.sarrafiye.net" title="Adana Altın Fiyatları">Adana Altın Fiyatları</a></li>
           <li><a href="https://amasya.sarrafiye.net" title="Amasya Sarraflar">Amasya Sarraflar</a></li>
           <li><a href="https://bingol.sarrafiye.net" title="Bingöl Altın Fiyatları">Bingöl Altın Fiyatları</a></li>
@@ -2046,6 +2088,14 @@
                   "acceptedAnswer": {
                       "@type": "Answer",
                       "text": "Arşiv yapısı aktif olan ürünlerin adına tıklandığında o ürünün grafikli arşiv ekranına gidilir; katsayı merkezinden gelen son üç kalem için arşiv yapısı henüz aktif değildir."
+                  }
+              },
+              {
+                  "@type": "Question",
+                  "name": "Bugün 03 Aralık 2026 Perşembe Güncel Altın Fiyatları nasıl hesaplanır?",
+                  "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Katsayı merkezinden alınan ürün katsayıları ve canlı has altın (KUR) fiyatına göre her ürün için Elazığ + Ürün Adı + Alış Fiyatı - Satış Fiyatı şeklinde dinamik olarak güncellenir."
                   }
               },
               {
@@ -2146,15 +2196,15 @@
       tempDiv.find("img").remove();
       
       bodyEl.innerHTML = `
-        <img src="${item.img}" id="jet-popup-img" alt="Haber" />
-        <div id="jet-popup-title">${item.title}</div>
-        <div id="jet-popup-ad-container">
+        <img src="${item.img}" id="jet-popup-img" alt="Haber" title="${item.title}" />
+        <div id="jet-popup-title" title="${item.title}">${item.title}</div>
+        <div id="jet-popup-ad-container" title="Sponsorlu Alan">
             <ins data-publisher="adm-pub-7998141991" data-ad-network="68fb6b17eda7398bcea85b3c" data-ad-type-id="995718032" class="adm-ads-area"></ins>
             <script type="text/javascript" src="https://static.cdn.admatic.com.tr/showad/showad.min.js"><\/script>
         </div>
-        <div id="jet-popup-desc">${tempDiv.html()}</div>
+        <div id="jet-popup-desc" title="${item.title} Detayı">${tempDiv.html()}</div>
         <div class="desktop-news-footer-row">
-            <a class="jet-popup-devam-btn" href="${item.link}" target="_blank">HABERİN DEVAMI</a>
+            <a class="jet-popup-devam-btn" href="${item.link}" target="_blank" title="${item.title} - Haberin Devamı">HABERİN DEVAMI</a>
         </div>
       `;
 
@@ -2275,13 +2325,13 @@
                 var item = window.newsData[currentNewsIndex];
                 if(!item) return;
                 
-                $("#jet-popup-img").attr("src", item.img);
-                $("#jet-popup-title").text(item.title);
-                $("#jet-popup-link").attr("href", item.link);
+                $("#jet-popup-img").attr("src", item.img).attr("title", item.title);
+                $("#jet-popup-title").text(item.title).attr("title", item.title);
+                $("#jet-popup-link").attr("href", item.link).attr("title", item.title + " - Haberin Devamı");
                 
                 var tempDiv = $("<div>").html(item.desc);
                 tempDiv.find("img").remove();
-                $("#jet-popup-desc").html(tempDiv.html());
+                $("#jet-popup-desc").html(tempDiv.html()).attr("title", item.title);
                 
                 $("#jet-popup-prev-btn").prop("disabled", currentNewsIndex <= 0);
                 $("#jet-popup-next-btn").prop("disabled", currentNewsIndex >= window.newsData.length - 1);
@@ -2366,11 +2416,11 @@
                 var html = '<div class="flexslider"><ul class="slides">';
                 $.each(window.newsData, function(i, item) {
                     if(!item) return; 
-                    html += '<li class="is-sondakika-post">';
-                    html += '<div class="jet-sd-fligran"><div class="jet-sd-harfler"><div class="jet-vurgu">TRT</div><span>H</span><span>A</span><span>B</span><span>E</span><span>R</span></div></div>';
-                    html += '<a href="javascript:void(0);" onclick="handleJetClick(' + i + ')">';
-                    html += '<div class="jet-baslik-wrap"><div class="jet-baslik-text">' + item.title + '</div></div>';
-                    html += '<img src="' + item.img + '" /></a></li>';
+                    html += '<li class="is-sondakika-post" title="' + item.title + '">';
+                    html += '<div class="jet-sd-fligran" title="TRT Haber"><div class="jet-sd-harfler"><div class="jet-vurgu">TRT</div><span>H</span><span>A</span><span>B</span><span>E</span><span>R</span></div></div>';
+                    html += '<a href="javascript:void(0);" onclick="handleJetClick(' + i + ')" title="' + item.title + '">';
+                    html += '<div class="jet-baslik-wrap" title="' + item.title + '"><div class="jet-baslik-text" title="' + item.title + '">' + item.title + '</div></div>';
+                    html += '<img src="' + item.img + '" alt="' + item.title + '" title="' + item.title + '" /></a></li>';
                 });
                 html += '</ul></div>';
                 
@@ -2383,13 +2433,13 @@
                     controlNav: true,
                     start: function(slider) {
                         $('#jethaber-container .flex-control-nav li a').each(function(idx) {
-                            $(this).text(idx + 1);
+                            $(this).text(idx + 1).attr('title', 'Haber ' + (idx + 1));
                         });
                         slider.resize();
                     }
                 });
             }).fail(function() {
-                $("#jethaber-container").html('<div style="padding:30px; text-align:center; color:#fff; font-size:13px;">Haberler yüklenirken bir hata oluştu.</div>');
+                $("#jethaber-container").html('<div style="padding:30px; text-align:center; color:#fff; font-size:13px;" title="Haberler yüklenirken bir hata oluştu.">Haberler yüklenirken bir hata oluştu.</div>');
             });
         });
     })(jQuery);
@@ -2445,7 +2495,8 @@
       fiyatZamanDoviz: document.getElementById('fiyat_zaman_doviz'),
       tarihAlan: document.getElementById('tarih_alan'),
       duyur: document.getElementById('duyur'),
-      seoProductsListContainer: document.getElementById('seoProductsListContainer')
+      seoProductsListContainer: document.getElementById('seoProductsListContainer'),
+      katsayiEndeksliFiyatListesi: document.getElementById('katsayiEndeksliFiyatListesi')
     };
 
     function renderSeoProductsList() {
@@ -2456,12 +2507,13 @@
 
       const grid = document.createElement('div');
       grid.className = 'seo-product-grid';
+      grid.title = 'Katsayı Merkezinden Gelen Ürünler';
 
       const kurLink = document.createElement('a');
       kurLink.className = 'seo-product-link';
       kurLink.href = 'altinfiyatlari?urun=kur';
       kurLink.textContent = 'KUR';
-      kurLink.title = 'KUR grafikli arşiv ekranına git';
+      kurLink.title = 'Elazığ KUR grafikli arşiv ekranına git';
       grid.appendChild(kurLink);
 
       validKeys.forEach((k, idx) => {
@@ -2470,7 +2522,7 @@
           const span = document.createElement('span');
           span.className = 'seo-product-passive';
           span.textContent = item.name;
-          span.title = `${item.name} — Arşiv ekranı henüz aktif değil`;
+          span.title = `Elazığ ${item.name} — Arşiv ekranı henüz aktif değil`;
           grid.appendChild(span);
         } else {
           const slug = slugify(item.name);
@@ -2478,18 +2530,75 @@
           a.className = 'seo-product-link';
           a.href = `altinfiyatlari?urun=${encodeURIComponent(slug)}`;
           a.textContent = item.name;
-          a.title = `${item.name} grafikli arşiv ekranına git`;
+          a.title = `Elazığ ${item.name} grafikli arşiv ekranına git`;
           grid.appendChild(a);
         }
       });
 
       if (validKeys.length === 0) {
         DOM.seoProductsListContainer.textContent = 'Ürün listesi henüz yüklenmedi.';
+        DOM.seoProductsListContainer.title = 'Ürün listesi henüz yüklenmedi.';
         return;
       }
 
       DOM.seoProductsListContainer.innerHTML = '';
       DOM.seoProductsListContainer.appendChild(grid);
+    }
+
+    function renderCoefficientIndexedPriceList() {
+      if (!DOM.katsayiEndeksliFiyatListesi) return;
+      const keys = Object.keys(multipliers);
+      const rows = [];
+
+      const kurAlisStr = fmt2(currentAlis);
+      const kurSatisStr = fmt2(currentSatis);
+      const kurMetin = `Elazığ KUR Alış Fiyatı ${kurAlisStr} TL - Satış Fiyatı ${kurSatisStr} TL`;
+      rows.push({ text: kurMetin });
+
+      const group1Keys = keys.slice(0, 5);
+      const group2Keys = [...keys.slice(5, 10), keys[12]].filter(Boolean);
+      const group3Keys = keys.slice(10, 12);
+
+      const appendGroupRows = (groupKeys, isGroup1) => {
+        groupKeys.forEach(k => {
+          const item = multipliers[k];
+          if (!item || !item.name) return;
+          let b = kurRowSatis * item.mAl;
+          let s = kurRowSatis * item.mSat;
+          if (isGroup1) {
+            b = Math.round(b);
+            s = Math.round(s);
+          } else {
+            b = roundToNearest5(b);
+            s = roundToNearest5(s);
+          }
+          const lineText = `Elazığ ${item.name} Alış Fiyatı ${fmt(b)} TL - Satış Fiyatı ${fmt(s)} TL`;
+          rows.push({ text: lineText });
+        });
+      };
+
+      appendGroupRows(group1Keys, true);
+      appendGroupRows(group2Keys, false);
+      appendGroupRows(group3Keys, false);
+
+      const baseMultiplierItem = (keys.length >= 2) ? multipliers[keys[1]] : multipliers[keys[0]];
+      if (baseMultiplierItem) {
+        [40, 35, 30, 25, 20, 15, 10].forEach(m => {
+          const b = roundToNearest5(kurRowSatis * baseMultiplierItem.mAl * m);
+          const s = roundToNearest5(kurRowSatis * baseMultiplierItem.mSat * m);
+          const lineText = `Elazığ ${m} gr Bilezik Alış Fiyatı ${fmt(b)} TL - Satış Fiyatı ${fmt(s)} TL`;
+          rows.push({ text: lineText });
+        });
+      }
+
+      if (rows.length === 0) {
+        DOM.katsayiEndeksliFiyatListesi.innerHTML = '<li class="gunluk-fiyat-satir" title="Katsayı verisi bekleniyor">Katsayı verisi bekleniyor...</li>';
+        return;
+      }
+
+      DOM.katsayiEndeksliFiyatListesi.innerHTML = rows.map(r =>
+        `<li class="gunluk-fiyat-satir" title="${r.text}">${r.text}</li>`
+      ).join('');
     }
 
     let resizeAnimationFrame;
@@ -2759,11 +2868,12 @@
       const kurTr = document.createElement('tr');
       kurTr.className = 'kur-row';
       kurTr.dataset.key = 'KUR';
+      kurTr.title = 'KUR';
       if (selectedProductKey === 'KUR') kurTr.classList.add('active-row');
       kurTr.innerHTML = `
         <td style="font-weight: bold;" title="KUR" onclick="window.location.href='altinfiyatlari?urun=kur'">KUR</td>
-        <td style="color:#2563eb; font-weight:bold; text-align:center;" title="KUR Alış"><span id="val_kur_buy" class="val_haremalis">0,00</span></td>
-        <td style="color:#d97706; font-weight:bold; text-align:center;" title="KUR Satış"><span id="val_kur_sell" class="val_haremsatis">0,00</span></td>
+        <td style="color:#2563eb; font-weight:bold; text-align:center;" title="KUR Alış"><span id="val_kur_buy" class="val_haremalis" title="KUR Alış Fiyatı">0,00</span></td>
+        <td style="color:#d97706; font-weight:bold; text-align:center;" title="KUR Satış"><span id="val_kur_sell" class="val_haremsatis" title="KUR Satış Fiyatı">0,00</span></td>
       `;
       kurTr.addEventListener('click', () => selectProduct('KUR'));
       DOM.marketTableBody.appendChild(kurTr);
@@ -2777,6 +2887,7 @@
         const uniqueKey = `special_${idx}_${item.name}`;
         const tr = document.createElement('tr');
         tr.dataset.key = uniqueKey;
+        tr.title = item.name;
         if (uniqueKey === selectedProductKey) tr.classList.add('active-row');
         
         const targetClassBuy = (idx === 0) ? 'val_alis__ONS' : (idx === 1) ? 'val_alis__USDTRY' : 'val_alis__EURTRY';
@@ -2784,8 +2895,8 @@
 
         tr.innerHTML = `
           <td style="font-weight: bold;" title="${item.name}">${item.name}</td>
-          <td style="color:#2563eb; font-weight:bold; text-align:center;" title="${item.name} Alış"><span id="val_special_${idx}_buy" class="${targetClassBuy}">0</span></td>
-          <td style="color:#d97706; font-weight:bold; text-align:center;" title="${item.name} Satış"><span id="val_special_${idx}_sell" class="${targetClassSell}">0</span></td>
+          <td style="color:#2563eb; font-weight:bold; text-align:center;" title="${item.name} Alış"><span id="val_special_${idx}_buy" class="${targetClassBuy}" title="${item.name} Alış Fiyatı">0</span></td>
+          <td style="color:#d97706; font-weight:bold; text-align:center;" title="${item.name} Satış"><span id="val_special_${idx}_sell" class="${targetClassSell}" title="${item.name} Satış Fiyatı">0</span></td>
         `;
         tr.addEventListener('click', () => selectProduct(uniqueKey));
 
@@ -2816,10 +2927,11 @@
           tr.dataset.key = uniqueKey;
           if (uniqueKey === selectedProductKey) tr.classList.add('active-row');
           const labelName = `${m} gr Bilezik`;
+          tr.title = labelName;
           tr.innerHTML = `
             <td style="font-weight: bold;" title="${labelName}">${m} gr</td>
-            <td style="color:#2563eb; font-weight:bold; text-align:center;" title="${labelName} Alış"><span id="val_g4_${idx}_buy">0</span></td>
-            <td style="color:#d97706; font-weight:bold; text-align:center;" title="${labelName} Satış"><span id="val_g4_${idx}_sell">0</span></td>
+            <td style="color:#2563eb; font-weight:bold; text-align:center;" title="${labelName} Alış"><span id="val_g4_${idx}_buy" title="${labelName} Alış Fiyatı">0</span></td>
+            <td style="color:#d97706; font-weight:bold; text-align:center;" title="${labelName} Satış"><span id="val_g4_${idx}_sell" title="${labelName} Satış Fiyatı">0</span></td>
           `;
           tr.addEventListener('click', () => selectProduct(uniqueKey));
           DOM.grup4TableBody.appendChild(tr);
@@ -2836,6 +2948,7 @@
         const uniqueKey = `g${groupIdx}_${itemIdx}_${item.name}`;
         const tr = document.createElement('tr');
         tr.dataset.key = uniqueKey;
+        tr.title = item.name;
         if (uniqueKey === selectedProductKey) tr.classList.add('active-row');
 
         let valClassBuy = '', valClassSell = '';
@@ -2856,8 +2969,8 @@
 
         tr.innerHTML = `
           <td style="font-weight: bold;" title="${item.name}" onclick="window.location.href='altinfiyatlari?urun=${productSlug}'">${item.name}</td>
-          <td style="color:#2563eb; font-weight:bold; text-align:center;" title="${item.name} Alış"><span id="val_g${groupIdx}_${itemIdx}_buy" class="${valClassBuy}">0</span></td>
-          <td style="color:#d97706; font-weight:bold; text-align:center;" title="${item.name} Satış"><span id="val_g${groupIdx}_${itemIdx}_sell" class="${valClassSell}">0</span></td>
+          <td style="color:#2563eb; font-weight:bold; text-align:center;" title="${item.name} Alış"><span id="val_g${groupIdx}_${itemIdx}_buy" class="${valClassBuy}" title="${item.name} Alış Fiyatı">0</span></td>
+          <td style="color:#d97706; font-weight:bold; text-align:center;" title="${item.name} Satış"><span id="val_g${groupIdx}_${itemIdx}_sell" class="${valClassSell}" title="${item.name} Satış Fiyatı">0</span></td>
         `;
         tr.addEventListener('click', () => selectProduct(uniqueKey));
         tbody.appendChild(tr);
@@ -2949,22 +3062,24 @@
           applyValueAndFlash(`val_g4_${idx}_sell`, fmt(calcSell), calcSell);
         });
       }
+
+      renderCoefficientIndexedPriceList();
     }
 
     function getSelectOptionsHTML() {
       let optionsHTML = '<optgroup label="Altın">';
-      optionsHTML += `<option value="KUR">KUR</option>`;
+      optionsHTML += `<option value="KUR" title="KUR">KUR</option>`;
       const keys = Object.keys(multipliers);
       const filteredKeys = keys.slice(0, -3);
 
       filteredKeys.forEach(key => {
         const item = multipliers[key];
         if (item && item.name) {
-          optionsHTML += `<option value="${key}">${item.name}</option>`;
+          optionsHTML += `<option value="${key}" title="${item.name}">${item.name}</option>`;
         }
       });
       optionsHTML += '</optgroup>';
-      optionsHTML += `<optgroup label="Döviz"><option value="USDTRY">Dolar</option><option value="EURTRY">Euro</option></optgroup>`;
+      optionsHTML += `<optgroup label="Döviz"><option value="USDTRY" title="Dolar">Dolar</option><option value="EURTRY" title="Euro">Euro</option></optgroup>`;
       return optionsHTML;
     }
 
@@ -2993,16 +3108,16 @@
         if (btnEkleAlan) btnEkleAlan.style.display = 'none';
         satirKonteynir.innerHTML = `
           <div class="hesap-satiri">
-            <input type="number" class="input-miktar" id="ana_input" style="width: 100%; text-align: left;" placeholder="TL Tutarını Giriniz (Örn: 10000)" value="10000" oninput="toplamHesapla()" />
+            <input type="number" class="input-miktar" id="ana_input" style="width: 100%; text-align: left;" placeholder="TL Tutarını Giriniz (Örn: 10000)" value="10000" oninput="toplamHesapla()" title="TL Tutarını Giriniz" />
           </div>
         `;
       } else {
         if (btnEkleAlan) btnEkleAlan.style.display = 'block';
         satirKonteynir.innerHTML = `
           <div class="hesap-satiri">
-            <input type="number" class="input-miktar" placeholder="0" value="" oninput="toplamHesapla()" />
-            <select class="select-birim" onchange="toplamHesapla()">${getSelectOptionsHTML()}</select>
-            <button class="btn-sil" id="btn_sil_ilk" onclick="satirSil(this)">×</button>
+            <input type="number" class="input-miktar" placeholder="0" value="" oninput="toplamHesapla()" title="Miktar Giriniz" />
+            <select class="select-birim" onchange="toplamHesapla()" title="Ürün veya Döviz Birimi Seçiniz">${getSelectOptionsHTML()}</select>
+            <button class="btn-sil" id="btn_sil_ilk" onclick="satirSil(this)" title="Satırı Sil">×</button>
           </div>
         `;
       }
@@ -3014,9 +3129,9 @@
       const div = document.createElement('div');
       div.className = 'hesap-satiri';
       div.innerHTML = `
-        <input type="number" class="input-miktar" placeholder="0" value="" oninput="toplamHesapla()" />
-        <select class="select-birim" onchange="toplamHesapla()">${getSelectOptionsHTML()}</select>
-        <button class="btn-sil" onclick="satirSil(this)">×</button>
+        <input type="number" class="input-miktar" placeholder="0" value="" oninput="toplamHesapla()" title="Miktar Giriniz" />
+        <select class="select-birim" onchange="toplamHesapla()" title="Ürün veya Döviz Birimi Seçiniz">${getSelectOptionsHTML()}</select>
+        <button class="btn-sil" onclick="satirSil(this)" title="Satırı Sil">×</button>
       `;
       container.appendChild(div);
       toplamHesapla();
@@ -3088,25 +3203,25 @@
         });
 
         globalCalcTotalTL = toplamTL;
-        sonucIcerikEl.innerHTML = `<div class="toplam-deger" id="toplam_sonuc">${fmt2(toplamTL)} TL</div>`;
+        sonucIcerikEl.innerHTML = `<div class="toplam-deger" id="toplam_sonuc" title="${fmt2(toplamTL)} TL">${fmt2(toplamTL)} TL</div>`;
       } else {
         etiketEl.innerText = isAlis ? 'TL Karşılığı Bozdurulabilecek Varlıklar' : 'TL Karşılığı Satın Alınabilecek Varlıklar';
         const anaMiktar = parseFloat(document.getElementById('ana_input')?.value) || 0;
         globalCalcTotalTL = anaMiktar;
 
         if (anaMiktar <= 0) {
-          sonucIcerikEl.innerHTML = '<div class="toplam-deger" id="toplam_sonuc">0,00 TL</div>';
+          sonucIcerikEl.innerHTML = '<div class="toplam-deger" id="toplam_sonuc" title="0,00 TL">0,00 TL</div>';
           return;
         }
 
         const keys = Object.keys(multipliers);
         const filteredKeys = keys.slice(0, -3);
-        let listeHTML = '<div class="karsilastirma-listesi">';
+        let listeHTML = '<div class="karsilastirma-listesi" title="TL Karşılığı Varlık Listesi">';
         
         const kurPrice = getUnitPrice('KUR', isAlis);
         if (kurPrice > 0) {
           const kurMiktari = anaMiktar / kurPrice;
-          listeHTML += `<div class="liste-satir"><span class="liste-urun-adi">KUR</span><span class="liste-urun-deger">${fmt2(kurMiktari)} Gr</span></div>`;
+          listeHTML += `<div class="liste-satir" title="KUR: ${fmt2(kurMiktari)} Gr"><span class="liste-urun-adi">KUR</span><span class="liste-urun-deger">${fmt2(kurMiktari)} Gr</span></div>`;
         }
 
         filteredKeys.forEach(key => {
@@ -3116,7 +3231,7 @@
             if (birimFiyat > 0) {
               const varlikMiktari = anaMiktar / birimFiyat;
               const birimEtiketi = item.name.toLowerCase().includes('dolar') || item.name.toLowerCase().includes('euro') ? 'Birim' : (item.name.toLowerCase().includes('gram') || item.name.toLowerCase().includes('bilezik') || item.name.toLowerCase().includes('külçe') ? 'Gr' : 'Adet');
-              listeHTML += `<div class="liste-satir"><span class="liste-urun-adi">${item.name}</span><span class="liste-urun-deger">${fmt2(varlikMiktari)} ${birimEtiketi}</span></div>`;
+              listeHTML += `<div class="liste-satir" title="${item.name}: ${fmt2(varlikMiktari)} ${birimEtiketi}"><span class="liste-urun-adi">${item.name}</span><span class="liste-urun-deger">${fmt2(varlikMiktari)} ${birimEtiketi}</span></div>`;
             }
           }
         });
@@ -3126,7 +3241,7 @@
           if (birimFiyat > 0) {
             const varlikMiktari = anaMiktar / birimFiyat;
             const isim = dovizKey === 'USDTRY' ? 'Dolar' : 'Euro';
-            listeHTML += `<div class="liste-satir"><span class="liste-urun-adi">${isim}</span><span class="liste-urun-deger">${fmt2(varlikMiktari)} $ / €</span></div>`;
+            listeHTML += `<div class="liste-satir" title="${isim}: ${fmt2(varlikMiktari)} $ / €"><span class="liste-urun-adi">${isim}</span><span class="liste-urun-deger">${fmt2(varlikMiktari)} $ / €</span></div>`;
           }
         });
 
@@ -3169,8 +3284,14 @@
       const zekatTL = baseTL / 40;
       const elBase = document.getElementById('zekatBaseTL');
       const elResult = document.getElementById('zekatResultTL');
-      if (elBase) elBase.innerText = fmt2(baseTL) + ' TL';
-      if (elResult) elResult.innerText = fmt2(zekatTL) + ' TL';
+      if (elBase) {
+        elBase.innerText = fmt2(baseTL) + ' TL';
+        elBase.title = 'Esas Varlık Tutarı: ' + fmt2(baseTL) + ' TL';
+      }
+      if (elResult) {
+        elResult.innerText = fmt2(zekatTL) + ' TL';
+        elResult.title = 'Ödenmesi Gereken Zekat Tutarı: ' + fmt2(zekatTL) + ' TL';
+      }
     }
 
     function calculateArbitrage() {
@@ -3186,8 +3307,14 @@
       const parity = price1 / price2;
       const elResult = document.getElementById('arbResultText');
       const elParity = document.getElementById('arbParityText');
-      if (elResult) elResult.innerText = fmt3(result);
-      if (elParity) elParity.innerText = `1 Birim Karşılığı = ${fmt3(parity)}`;
+      if (elResult) {
+        elResult.innerText = fmt3(result);
+        elResult.title = 'Arbitraj Karşılığı: ' + fmt3(result);
+      }
+      if (elParity) {
+        elParity.innerText = `1 Birim Karşılığı = ${fmt3(parity)}`;
+        elParity.title = `1 Birim Karşılığı = ${fmt3(parity)}`;
+      }
     }
 
     let priceAlarms = JSON.parse(localStorage.getItem('elazig_alarms') || '[]');
@@ -3221,6 +3348,7 @@
       if (!container) return;
       const toast = document.createElement('div');
       toast.className = 'toast-msg';
+      toast.title = `${title}: ${message}`;
       toast.innerHTML = `<i class="bi bi-bell-fill"></i><div><strong>${title}</strong><br>${message}</div>`;
       container.appendChild(toast);
       setTimeout(() => toast.remove(), 5000);
@@ -3252,7 +3380,7 @@
       const container = document.getElementById('alarmsListContainer');
       if (!container) return;
       if (priceAlarms.length === 0) {
-        container.innerHTML = '<div style="font-size:11px; opacity:0.6; text-align:center;">Aktif alarm bulunmuyor.</div>';
+        container.innerHTML = '<div style="font-size:11px; opacity:0.6; text-align:center;" title="Aktif alarm bulunmuyor.">Aktif alarm bulunmuyor.</div>';
         return;
       }
       let html = '';
@@ -3260,13 +3388,14 @@
         const itemName = a.code === 'KUR' ? 'KUR' : (multipliers[a.code]?.name || a.code);
         const typeLabel = a.alarmType === 'alis' ? 'Alış' : 'Satış';
         const dirLabel = a.direction === 'above' ? 'Üstüne Çıkarsa (≥)' : 'Altına İnerse (≤)';
+        const alarmTitle = `${itemName} (${typeLabel}) - ${dirLabel}: ${fmt2(a.targetPrice)} TL`;
         html += `
-          <div class="d-flex justify-content-between align-items-center p-1 border-bottom" style="font-size:11px;">
+          <div class="d-flex justify-content-between align-items-center p-1 border-bottom" style="font-size:11px;" title="${alarmTitle}">
             <div>
               <strong>${itemName} (${typeLabel})</strong><br>
               <span style="color:var(--border);">${dirLabel}: ${fmt2(a.targetPrice)} TL</span>
             </div>
-            <button onclick="removeAlarm(${a.id})" class="btn-sil" style="width:22px; height:22px; font-size:14px;">×</button>
+            <button onclick="removeAlarm(${a.id})" class="btn-sil" style="width:22px; height:22px; font-size:14px;" title="Alarmı Sil">×</button>
           </div>
         `;
       });
@@ -3288,7 +3417,7 @@
         if (triggered) {
           alarm.active = false;
           localStorage.setItem('elazig_alarms', JSON.stringify(priceAlarms));
-          const itemName = a.code === 'KUR' ? 'KUR' : (multipliers[alarm.code]?.name || alarm.code);
+          const itemName = alarm.code === 'KUR' ? 'KUR' : (multipliers[alarm.code]?.name || alarm.code);
           const typeLabel = isAlis ? 'alış' : 'satış';
           const condText = alarm.direction === 'above' ? 'üstüne çıktı' : 'altına indi';
           const msg = `${itemName} ${typeLabel} fiyatı ${fmt2(currentPrice)} TL ile hedef seviyenin ${condText}!`;
