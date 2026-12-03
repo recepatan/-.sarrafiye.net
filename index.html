@@ -780,7 +780,7 @@
       border: 1px solid rgba(245, 158, 11, 0.35);
       background: rgba(245, 158, 11, 0.07);
       font-size: 12.5px;
-      line-height: 1.45;
+      line-height: 1.5;
       color: inherit;
       cursor: help;
     }
@@ -788,12 +788,15 @@
     .elazig-live-price-title {
       display: block;
       font-weight: 800;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
+      padding-bottom: 3px;
+      border-bottom: 1px dashed rgba(245, 158, 11, 0.35);
     }
 
     .elazig-live-price-values {
       display: block;
       font-weight: 700;
+      margin-top: 2px;
     }
 
     .seo-product-grid {
@@ -1723,11 +1726,11 @@
           </button>
           <div class="seo-accordion-panel">
             <div class="seo-accordion-body" id="live-prices-accordion-body">
-              <p style="margin-bottom: 8px;" id="livePricesAccordionSummary" title="Katsayı merkezinden gelen güncel Elazığ altın alış ve satış fiyatları">Katsayı merkezinden gelen güncel Elazığ alış ve satış fiyatları:</p>
+              <p style="margin-bottom: 8px;" id="livePricesAccordionSummary" title="Güncel Elazığ altın alış ve satış fiyatları">03 Aralık 2026 · Saat 00:00:00 itibarıyla Elazığ altın alış ve satış fiyatları:</p>
               <ul class="elazig-live-price-list" id="livePricesAccordionList">
-                <li class="elazig-live-price-item" title="Elazığ Altın Fiyatları — Katsayı merkezinden fiyat verisi yükleniyor...">
+                <li class="elazig-live-price-item" title="Elazığ Altın Fiyatları — Fiyat verisi yükleniyor...">
                   <span class="elazig-live-price-title" title="Elazığ Altın Fiyatları">Elazığ Altın Fiyatları</span>
-                  <span class="elazig-live-price-values" title="Alış Fiyatı ve Satış Fiyatı yükleniyor...">Alış Fiyatı: ... Satış Fiyatı:...</span>
+                  <span class="elazig-live-price-values" title="Alış Fiyatı ve Satış Fiyatı yükleniyor...">Alış Fiyatı: ... · Satış Fiyatı: ...</span>
                 </li>
               </ul>
             </div>
@@ -1761,9 +1764,9 @@
           </button>
           <div class="seo-accordion-panel">
             <div class="seo-accordion-body" id="seo-products-accordion-body">
-              <p style="margin-bottom: 8px;">Canlı tabloda yer alan ürünlerin adına tıklandığında ilgili ürünün <strong>grafikli arşiv ekranına</strong> (<code>altinfiyatlari?urun=...</code>) gidilir ve geçmiş fiyat grafiği ile kayıtları görüntülenebilir. Katsayı merkezinden yüklenen güncel ürün listesi aşağıda yer alır:</p>
+              <p style="margin-bottom: 8px;">Canlı tabloda yer alan ürünlerin adına tıklandığında ilgili ürünün <strong>grafikli arşiv ekranına</strong> (<code>altinfiyatlari?urun=...</code>) gidilir ve geçmiş fiyat grafiği ile kayıtları görüntülenebilir. Güncel ürün listesi aşağıda yer alır:</p>
               <div id="seoProductsListContainer">Mevcut ürünler yükleniyor...</div>
-              <p class="seo-archive-note"><strong>Arşiv Durumu Notu:</strong> Katsayı merkezinden gelen listenin son üç öğesi için arşiv yapısı henüz aktif değildir; bu kalemler bağlantısız olarak gösterilir.</p>
+              <p class="seo-archive-note"><strong>Arşiv Durumu Notu:</strong> Listenin son üç öğesi için arşiv yapısı henüz aktif değildir; bu kalemler bağlantısız olarak gösterilir.</p>
             </div>
           </div>
         </div>
@@ -2087,7 +2090,7 @@
                   "name": "Bugün Güncel Elazığ Altın Fiyatları",
                   "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Katsayı merkezinden gelen verilere göre Elazığ güncel altın alış ve satış fiyatları sayfadaki canlı tabloda ve rehber listesinde gösterilmektedir."
+                      "text": "Elazığ güncel altın alış ve satış fiyatları ürün bazında ayrı ayrı listelenmektedir; her ürünün yanında alış ve satış fiyatları yer alır."
                   }
               },
               {
@@ -2103,7 +2106,7 @@
                   "name": "Mevcut ürünler hangileridir ve ürün adına tıklayınca ne açılır?",
                   "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Arşiv yapısı aktif olan ürünlerin adına tıklandığında o ürünün grafikli arşiv ekranına gidilir; katsayı merkezinden gelen son üç kalem için arşiv yapısı henüz aktif değildir."
+                      "text": "Arşiv yapısı aktif olan ürünlerin adına tıklandığında o ürünün grafikli arşiv ekranına gidilir; listenin son üç kalemi için arşiv yapısı henüz aktif değildir."
                   }
               },
               {
@@ -2542,7 +2545,7 @@
         DOM.livePricesAccordionBtn.setAttribute('title', `${headerText} (${dt.gunAdi})`);
       }
       if (DOM.livePricesAccordionSummary) {
-        const summaryText = `Katsayı merkezinden gelen güncel veriler (${dt.tarihMetni} · Saat ${dt.saatStr}):`;
+        const summaryText = `${dt.tarihMetni} · Saat ${dt.saatStr} itibarıyla Elazığ altın alış ve satış fiyatları:`;
         DOM.livePricesAccordionSummary.textContent = summaryText;
         DOM.livePricesAccordionSummary.setAttribute('title', summaryText);
       }
@@ -2585,11 +2588,11 @@
       }
 
       if (keys.length === 0) {
-        const loadingTitle = `Elazığ Altın Fiyatları — Katsayı merkezinden fiyat verisi yükleniyor (${dt.tarihMetni} · Saat ${dt.saatStr})`;
+        const loadingTitle = `Elazığ Altın Fiyatları — Fiyat verisi yükleniyor (${dt.tarihMetni} · Saat ${dt.saatStr})`;
         DOM.livePricesAccordionList.innerHTML = `
           <li class="elazig-live-price-item" title="${loadingTitle}">
-            <span class="elazig-live-price-title" title="Elazığ Altın Fiyatları">Elazığ Altın Fiyatları</span>
-            <span class="elazig-live-price-values" title="Alış Fiyatı: ... Satış Fiyatı: ...">Alış Fiyatı: ... Satış Fiyatı:...</span>
+            <span class="elazig-live-price-title" title="Elazığ Altın Fiyatları">Elazığ Altın Fiyatları </span>
+            <span class="elazig-live-price-values" title="Alış Fiyatı ve Satış Fiyatı yükleniyor...">Alış Fiyatı: ... · Satış Fiyatı: ...</span>
           </li>
         `;
         return;
@@ -2600,21 +2603,21 @@
         const li = document.createElement('li');
         li.className = 'elazig-live-price-item';
 
-        const headingText = `Elazığ ${r.name}`;
-        const priceLineText = `Alış Fiyatı: ${r.alisText} Satış Fiyatı:${r.satisText}`;
-        const fullTitle = `${headingText} — ${priceLineText} (${dt.tarihMetni} · Saat ${dt.saatStr})`;
+        const headingText = `Elazığ ${r.name} `;
+        const priceLineText = `Alış Fiyatı: ${r.alisText} · Satış Fiyatı: ${r.satisText}`;
+        const fullTitle = `${headingText.trim()} — ${priceLineText} (${dt.tarihMetni} · Saat ${dt.saatStr})`;
 
         li.setAttribute('title', fullTitle);
 
         const titleSpan = document.createElement('span');
         titleSpan.className = 'elazig-live-price-title';
         titleSpan.textContent = headingText;
-        titleSpan.setAttribute('title', `${headingText} Güncel Fiyatı`);
+        titleSpan.setAttribute('title', `${headingText.trim()} Güncel Fiyatı`);
 
         const valuesSpan = document.createElement('span');
         valuesSpan.className = 'elazig-live-price-values';
         valuesSpan.textContent = priceLineText;
-        valuesSpan.setAttribute('title', `${headingText} — Alış: ${r.alisText} / Satış: ${r.satisText}`);
+        valuesSpan.setAttribute('title', `${headingText.trim()} — ${priceLineText}`);
 
         li.appendChild(titleSpan);
         li.appendChild(valuesSpan);
